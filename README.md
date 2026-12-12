@@ -53,6 +53,7 @@ back when you import an update. Updates keep your progress. When an update adds 
 | Step | Command | Reads | Writes | Source |
 |---|---|---|---|---|
 | Scrape | `scrape` | | `words.json` | [Duolingo wiki](https://duolingo.fandom.com/wiki/Dutch_(Netherlands)) skill pages |
+| Collect | `collect` | `deck.json` | `words.json` | [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/), English Wiktionary, wordfreq, your own word list (other decks only, instead of Scrape) |
 | Lexicon | `lexicon` | `words.json` | `lexicon.json` | English Wiktionary via [kaikki.org](https://kaikki.org/dictionary/Dutch/), Tatoeba |
 | Sentences | `sentences` | `words.json`, `lexicon.json` | `sentences.json` | Tatoeba, OPUS, Dutch Wiktionary and Wikipedia |
 | Levels | `levels` | `lexicon.json` | `levels.json` | [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/), English Wiktionary, [wordfreq](https://github.com/rspeer/wordfreq) |
@@ -126,9 +127,9 @@ several words.
 
 Gives every word a CEFR level and a study tier, for the `DD::Level::<level>::<tier>` tag.
 
-The level comes from [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/), a word list built from Dutch textbooks
-for learners from A1 to C1: the first level at which the word, or its base word (*levend*: *leven*, *uitvoerende*: *uitvoeren*), its plural or,
-for an ordinal, its number (*tweede*: *twee*) appears in more than one textbook. A word seen in only one textbook takes that textbook's level, unless the parts Wiktionary gives
+The level comes from [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/), a word list built from the texts of Dutch
+textbooks for learners from A1 to C1: the first level at which the word, or its base word (*levend*: *leven*, *uitvoerende*: *uitvoeren*), its plural or,
+for an ordinal, its number (*tweede*: *twee*) appears in more than one text. A word seen in only one text takes that text's level, unless the parts Wiktionary gives
 for it are seen at a lower level (*warenhuis*: *waren* + *huis*). NT2Lex has no C2, so no word is tagged C2. Words
 NT2Lex doesn't list take the level of their hardest part: compounds by the parts Wiktionary gives (*huurauto*:
 *huren* + *auto*) or, failing that, by splitting into words NT2Lex has; phrases and inflected forms by their words
@@ -136,10 +137,10 @@ NT2Lex doesn't list take the level of their hardest part: compounds by the parts
 level set by hand in `word_overrides.json`, which fails the step once a rule covers the word.
 
 The tier says how soon to learn a word within its level. Words of a level are ranked against others of the same
-type (nouns, verbs, adjectives, numbers, the rest) by the average of three ranks: how often textbooks at that level
+type (nouns, verbs, adjectives, numbers, the rest) by the average of three ranks: how often textbook texts at that level
 use them (NT2Lex), how common they are in Dutch ([wordfreq](https://github.com/rspeer/wordfreq)), and how early the
 course teaches them. The top 30% are **Essential**, the next 40% **Core** and the rest **Extended**; for A1, the
-base everything else builds on, the split is 45%, 35% and 20%. Words found in only one textbook are at most Core,
+base everything else builds on, the split is 45%, 35% and 20%. Words found in only one text are at most Core,
 and names are Extended. Essential gives you a decent standing at a level, Core prepares you for it, and Extended is
 extra.
 
@@ -167,6 +168,50 @@ uv run duolingo-anki deck
 ```
 
 Each step reads the previous step's file, so any step can be rerun on its own. Every command takes `--help`.
+
+## Other decks
+
+The same pipeline builds other decks. A deck is a folder with a `deck.json`; `data/` is the Duolingo Dutch one. Every
+command takes `--data-dir` to work on another deck, and the deck is written to `build/<package>`. Other decks start
+with `collect` instead of `scrape`:
+
+```sh
+uv run duolingo-anki collect --data-dir decks/dutch-beyond-duolingo
+uv run duolingo-anki lexicon --data-dir decks/dutch-beyond-duolingo
+# … sentences, levels, audio and deck in the same way
+```
+
+`deck.json` names the deck, its tag and media prefixes and its package file, and gives its description and its
+sources. A deck's note type, deck ID and note IDs come from its name, so decks never clash in Anki. A deck can
+**complement** other decks: it then leaves out every word they teach, compared by base word (*de melk* and *melk*,
+*jongens* and *jongen*, *hebt* and *heeft* are the same word; *verrast* and *verrassing* are not), and their words
+count as known when example sentences are chosen. Its sources are:
+
+- **NT2Lex** (`"nt2lex": {"min_zipf": 3.0}`): every word NT2Lex finds in more than one text that Wiktionary
+  defines, that is at least that common in Dutch by [wordfreq](https://github.com/rspeer/wordfreq) (a verb by its
+  most common form, so *opbellen* counts *opgebeld*), and that isn't a name, a number or a separable particle. They
+  are ordered by level and then by frequency, and glossed with the first meaning in Wiktionary.
+- **Word lists** (`"lists": [{"file": "words.txt"}]`): a text file in the deck's folder with one word per line,
+  optionally with its meaning (`verrassing = surprise`); lines starting with `#` are skipped. Words without a meaning
+  take Wiktionary's.
+
+The step lists the words it skipped and why. Everything in `decks/` except the configuration of Dutch Beyond Duolingo
+is ignored by git, so a personal deck stays on your computer:
+
+```json
+{
+  "name": "My Dutch",
+  "tag_prefix": "MD",
+  "media_prefix": "md",
+  "package": "my_dutch.apkg",
+  "complements": ["data", "decks/dutch-beyond-duolingo"],
+  "sources": {"lists": [{"file": "words.txt"}]},
+  "description": ["My own Dutch words."]
+}
+```
+
+**Dutch Beyond Duolingo** (`decks/dutch-beyond-duolingo/`) complements this deck with about 3,000 words from NT2Lex
+up to B2 that Duolingo's course doesn't teach. It is not published yet.
 
 Downloads are cached in `.cache/` (about 550 MB) and fetched again only when the upstream file changes. The models
 go to the usual Hugging Face and Supertonic caches (about 700 MB together). On a 6-core laptop CPU the lexicon

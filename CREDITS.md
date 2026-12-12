@@ -18,7 +18,7 @@ sentence or page, the `translation_url` and the `authors`.
 | [OPUS](https://opus.nlpl.eu/) GlobalVoices corpus, from [Global Voices](https://globalvoices.org/) | example sentences and their translations | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Dutch Wiktionary](https://nl.wiktionary.org/) | Dutch example sentences | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Dutch Wikipedia](https://nl.wikipedia.org/) | Dutch example sentences | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/) (Tack, François, Desmet & Fairon, 2018) | the CEFR level of each word, and how often textbooks use it | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); see below |
+| [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/) (Tack, François, Desmet & Fairon, 2018) | the CEFR level of each word and how often textbook texts use it; the word list of Dutch Beyond Duolingo | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); see below |
 | [wordfreq](https://github.com/rspeer/wordfreq) by Robyn Speer | how common each word is, to order words within a level | data [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 A few sentences and translations, listed in `sentence_overrides.json` and marked "written for this deck" on the
