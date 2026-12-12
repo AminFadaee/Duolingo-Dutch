@@ -16,5 +16,6 @@
     "<b>Dutch Beyond Duolingo</b>: the words learners meet in Dutch textbooks that Duolingo's Dutch course doesn't teach, each with its forms, a real example sentence and Dutch audio. A companion to the Duolingo Dutch deck: no word is in both.",
     "Three cards per word: Dutch to English, English to Dutch and listening. Notes are tagged with their word type (<code>DBD::Noun</code>) and CEFR level and tier (<code>DBD::Level::A2::Essential</code>, then Core and Extended): Essential gives you a decent standing at a level, Core prepares you for it, and Extended is extra. Use a filtered deck to study one tag, and suspend cards rather than deleting them, because deleted cards come back when you import an update. Sentences tagged <code>DBD::Machine_translated</code> have a machine translation.",
     "Word list and levels from NT2Lex (Tack, François, Desmet &amp; Fairon, 2018) and wordfreq; forms and meanings from Wiktionary; sentences from Tatoeba, OPUS, Wiktionary and Wikipedia; translations of untranslated sentences by Opus-MT; audio by Supertonic. Shared under CC BY-SA 4.0."
-  ]
+  ],
+  "order": "levels"
 }
