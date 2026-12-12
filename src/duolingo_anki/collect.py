@@ -6,10 +6,10 @@ from enum import StrEnum
 
 from duolingo_anki.decks import ListSource, NT2LexSource
 from duolingo_anki.levels import ARTICLE, LEVELS, Evidence, NT2Lex
-from duolingo_anki.lexicon import noun_article
+from duolingo_anki.lexicon import all_forms, noun_article
 from duolingo_anki.english import Meaning
 from duolingo_anki.matching import build_rules
-from duolingo_anki.senses import by_usage, common_senses
+from duolingo_anki.senses import LEADING_ARTICLE, by_usage, common_senses
 
 EXCLUDED_TAGS = ("SPEC", "VZ(fin)", "TW")
 WIKTIONARY_POS = {"N": "noun", "WW": "verb", "ADJ": "adj", "BW": "adv", "VZ": "prep", "VNW": "pron", "VG": "conj", "TSW": "intj"}
@@ -20,7 +20,6 @@ LONG_PARENTHESIS = re.compile(r"\s*\((?:[^()\s]+\s+){2,}[^()]*\)")
 UNCLOSED_PARENTHESIS = re.compile(r"\s*\([^)]*$")
 AS_IN = re.compile(r"\s+as in$")
 LEADING_THE = re.compile(r"^the\s+", re.IGNORECASE)
-LEADING_ARTICLE = re.compile(r"^(?:a|an|the)\s+", re.IGNORECASE)
 COMMENT = "#"
 MACHINE_GLOSSED = "Machine_glossed"
 PRONOMINAL = "pronominal"
@@ -232,7 +231,7 @@ def collect(collector: Collector, lists: list[tuple[ListSource, list[str]]], nt2
 
 def gloss_by_usage(collection: Collection, tatoeba) -> None:
     rules = {
-        key: build_rules(definition.entry["word"], [{"word": definition.entry["word"], "forms": single_forms(definition.entry)}])
+        key: build_rules(definition.entry["word"], [{"word": definition.entry["word"], "forms": own_forms(definition.entry)}])
         for key, definition in collection.definitions.items() if len(definition.senses) > 1
     }
     matches = {key: list(tatoeba.matches(word_rules)) for key, word_rules in rules.items()}
@@ -242,6 +241,10 @@ def gloss_by_usage(collection: Collection, tatoeba) -> None:
             translations = [sentence.text for id_ in matches[word.key] for sentence in english.get(id_, [])]
             senses = by_usage(collection.definitions[word.key].senses, translations, Meaning())
             collection.words[index] = replace(word, translation=short_gloss(senses))
+
+
+def own_forms(entry: dict) -> list[str]:
+    return [form for form in all_forms(entry["word"], entry) if " " not in form]
 
 
 def single_forms(entry: dict) -> list[str]:

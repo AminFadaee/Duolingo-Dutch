@@ -18,6 +18,7 @@ GENDER_ARTICLES = {"m": "de", "f": "de", "c": "de", "p": "de", "mf": "de", "mfby
 META_FORM_TAGS = {"table-tags", "inflection-template", "class"}
 RARE_FORM_TAGS = {"archaic", "subjunctive", "imperative"}
 STRESS_TAGS = {"stressed", "unstressed"}
+PRONOUN = "pronoun"
 LETTER = re.compile(r"[^\W\d_]")
 NOUN_POS = {"noun", "name"}
 REGISTERS = {"formal": "formal", "informal": "informal", "colloquial": "informal"}
@@ -219,6 +220,7 @@ def is_word(form: str) -> bool:
 
 def own_table_forms(words: set[str], table: list[tuple[str, frozenset[str]]]) -> list[str] | None:
     identities = {tags - STRESS_TAGS for form, tags in table if form in words and tags & STRESS_TAGS}
+    identities = identities or {tags for form, tags in table if form in words and PRONOUN in tags}
     if not identities:
         return None
     return [form for form, tags in table if tags - STRESS_TAGS in identities]

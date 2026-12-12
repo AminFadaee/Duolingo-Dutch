@@ -20,6 +20,17 @@ def test_synonym_only_senses_are_skipped():
     assert common_senses(intussen) == []
 
 
+def test_trim_prefers_equivalents_over_a_description():
+    assert trim("Third person singular and plural reflexive pronoun; himself, herself") == "himself, herself"
+    assert trim("the place set for the end of a journey; destination") == "destination"
+    assert trim("European, related to Europe and its civilisation; or the European Union") == "European"
+    assert trim("hitting; to the point") == "hitting"
+
+
+def test_trim_splits_only_outside_notes():
+    assert trim("to mean (to be serious; to have conviction in)") == "to mean"
+
+
 def test_trim_drops_long_notes():
     assert trim("tap, faucet") == "tap, faucet"
     assert trim("button (knob or small disc serving as a fastener)") == "button"

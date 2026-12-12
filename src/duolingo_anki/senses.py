@@ -12,10 +12,31 @@ KEPT = 3
 SHOWN = 2
 LONG_NOTE = re.compile(r"\s*\([^)]{21,}\)")
 LONG_SENSE = 40
+DESCRIPTION_WORDS = 5
+EQUIVALENT_WORDS = 4
+LEADING_ARTICLE = re.compile(r"^(?:a|an|the)\s+", re.IGNORECASE)
+PARENTHESES = re.compile(r"\([^()]*\)")
+OUTSIDE_PARENTHESES = re.compile(r";(?![^()]*\))")
+CONNECTIVES = {"or", "and", "also", "hence", "especially", "in", "said", "used", "often", "usually", "e.g."}
+
+
+def words(text: str) -> list[str]:
+    return LEADING_ARTICLE.sub("", PARENTHESES.sub("", text).strip()).split()
+
+
+def descriptive(text: str) -> bool:
+    return len(words(text)) > DESCRIPTION_WORDS
+
+
+def equivalents(text: str) -> bool:
+    return bool(words(text)) and words(text)[0].lower() not in CONNECTIVES and all(
+        0 < len(words(part)) <= EQUIVALENT_WORDS for part in text.split(",")
+    )
 
 
 def trim(gloss: str) -> str:
-    text = LONG_NOTE.sub("", gloss.split(";")[0]).strip().rstrip(".:")
+    first, *rest = [LONG_NOTE.sub("", part).strip().rstrip(".:") for part in OUTSIDE_PARENTHESES.split(gloss)]
+    text = rest[0] if rest and descriptive(first) and equivalents(rest[0]) else first
     if len(text) > LONG_SENSE:
         text = text.split(",")[0].strip()
     return text

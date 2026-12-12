@@ -168,6 +168,15 @@ def personal_pronouns(word: str) -> dict:
     return {"word": word, "pos": "pron", "forms": [{"form": "l-self", "tags": ["inflection-template"]}, *forms]}
 
 
+def test_a_pronoun_without_stress_rows_keeps_its_own_rows():
+    zich = {"word": "zich", "pos": "pron", "forms": [
+        {"form": "me", "tags": ["first-person", "personal", "pronoun", "reflexive"]},
+        {"form": "zich", "tags": ["personal", "pronoun", "reflexive", "third-person"]},
+        {"form": "hem", "tags": ["third-person", "masculine", "personal", "pronoun", "objective", "stressed"]},
+    ]}
+    assert all_forms("zich", zich) == ["zich"]
+
+
 @pytest.mark.parametrize(
     ("word", "expected"),
     [
