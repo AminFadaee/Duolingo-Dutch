@@ -22,6 +22,11 @@ LETTER = re.compile(r"[^\W\d_]")
 NOUN_POS = {"noun", "name"}
 REGISTERS = {"formal": "formal", "informal": "informal", "colloquial": "informal"}
 HEBBEN_DEFAULT_TEMPLATES = {"nl-conj-wk", "nl-conj-wk-cht", "nl-conj-st"}
+VERB_SKILLS = {
+    "Verbs:Present", "Verbs_1", "Verbs_2", "Verbs_3", "Modal_Verbs", "Separable_Verbs", "Reflexive_Verbs",
+    "Te_+_infinitive_verbs", "Imperative", "Present_Perfect_1", "Present_Perfect_2", "Present_Perfect_3",
+    "Simple_Past_1", "Simple_Past_2", "Future", "Passive", "Pluperfect", "Present_Participle", "Past_Participle", "Gerund",
+}
 
 
 @dataclass(frozen=True)
@@ -138,6 +143,7 @@ def choose_entry(
     entries: dict[str, list[dict]],
     verb_glossed: bool = False,
     first_gloss: set[str] = frozenset(),
+    verb_skill: bool = False,
 ) -> tuple[dict, dict] | None:
     candidates = next((entries[key] for key in part.lookups if key in entries), [])
     if part.article:
@@ -152,7 +158,7 @@ def choose_entry(
     return max(pairs, key=lambda pair: (
         gloss_overlap(pair[1], translation),
         gloss_overlap(pair[1], first_gloss),
-        verb_glossed and pair[0]["pos"] == "verb",
+        pair[0]["pos"] == "verb" if verb_glossed or verb_skill else not (pair[0]["pos"] == "verb" and pair[0] is not pair[1]),
         pair[0] is not pair[1],
     ))
 
@@ -184,7 +190,12 @@ def conjugation_template(entry: dict) -> dict | None:
 def auxiliary(template: dict | None) -> str | None:
     if template is None:
         return None
-    default = "hebben" if template["name"] in HEBBEN_DEFAULT_TEMPLATES else None
+    if template["args"].get("trans") == "unacc":
+        default = "zijn"
+    elif template["name"] in HEBBEN_DEFAULT_TEMPLATES:
+        default = "hebben"
+    else:
+        default = None
     return template["args"].get("aux", default)
 
 
@@ -298,12 +309,14 @@ class Lexicon:
 
 def build_lexicon(words: list[Word], wiktionary: Path) -> Lexicon:
     translations, first_glosses = defaultdict(set), {}
-    verb_glossed = set()
+    verb_glossed, verb_skills = set(), set()
     for word in words:
         translations[word.dutch] |= content_words(NOTE.sub(" ", word.translation))
         first_glosses.setdefault(word.dutch, content_words(NOTE.sub(" ", word.translation)))
         if word.translation.lower().startswith("to "):
             verb_glossed.add(word.dutch)
+        if word.tag in VERB_SKILLS:
+            verb_skills.add(word.dutch)
     parts = {dutch: split_headwords(dutch) for dutch in translations}
     wanted = {key for ps in parts.values() for part in ps for key in part.lookups}
     wanted |= {part.word.split()[-1] for ps in parts.values() for part in ps if " " in part.word}
@@ -315,7 +328,9 @@ def build_lexicon(words: list[Word], wiktionary: Path) -> Lexicon:
     for dutch, dutch_parts in parts.items():
         headwords = []
         for part in dutch_parts:
-            chosen = choose_entry(part, translations[dutch], entries, dutch in verb_glossed, first_glosses[dutch])
+            chosen = choose_entry(
+                part, translations[dutch], entries, dutch in verb_glossed, first_glosses[dutch], dutch in verb_skills
+            )
             if chosen is None:
                 phrase = verb_phrase(part, entries) if dutch in verb_glossed else None
                 if phrase is None:

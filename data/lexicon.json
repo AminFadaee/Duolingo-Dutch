@@ -2,24 +2,24 @@
   "sources": {
     "wiktionary": {
       "url": "https://kaikki.org/dictionary/Dutch/kaikki.org-dictionary-Dutch.jsonl",
-      "last_modified": "Wed, 21 Oct 2026 13:47:40 GMT"
+      "last_modified": "Fri, 30 Oct 2026 23:04:32 GMT"
     },
     "tatoeba": [
       {
         "url": "https://downloads.tatoeba.org/exports/per_language/nld/nld_sentences_detailed.tsv.bz2",
-        "last_modified": "Sat, 24 Oct 2026 06:41:06 GMT"
+        "last_modified": "Sat, 12 Dec 2026 06:38:17 GMT"
       },
       {
         "url": "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences_detailed.tsv.bz2",
-        "last_modified": "Sat, 24 Oct 2026 06:41:06 GMT"
+        "last_modified": "Sat, 12 Dec 2026 06:38:17 GMT"
       },
       {
         "url": "https://downloads.tatoeba.org/exports/per_language/nld/nld-eng_links.tsv.bz2",
-        "last_modified": "Sat, 24 Oct 2026 06:55:00 GMT"
+        "last_modified": "Sat, 12 Dec 2026 06:50:58 GMT"
       },
       {
         "url": "https://downloads.tatoeba.org/exports/links.tar.bz2",
-        "last_modified": "Sat, 24 Oct 2026 06:21:11 GMT"
+        "last_modified": "Sat, 12 Dec 2026 06:19:28 GMT"
       }
     ]
   },
@@ -440,7 +440,8 @@
             "infinitive": "zijn",
             "past_singular": "was",
             "past_plural": "waren",
-            "past_participle": "geweest"
+            "past_participle": "geweest",
+            "auxiliary": "zijn"
           },
           "forms": [
             "ben",
@@ -587,39 +588,19 @@
       "headwords": [
         {
           "word": "melk",
-          "pos": "verb",
-          "lemma": "melken",
-          "verb": {
-            "infinitive": "melken",
-            "past_singular": "molk",
-            "past_plural": "molken",
-            "past_participle": "gemolken",
-            "auxiliary": "hebben"
+          "pos": "noun",
+          "lemma": "melk",
+          "noun": {
+            "article": "de",
+            "diminutive": "melkje"
           },
           "forms": [
-            "gemelkt",
-            "gemolken",
             "melk",
-            "melke",
-            "melken",
-            "melkend",
-            "melkt",
-            "melkte",
-            "melkten",
-            "molk",
-            "molke",
-            "molken",
-            "molkt"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
+            "melkje"
           ],
           "senses": [
-            "to milk a (farm) animal",
-            "to play meekly"
+            "milk",
+            "various 'milky' juices"
           ]
         }
       ]
@@ -687,34 +668,23 @@
       "headwords": [
         {
           "word": "water",
-          "pos": "verb",
-          "lemma": "wateren",
-          "verb": {
-            "infinitive": "wateren",
-            "past_singular": "waterde",
-            "past_plural": "waterden",
-            "past_participle": "gewaterd",
-            "auxiliary": "hebben"
+          "pos": "noun",
+          "lemma": "water",
+          "noun": {
+            "article": "het",
+            "plural": "waters",
+            "diminutive": "watertje"
           },
           "forms": [
-            "gewaterd",
             "water",
-            "waterde",
-            "waterden",
-            "watere",
             "wateren",
-            "waterend",
-            "watert"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
+            "waters",
+            "watertje"
           ],
           "senses": [
-            "to water, to irrigate, to soak",
-            "to urinate"
+            "water (H₂O)",
+            "body of water",
+            "bodily fluid"
           ]
         }
       ]
@@ -1396,7 +1366,8 @@
             "infinitive": "zijn",
             "past_singular": "was",
             "past_plural": "waren",
-            "past_participle": "geweest"
+            "past_participle": "geweest",
+            "auxiliary": "zijn"
           },
           "forms": [
             "ben",
@@ -1450,35 +1421,19 @@
       "headwords": [
         {
           "word": "boek",
-          "pos": "verb",
-          "lemma": "boeken",
-          "verb": {
-            "infinitive": "boeken",
-            "past_singular": "boekte",
-            "past_plural": "boekten",
-            "past_participle": "geboekt",
-            "auxiliary": "hebben"
+          "pos": "noun",
+          "lemma": "boek",
+          "noun": {
+            "article": "het",
+            "plural": "boeken",
+            "diminutive": "boekje"
           },
           "forms": [
             "boek",
-            "boeke",
             "boeken",
-            "boekend",
-            "boekt",
-            "boekte",
-            "boekten",
-            "geboekt"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
-          ],
-          "senses": [
-            "to book, to reserve",
-            "to book, to register, to record",
-            "to achieve"
+            "boekje",
+            "boekske",
+            "m"
           ]
         }
       ]
@@ -1939,34 +1894,13 @@
       "headwords": [
         {
           "word": "bedankt",
-          "pos": "verb",
-          "lemma": "bedanken",
-          "verb": {
-            "infinitive": "bedanken",
-            "past_singular": "bedankte",
-            "past_plural": "bedankten",
-            "past_participle": "bedankt",
-            "auxiliary": "hebben"
-          },
+          "pos": "intj",
+          "lemma": "bedankt",
           "forms": [
-            "bedank",
-            "bedanke",
-            "bedanken",
-            "bedankend",
-            "bedankt",
-            "bedankte",
-            "bedankten"
-          ],
-          "inflection": [
-            "indicative",
-            "present",
-            "second-person",
-            "singular",
-            "third-person"
+            "bedankt"
           ],
           "senses": [
-            "to thank",
-            "to decline, to reject [with voor]"
+            "thanks"
           ]
         }
       ]
@@ -6096,22 +6030,29 @@
       "headwords": [
         {
           "word": "slapen",
-          "pos": "noun",
-          "lemma": "slaap",
-          "noun": {
-            "article": "de"
+          "pos": "verb",
+          "lemma": "slapen",
+          "verb": {
+            "infinitive": "slapen",
+            "past_singular": "sliep",
+            "past_plural": "sliepen",
+            "past_participle": "geslapen",
+            "auxiliary": "hebben"
           },
           "forms": [
+            "geslapen",
             "slaap",
-            "slapen"
-          ],
-          "inflection": [
-            "plural"
+            "slaapt",
+            "slape",
+            "slapen",
+            "slapend",
+            "sliep",
+            "sliepe",
+            "sliepen",
+            "sliept"
           ],
           "senses": [
-            "sleep",
-            "sleepiness",
-            "temple"
+            "to sleep"
           ]
         }
       ]
@@ -7774,34 +7715,27 @@
       "headwords": [
         {
           "word": "jong",
-          "pos": "verb",
-          "lemma": "jongen",
-          "verb": {
-            "infinitive": "jongen",
-            "past_singular": "jongde",
-            "past_plural": "jongden",
-            "past_participle": "gejongd",
-            "auxiliary": "hebben"
+          "pos": "adj",
+          "lemma": "jong",
+          "adjective": {
+            "comparative": "jonger",
+            "superlative": "jongst"
           },
           "forms": [
-            "gejongd",
+            "het jongst",
+            "het jongste",
             "jong",
-            "jongde",
-            "jongden",
             "jonge",
-            "jongen",
-            "jongend",
-            "jongt"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
+            "jonger",
+            "jongere",
+            "jongers",
+            "jongs",
+            "jongst",
+            "jongste"
           ],
           "senses": [
-            "to give birth",
-            "to multiply, grow"
+            "young",
+            "new"
           ]
         }
       ]
@@ -8450,34 +8384,29 @@
       "headwords": [
         {
           "word": "leeg",
-          "pos": "verb",
-          "lemma": "legen",
-          "verb": {
-            "infinitive": "legen",
-            "past_singular": "leegde",
-            "past_plural": "leegden",
-            "past_participle": "geleegd",
-            "auxiliary": "hebben"
+          "pos": "adj",
+          "lemma": "leeg",
+          "adjective": {
+            "comparative": "leger",
+            "superlative": "leegst"
           },
           "forms": [
-            "geleegd",
-            "ledigen",
+            "het leegst",
+            "het leegste",
+            "ledig",
             "leeg",
-            "leegde",
-            "leegden",
-            "leegt",
+            "leegs",
+            "leegst",
+            "leegste",
             "lege",
-            "legen",
-            "legend"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
+            "leger",
+            "legere",
+            "legers",
+            "leêg"
           ],
           "senses": [
-            "to empty"
+            "empty, hollow",
+            "listless, lethargic"
           ]
         }
       ]
@@ -9240,35 +9169,13 @@
       "headwords": [
         {
           "word": "men",
-          "pos": "verb",
-          "lemma": "mennen",
-          "verb": {
-            "infinitive": "mennen",
-            "past_singular": "mende",
-            "past_plural": "menden",
-            "past_participle": "gemend",
-            "auxiliary": "hebben"
-          },
+          "pos": "pron",
+          "lemma": "men",
           "forms": [
-            "gemend",
-            "men",
-            "mende",
-            "menden",
-            "menne",
-            "mennen",
-            "mennend",
-            "ment"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
+            "men"
           ],
           "senses": [
-            "to be engaged in any of the above senses",
-            "(transitive) to lead (a) draught animal(s)",
-            "to drive a drawn vehicle (especially chariot) or plow"
+            "one, you, they, everyone"
           ]
         }
       ]
@@ -15660,34 +15567,28 @@
       "headwords": [
         {
           "word": "hard",
-          "pos": "verb",
-          "lemma": "harden",
-          "verb": {
-            "infinitive": "harden",
-            "past_singular": "hardde",
-            "past_plural": "hardden",
-            "past_participle": "gehard",
-            "auxiliary": "hebben"
+          "pos": "adj",
+          "lemma": "hard",
+          "adjective": {
+            "comparative": "harder",
+            "superlative": "hardst"
           },
           "forms": [
-            "gehard",
             "hard",
-            "hardde",
-            "hardden",
             "harde",
-            "harden",
-            "hardend",
-            "hardt"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
+            "harder",
+            "hardere",
+            "harders",
+            "hards",
+            "hardst",
+            "hardste",
+            "het hardst",
+            "het hardste"
           ],
           "senses": [
-            "to render hard(er), more resistant etc",
-            "to endure, bear, stand, tolerate"
+            "hard, strong",
+            "hard, difficult",
+            "hard, rich in calcium (of water)"
           ]
         }
       ]
@@ -20820,32 +20721,17 @@
       "headwords": [
         {
           "word": "gescheiden",
-          "pos": "verb",
-          "lemma": "scheiden",
-          "verb": {
-            "infinitive": "scheiden",
-            "past_singular": "scheidde",
-            "past_plural": "scheidden",
-            "past_participle": "gescheiden",
-            "auxiliary": "hebben"
-          },
+          "pos": "adj",
+          "lemma": "gescheiden",
+          "adjective": {},
           "forms": [
             "gescheiden",
-            "scheid",
-            "scheidde",
-            "scheidden",
-            "scheide",
-            "scheiden",
-            "scheidend",
-            "scheidt"
-          ],
-          "inflection": [
-            "participle",
-            "past"
+            "gescheidens"
           ],
           "senses": [
-            "to divorce",
-            "to separate"
+            "divorced, no longer married",
+            "physically separated, detached, severed",
+            "separate, distinct"
           ]
         }
       ]
@@ -22660,6 +22546,7 @@
             "past_singular": "was",
             "past_plural": "waren",
             "past_participle": "geweest",
+            "auxiliary": "zijn",
             "particle": "waard"
           },
           "forms": [
@@ -25633,32 +25520,26 @@
       "headwords": [
         {
           "word": "verliefd",
-          "pos": "verb",
-          "lemma": "verlieven",
-          "verb": {
-            "infinitive": "verlieven",
-            "past_singular": "verliefde",
-            "past_plural": "verliefden",
-            "past_participle": "verliefd",
-            "auxiliary": "hebben"
+          "pos": "adj",
+          "lemma": "verliefd",
+          "adjective": {
+            "comparative": "verliefder",
+            "superlative": "verliefdst"
           },
           "forms": [
-            "verlief",
+            "het verliefdst",
+            "het verliefdste",
             "verliefd",
             "verliefde",
-            "verliefden",
-            "verlieft",
-            "verlieve",
-            "verlieven",
-            "verlievend"
-          ],
-          "inflection": [
-            "participle",
-            "past"
+            "verliefder",
+            "verliefdere",
+            "verliefders",
+            "verliefds",
+            "verliefdst",
+            "verliefdste"
           ],
           "senses": [
-            "to fall in love",
-            "to make someone fall in love"
+            "in love"
           ]
         }
       ]
@@ -26374,33 +26255,26 @@
       "headwords": [
         {
           "word": "open",
-          "pos": "verb",
-          "lemma": "openen",
-          "verb": {
-            "infinitive": "openen",
-            "past_singular": "opende",
-            "past_plural": "openden",
-            "past_participle": "geopend",
-            "auxiliary": "hebben"
+          "pos": "adj",
+          "lemma": "open",
+          "adjective": {
+            "comparative": "opener",
+            "superlative": "openst"
           },
           "forms": [
-            "geopend",
+            "het openst",
+            "het openste",
             "open",
-            "opende",
-            "openden",
-            "opene",
-            "openen",
-            "openend",
-            "opent"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
+            "opener",
+            "openers",
+            "opens",
+            "openst",
+            "openste"
           ],
           "senses": [
-            "to open"
+            "open, not closed",
+            "open for business",
+            "open, receptive"
           ]
         }
       ]
@@ -27141,7 +27015,8 @@
             "infinitive": "zijn",
             "past_singular": "was",
             "past_plural": "waren",
-            "past_participle": "geweest"
+            "past_participle": "geweest",
+            "auxiliary": "zijn"
           },
           "forms": [
             "ben",
@@ -30879,7 +30754,8 @@
             "infinitive": "zijn",
             "past_singular": "was",
             "past_plural": "waren",
-            "past_participle": "geweest"
+            "past_participle": "geweest",
+            "auxiliary": "zijn"
           },
           "forms": [
             "ben",
@@ -31930,34 +31806,28 @@
       "headwords": [
         {
           "word": "zoet",
-          "pos": "verb",
-          "lemma": "zoeten",
-          "verb": {
-            "infinitive": "zoeten",
-            "past_singular": "zoette",
-            "past_plural": "zoetten",
-            "past_participle": "gezoet",
-            "auxiliary": "hebben"
+          "pos": "adj",
+          "lemma": "zoet",
+          "adjective": {
+            "comparative": "zoeter",
+            "superlative": "zoetst"
           },
           "forms": [
-            "gezoet",
+            "het zoetst",
+            "het zoetste",
             "zoet",
             "zoete",
-            "zoeten",
-            "zoetend",
-            "zoette",
-            "zoetten"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "second-person",
-            "singular",
-            "third-person"
+            "zoeter",
+            "zoetere",
+            "zoeters",
+            "zoets",
+            "zoetst",
+            "zoetste"
           ],
           "senses": [
-            "to sweeten, to make or become sweet"
+            "sweet-tasting",
+            "sweet, pleasant",
+            "fresh, potable, not saline"
           ]
         }
       ]
@@ -33978,7 +33848,8 @@
             "infinitive": "zijn",
             "past_singular": "was",
             "past_plural": "waren",
-            "past_participle": "geweest"
+            "past_participle": "geweest",
+            "auxiliary": "zijn"
           },
           "forms": [
             "ben",
@@ -37049,33 +36920,29 @@
       "headwords": [
         {
           "word": "droog",
-          "pos": "verb",
-          "lemma": "drogen",
-          "verb": {
-            "infinitive": "drogen",
-            "past_singular": "droogde",
-            "past_plural": "droogden",
-            "past_participle": "gedroogd",
-            "auxiliary": "hebben"
+          "pos": "adj",
+          "lemma": "droog",
+          "adjective": {
+            "comparative": "droger",
+            "superlative": "droogst"
           },
           "forms": [
             "droge",
-            "drogen",
-            "drogend",
+            "droger",
+            "drogere",
+            "drogers",
             "droog",
-            "droogde",
-            "droogden",
-            "droogt",
-            "gedroogd"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
+            "droogs",
+            "droogst",
+            "droogste",
+            "het droogst",
+            "het droogste"
           ],
           "senses": [
-            "to dry"
+            "dry (not wet)",
+            "dry, dull, uninspired",
+            "dry",
+            "dry-tasting, not sweet"
           ]
         }
       ]
@@ -42302,33 +42169,15 @@
       "headwords": [
         {
           "word": "beter",
-          "pos": "verb",
-          "lemma": "beteren",
-          "verb": {
-            "infinitive": "beteren",
-            "past_singular": "beterde",
-            "past_plural": "beterden",
-            "past_participle": "gebeterd",
-            "auxiliary": "zijn"
-          },
+          "pos": "adj",
+          "lemma": "beter",
+          "adjective": {},
           "forms": [
-            "beter",
-            "beterde",
-            "beterden",
-            "betere",
-            "beteren",
-            "beterend",
-            "betert",
-            "gebeterd"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
+            "beter"
           ],
           "senses": [
-            "to improve, to become/make better"
+            "not sick anymore",
+            "of high quality"
           ]
         }
       ]
@@ -50471,33 +50320,27 @@
       "headwords": [
         {
           "word": "krom",
-          "pos": "verb",
-          "lemma": "krommen",
-          "verb": {
-            "infinitive": "krommen",
-            "past_singular": "kromde",
-            "past_plural": "kromden",
-            "past_participle": "gekromd",
-            "auxiliary": "hebben"
+          "pos": "adj",
+          "lemma": "krom",
+          "adjective": {
+            "comparative": "krommer",
+            "superlative": "kromst"
           },
           "forms": [
-            "gekromd",
+            "het kromst",
+            "het kromste",
             "krom",
-            "kromde",
-            "kromden",
             "kromme",
-            "krommen",
-            "krommend",
-            "kromt"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
+            "krommer",
+            "krommere",
+            "krommers",
+            "kroms",
+            "kromst",
+            "kromste"
           ],
           "senses": [
-            "to bend, to curve"
+            "bent, curved, not straight",
+            "off, weird, irregular, flawed"
           ]
         }
       ]
@@ -50607,34 +50450,28 @@
       "headwords": [
         {
           "word": "dun",
-          "pos": "verb",
-          "lemma": "dunnen",
-          "verb": {
-            "infinitive": "dunnen",
-            "past_singular": "dunde",
-            "past_plural": "dunden",
-            "past_participle": "gedund",
-            "auxiliary": "hebben"
+          "pos": "adj",
+          "lemma": "dun",
+          "adjective": {
+            "comparative": "dunner",
+            "superlative": "dunst"
           },
           "forms": [
             "dun",
-            "dunde",
-            "dunden",
             "dunne",
-            "dunnen",
-            "dunnend",
-            "dunt",
-            "gedund"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
+            "dunner",
+            "dunnere",
+            "dunners",
+            "duns",
+            "dunst",
+            "dunste",
+            "het dunst",
+            "het dunste"
           ],
           "senses": [
-            "to thin, to become/make slender",
-            "to become/make sparse"
+            "thin, slender",
+            "sparse",
+            "runny"
           ]
         }
       ]
@@ -53195,22 +53032,13 @@
       "headwords": [
         {
           "word": "voldoende",
-          "pos": "verb",
-          "lemma": "voldoend",
-          "verb": {
-            "infinitive": "voldoend"
-          },
+          "pos": "det",
+          "lemma": "voldoende",
           "forms": [
-            "voldoend",
-            "voldoende",
-            "voldoends"
+            "voldoende"
           ],
-          "inflection": [
-            "attributive",
-            "feminine",
-            "masculine",
-            "participle",
-            "singular"
+          "senses": [
+            "sufficient"
           ]
         }
       ]
@@ -53774,24 +53602,35 @@
       "headwords": [
         {
           "word": "gevallen",
-          "pos": "noun",
-          "lemma": "geval",
-          "noun": {
-            "article": "het",
-            "plural": "gevallen",
-            "diminutive": "gevalletje"
+          "pos": "verb",
+          "lemma": "vallen",
+          "verb": {
+            "infinitive": "vallen",
+            "past_singular": "viel",
+            "past_plural": "vielen",
+            "past_participle": "gevallen",
+            "auxiliary": "zijn"
           },
           "forms": [
-            "geval",
             "gevallen",
-            "gevalletje"
+            "val",
+            "valle",
+            "vallen",
+            "vallend",
+            "valt",
+            "viel",
+            "viele",
+            "vielen",
+            "vielt"
           ],
           "inflection": [
-            "plural"
+            "participle",
+            "past"
           ],
           "senses": [
-            "case, situation, instance",
-            "thing"
+            "to fall, to tumble",
+            "to fall, to begin",
+            "to fall, to occur on a certain date"
           ]
         }
       ]
@@ -56298,6 +56137,7 @@
             "past_singular": "was",
             "past_plural": "waren",
             "past_participle": "geweest",
+            "auxiliary": "zijn",
             "particle": "het eens"
           },
           "forms": [
@@ -58368,34 +58208,26 @@
       "headwords": [
         {
           "word": "doof",
-          "pos": "verb",
-          "lemma": "doven",
-          "verb": {
-            "infinitive": "doven",
-            "past_singular": "doofde",
-            "past_plural": "doofden",
-            "past_participle": "gedoofd",
-            "auxiliary": "hebben"
+          "pos": "adj",
+          "lemma": "doof",
+          "adjective": {
+            "comparative": "dover",
+            "superlative": "doofst"
           },
           "forms": [
             "doof",
-            "doofde",
-            "doofden",
-            "dooft",
+            "doofs",
+            "doofst",
+            "doofste",
             "dove",
-            "doven",
-            "dovend",
-            "gedoofd"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
+            "dover",
+            "dovere",
+            "dovers",
+            "het doofst",
+            "het doofste"
           ],
           "senses": [
-            "to extinguish",
-            "to muffle, to deaden (a sound)"
+            "deaf"
           ]
         }
       ]
@@ -58412,6 +58244,7 @@
             "past_singular": "was",
             "past_plural": "waren",
             "past_participle": "geweest",
+            "auxiliary": "zijn",
             "particle": "verkouden"
           },
           "forms": [
@@ -59134,32 +58967,17 @@
       "headwords": [
         {
           "word": "verslaafd",
-          "pos": "verb",
-          "lemma": "verslaven",
-          "verb": {
-            "infinitive": "verslaven",
-            "past_singular": "verslaafde",
-            "past_plural": "verslaafden",
-            "past_participle": "verslaafd",
-            "auxiliary": "hebben"
-          },
+          "pos": "adj",
+          "lemma": "verslaafd",
+          "adjective": {},
           "forms": [
-            "verslaaf",
             "verslaafd",
             "verslaafde",
-            "verslaafden",
-            "verslaaft",
-            "verslave",
-            "verslaven",
-            "verslavend"
-          ],
-          "inflection": [
-            "participle",
-            "past"
+            "verslaafds"
           ],
           "senses": [
-            "to addict",
-            "to make a slave of"
+            "addicted to",
+            "depending on (drugs or medications)"
           ]
         }
       ]
@@ -62925,44 +62743,25 @@
       "headwords": [
         {
           "word": "opgewonden",
-          "pos": "verb",
-          "lemma": "opwinden",
-          "verb": {
-            "infinitive": "opwinden",
-            "past_singular": "wond op",
-            "past_plural": "wonden op",
-            "past_participle": "opgewonden",
-            "auxiliary": "hebben",
-            "particle": "op"
+          "pos": "adj",
+          "lemma": "opgewonden",
+          "adjective": {
+            "comparative": "opgewondener",
+            "superlative": "opgewondenst"
           },
           "forms": [
+            "het opgewondenst",
+            "het opgewondenste",
             "opgewonden",
-            "opwind",
-            "opwinde",
-            "opwinden",
-            "opwindend",
-            "opwindt",
-            "opwond",
-            "opwonde",
-            "opwonden",
-            "opwondt",
-            "wind op",
-            "winde op",
-            "winden op",
-            "windt op",
-            "wond op",
-            "wonde op",
-            "wonden op",
-            "wondt op"
-          ],
-          "inflection": [
-            "participle",
-            "past"
+            "opgewondener",
+            "opgewondeners",
+            "opgewondens",
+            "opgewondenst",
+            "opgewondenste"
           ],
           "senses": [
-            "to agitate, to excite",
-            "to wind, to wind up",
-            "to get agitated"
+            "excited",
+            "agitated"
           ]
         }
       ]
@@ -63009,38 +62808,26 @@
       "headwords": [
         {
           "word": "teleurgesteld",
-          "pos": "verb",
-          "lemma": "teleurstellen",
-          "verb": {
-            "infinitive": "teleurstellen",
-            "past_singular": "stelde teleur",
-            "past_plural": "stelden teleur",
-            "past_participle": "teleurgesteld",
-            "auxiliary": "hebben",
-            "particle": "teleur"
+          "pos": "adj",
+          "lemma": "teleurgesteld",
+          "adjective": {
+            "comparative": "teleurgestelder",
+            "superlative": "teleurgesteldst"
           },
           "forms": [
-            "stel teleur",
-            "stelde teleur",
-            "stelden teleur",
-            "stelle teleur",
-            "stellen teleur",
-            "stelt teleur",
+            "het teleurgesteldst",
+            "het teleurgesteldste",
             "teleurgesteld",
-            "teleurstel",
-            "teleurstelde",
-            "teleurstelden",
-            "teleurstelle",
-            "teleurstellen",
-            "teleurstellend",
-            "teleurstelt"
-          ],
-          "inflection": [
-            "participle",
-            "past"
+            "teleurgestelde",
+            "teleurgestelder",
+            "teleurgesteldere",
+            "teleurgestelders",
+            "teleurgestelds",
+            "teleurgesteldst",
+            "teleurgesteldste"
           ],
           "senses": [
-            "to disappoint"
+            "disappointed"
           ]
         }
       ]
@@ -63115,32 +62902,16 @@
       "headwords": [
         {
           "word": "verward",
-          "pos": "verb",
-          "lemma": "verwarren",
-          "verb": {
-            "infinitive": "verwarren",
-            "past_singular": "verwarde",
-            "past_plural": "verwarden",
-            "past_participle": "verward",
-            "auxiliary": "hebben"
-          },
+          "pos": "adj",
+          "lemma": "verward",
+          "adjective": {},
           "forms": [
-            "verwar",
             "verward",
             "verwarde",
-            "verwarden",
-            "verwarre",
-            "verwarren",
-            "verwarrend",
-            "verwart"
-          ],
-          "inflection": [
-            "participle",
-            "past"
+            "verwards"
           ],
           "senses": [
-            "to confuse, confound, befuddle",
-            "to tangle"
+            "confused"
           ]
         }
       ]
@@ -63602,36 +63373,29 @@
       "headwords": [
         {
           "word": "gestrest",
-          "pos": "verb",
-          "lemma": "stressen",
-          "verb": {
-            "infinitive": "stressen",
-            "past_singular": "streste",
-            "past_plural": "stresten",
-            "past_participle": "gestrest",
-            "auxiliary": "hebben"
+          "pos": "adj",
+          "lemma": "gestrest",
+          "adjective": {
+            "comparative": "gestrester",
+            "superlative": "meest gestrest"
           },
           "forms": [
+            "gestressed",
             "gestresst",
             "gestrest",
-            "stres",
-            "stress",
-            "stresse",
-            "stressen",
-            "stressend",
-            "stresst",
-            "stresste",
-            "stressten",
-            "strest",
-            "streste",
-            "stresten"
-          ],
-          "inflection": [
-            "participle",
-            "past"
+            "gestreste",
+            "gestrester",
+            "gestrestere",
+            "gestresters",
+            "gestrests",
+            "gestrestst",
+            "gestrestste",
+            "het gestrestst",
+            "het gestrestste",
+            "meest gestrest"
           ],
           "senses": [
-            "to be stressed"
+            "stressed (mentally/emotionally)"
           ]
         }
       ]

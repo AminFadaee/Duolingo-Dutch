@@ -83,7 +83,9 @@ diminutive of nouns; past forms, participle, auxiliary and separable particle of
 superlative of adjectives; the grammatical form of inflected words; and the register and common meanings of the base
 word. Inflected entries such as *leest* point to their base word (*lezen*), and verb phrases such as *in opstand
 komen* are treated like separable verbs. When Wiktionary has several entries for a word, the one whose meaning
-matches the Duolingo gloss wins, preferring a verb for glosses starting with "to" and then the first gloss.
+matches the Duolingo gloss wins, preferring a verb for glosses starting with "to" and then the first gloss. A form of
+another verb (*dun* from *dunnen*) only wins over a word of its own (*dun*, thin) when the word is taught as a verb:
+its gloss starts with "to" or its skill teaches verbs.
 
 Meanings marked archaic, dated, regional, slang, rare and the like are left out. The rest are ordered by how often
 their words appear in the English translations of the word's Tatoeba sentences, weighted towards Wiktionary's own

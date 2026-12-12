@@ -64,6 +64,8 @@ def test_noun_article(gender, article):
     [
         ({"name": "nl-conj-st", "args": {}}, "hebben"),
         ({"name": "nl-conj-wk", "args": {"aux": "zijn"}}, "zijn"),
+        ({"name": "nl-conj-st", "args": {"trans": "unacc"}}, "zijn"),
+        ({"name": "nl-conj-st", "args": {"trans": "erg"}}, "hebben"),
         ({"name": "nl-conj-irr", "args": {"1": "zijn"}}, None),
         (None, None),
     ],
@@ -195,3 +197,18 @@ def test_choose_entry_ignores_notes_and_breaks_ties_on_the_first_gloss():
     assert entry["senses"][0]["glosses"] == ["sample; small representative quantity"]
     entry, _ = choose_entry(Part("je", None, ("je",)), content_words("you your"), entries, first_gloss=content_words("you"))
     assert entry["pos"] == "pron"
+
+
+def test_choose_entry_keeps_a_word_over_a_verb_it_inflects_unless_taught_as_a_verb():
+    entries = {
+        "dun": [
+            {"word": "dun", "pos": "adj", "senses": [{"glosses": ["thin"]}]},
+            {"word": "dun", "pos": "verb", "senses": [{"form_of": [{"word": "dunnen"}], "glosses": ["inflection of dunnen"]}]},
+        ],
+        "dunnen": [{"word": "dunnen", "pos": "verb", "senses": [{"glosses": ["to thin"]}]}],
+    }
+    part = Part("dun", None, ("dun",))
+    entry, _ = choose_entry(part, content_words("thin"), entries)
+    assert entry["pos"] == "adj"
+    entry, lemma = choose_entry(part, content_words("thin"), entries, verb_skill=True)
+    assert (entry["pos"], lemma["word"]) == ("verb", "dunnen")
