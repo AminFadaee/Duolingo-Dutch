@@ -4,3 +4,7 @@ scratch/
 __pycache__/
 .cache/
 build/
+decks/*
+!decks/dutch-beyond-duolingo/
+decks/dutch-beyond-duolingo/*
+!decks/dutch-beyond-duolingo/deck.json

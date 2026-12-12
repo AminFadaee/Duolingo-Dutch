@@ -10,6 +10,7 @@ DATA = Path("data")
 CACHE = Path(".cache")
 BUILD = Path("build")
 WORD_OVERRIDES = "word_overrides.json"
+SAMPLE = 30
 
 
 def compact(value: object) -> object:
@@ -49,6 +50,42 @@ def run_scrape(args: argparse.Namespace) -> None:
     write_json(args.output, scrape())
 
 
+def run_collect(args: argparse.Namespace) -> None:
+    from wordfreq import zipf_frequency
+
+    from duolingo_anki.collect import Collector, collect, covered_words, references, spellings
+    from duolingo_anki.decks import Deck
+    from duolingo_anki.levels import NT2LEX_URL, plural_owners, read_nt2lex
+    from duolingo_anki.lexicon import WIKTIONARY_URL, load_entries
+    from duolingo_anki.sources import download
+
+    deck = Deck.load(args.data_dir)
+    lists = [(source, (args.data_dir / source.file).read_text(encoding="utf-8").splitlines()) for source in deck.lists]
+    nt2lex = read_nt2lex(download(NT2LEX_URL, args.cache_dir).path)
+    wiktionary_path = download(WIKTIONARY_URL, args.cache_dir).path
+    complements = [json.loads((path / "lexicon.json").read_text(encoding="utf-8"))["entries"] for path in deck.complements]
+    covered, covered_nouns = covered_words(complements), covered_words(complements, "noun")
+    wanted = {spelling for word in nt2lex.evidence for spelling in spellings(word)}
+    wanted |= {spelling for _, lines in lists for line in lines for spelling in spellings(line.partition("=")[0].strip())}
+    wiktionary = load_entries(wiktionary_path, wanted)
+    referred = {spelling for entries in wiktionary.values() for entry in entries for word in references(entry) for spelling in spellings(word)}
+    wiktionary.update(load_entries(wiktionary_path, referred - wiktionary.keys()))
+    collector = Collector(
+        nt2lex,
+        wiktionary,
+        covered,
+        covered_nouns,
+        plural_owners(wiktionary_path, covered_nouns),
+        lambda word: zipf_frequency(word, "nl"),
+    )
+    collection = collect(collector, lists, deck.nt2lex)
+    write_json(args.output, [{"dutch": word.dutch, "translation": word.translation, "tag": word.tag} for word in collection.words])
+    for reason, words in collection.skipped.items():
+        print(f"Skipped, {reason}: {len(words)}", file=sys.stderr)
+        print(f"  {', '.join(words[:SAMPLE])}{', …' if len(words) > SAMPLE else ''}", file=sys.stderr)
+    print(f"Collected {len(collection.words)} words", file=sys.stderr)
+
+
 def run_lexicon(args: argparse.Namespace) -> None:
     from duolingo_anki.lexicon import WIKTIONARY_URL, build_lexicon
     from duolingo_anki.senses import order_senses, split_candidates, taught_sense_report
@@ -83,6 +120,7 @@ def run_lexicon(args: argparse.Namespace) -> None:
 def run_sentences(args: argparse.Namespace) -> None:
     from duolingo_anki.cards import article_twins
     from duolingo_anki.deck import entries as deck_entries
+    from duolingo_anki.decks import Deck
     from duolingo_anki.english import Meaning
     from duolingo_anki.opus import CORPORA, latest_url
     from duolingo_anki.sentences import find_examples
@@ -109,7 +147,8 @@ def run_sentences(args: argparse.Namespace) -> None:
         {name: item.path for name, item in corpora.items()},
         Wikis(),
         Translator(),
-        json.loads(args.overrides.read_text(encoding="utf-8")),
+        json.loads(args.overrides.read_text(encoding="utf-8")) if args.overrides.exists() else {},
+        [entry for path in Deck.load(args.data_dir).complements for entry in json.loads((path / "lexicon.json").read_text(encoding="utf-8"))["entries"]],
     )
     write_json(args.output, {
         "sources": {
@@ -153,7 +192,8 @@ def run_levels(args: argparse.Namespace) -> None:
     for _ in range(LEMMA_STEPS):
         related = {word for key in list(wiktionary) for word in grader.base_words(key) + grader.listed_parts(key)}
         wiktionary.update(load_entries(wiktionary_source.path, related - wiktionary.keys()))
-    judged = json.loads(args.words.with_name(WORD_OVERRIDES).read_text(encoding="utf-8"))["levels"]
+    overrides = args.words.with_name(WORD_OVERRIDES)
+    judged = json.loads(overrides.read_text(encoding="utf-8")).get("levels", {}) if overrides.exists() else {}
     graded, ungraded = grade_all(lexicon, grader, judged)
     frequency = {entry["dutch"]: zipf_frequency(frequency_key(entry["dutch"], entry.get("headwords", [])), "nl") for entry in lexicon}
     course = {}
@@ -195,50 +235,48 @@ def run_deck(args: argparse.Namespace) -> None:
 
     built = build_deck(args.data_dir, args.build_dir, args.output)
     report("Removed since the last build", built.removed)
-    print(f"Wrote {built.notes} notes to {args.output}", file=sys.stderr)
+    print(f"Wrote {built.notes} notes to {built.output}", file=sys.stderr)
+
+
+COMMANDS = {
+    "scrape": ("scrape vocabulary from the Duolingo wiki", run_scrape, {"output": "words.json"}),
+    "collect": ("collect a custom deck's words from its sources", run_collect, {"output": "words.json"}),
+    "lexicon": ("look up forms and base words in Wiktionary", run_lexicon, {"words": "words.json", "output": "lexicon.json"}),
+    "sentences": (
+        "pick example sentences from Tatoeba, OPUS and Dutch wikis",
+        run_sentences,
+        {"words": "words.json", "lexicon": "lexicon.json", "output": "sentences.json", "overrides": "sentence_overrides.json"},
+    ),
+    "levels": (
+        "grade each word with a CEFR level and a study tier",
+        run_levels,
+        {"words": "words.json", "lexicon": "lexicon.json", "output": "levels.json"},
+    ),
+    "audio": (
+        "speak each word and its example sentence with Supertonic",
+        run_audio,
+        {"sentences": "sentences.json", "lexicon": "lexicon.json", "output": "audio.json", "audio_dir": "audio"},
+    ),
+    "deck": ("build the Anki package from the committed data", run_deck, {}),
+}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="duolingo-anki")
     commands = parser.add_subparsers(required=True)
-
-    scrape_parser = commands.add_parser("scrape", help="scrape vocabulary from the Duolingo wiki")
-    scrape_parser.add_argument("--output", type=Path, default=DATA / "words.json")
-    scrape_parser.set_defaults(run=run_scrape)
-
-    lexicon_parser = commands.add_parser("lexicon", help="look up forms and base words in Wiktionary")
-    lexicon_parser.add_argument("--words", type=Path, default=DATA / "words.json")
-    lexicon_parser.add_argument("--output", type=Path, default=DATA / "lexicon.json")
-    lexicon_parser.add_argument("--cache-dir", type=Path, default=CACHE)
-    lexicon_parser.set_defaults(run=run_lexicon)
-
-    sentences_parser = commands.add_parser("sentences", help="pick example sentences from Tatoeba, OPUS and Dutch wikis")
-    sentences_parser.add_argument("--words", type=Path, default=DATA / "words.json")
-    sentences_parser.add_argument("--lexicon", type=Path, default=DATA / "lexicon.json")
-    sentences_parser.add_argument("--output", type=Path, default=DATA / "sentences.json")
-    sentences_parser.add_argument("--overrides", type=Path, default=DATA / "sentence_overrides.json")
-    sentences_parser.add_argument("--cache-dir", type=Path, default=CACHE)
-    sentences_parser.set_defaults(run=run_sentences)
-
-    levels_parser = commands.add_parser("levels", help="grade each word with a CEFR level and a study tier")
-    levels_parser.add_argument("--words", type=Path, default=DATA / "words.json")
-    levels_parser.add_argument("--lexicon", type=Path, default=DATA / "lexicon.json")
-    levels_parser.add_argument("--output", type=Path, default=DATA / "levels.json")
-    levels_parser.add_argument("--cache-dir", type=Path, default=CACHE)
-    levels_parser.set_defaults(run=run_levels)
-
-    audio_parser = commands.add_parser("audio", help="speak each word and its example sentence with Supertonic")
-    audio_parser.add_argument("--sentences", type=Path, default=DATA / "sentences.json")
-    audio_parser.add_argument("--lexicon", type=Path, default=DATA / "lexicon.json")
-    audio_parser.add_argument("--output", type=Path, default=DATA / "audio.json")
-    audio_parser.add_argument("--audio-dir", type=Path, default=DATA / "audio")
-    audio_parser.set_defaults(run=run_audio)
-
-    deck_parser = commands.add_parser("deck", help="build the Anki package from the committed data")
-    deck_parser.add_argument("--data-dir", type=Path, default=DATA)
-    deck_parser.add_argument("--build-dir", type=Path, default=BUILD)
-    deck_parser.add_argument("--output", type=Path, default=BUILD / "duolingo_dutch.apkg")
-    deck_parser.set_defaults(run=run_deck)
+    for name, (help_text, run, files) in COMMANDS.items():
+        command = commands.add_parser(name, help=help_text)
+        command.add_argument("--data-dir", type=Path, default=DATA, help="the deck's data folder, with its deck.json")
+        for option, file in files.items():
+            command.add_argument(f"--{option.replace('_', '-')}", type=Path, help=f"default: <data-dir>/{file}")
+        command.add_argument("--cache-dir", type=Path, default=CACHE)
+        if name == "deck":
+            command.add_argument("--build-dir", type=Path, default=BUILD)
+            command.add_argument("--output", type=Path, help="default: <build-dir>/<package from deck.json>")
+        command.set_defaults(run=run, files=files)
 
     args = parser.parse_args()
+    for option, file in args.files.items():
+        if getattr(args, option) is None:
+            setattr(args, option, args.data_dir / file)
     args.run(args)

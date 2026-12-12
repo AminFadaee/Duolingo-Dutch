@@ -73,6 +73,7 @@ class Graded:
 class NT2Lex:
     evidence: dict[str, dict[str, Evidence]] = field(default_factory=dict)
     usage: dict[str, list[float]] = field(default_factory=dict)
+    tags: dict[str, set[str]] = field(default_factory=dict)
 
     def __contains__(self, word: str) -> bool:
         return word.lower() in self.evidence
@@ -112,6 +113,7 @@ def read_nt2lex(path: Path) -> NT2Lex:
             by_tag = nt2lex.evidence.setdefault(word, {})
             if tag not in by_tag or evidence.key() < by_tag[tag].key():
                 by_tag[tag] = evidence
+            nt2lex.tags.setdefault(word, set()).add(row[1])
             totals = nt2lex.usage.setdefault(word, [0.0] * len(NT2LEX_LEVELS))
             for index, column in enumerate(usage):
                 totals[index] += 0.0 if row[column] == ABSENT else float(row[column])

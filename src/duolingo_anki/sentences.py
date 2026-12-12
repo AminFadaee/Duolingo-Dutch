@@ -21,6 +21,7 @@ WRITTEN_SOURCE = "deck"
 REFLEXIVE = "zich "
 REFLEXIVE_PRONOUNS = {"me", "mij", "je", "jou", "zich", "ons", "u", "mezelf", "jezelf", "zichzelf", "onszelf", "uzelf"}
 SUBJECT_PRONOUNS = {"ik", "jij", "je", "hij", "zij", "ze", "het", "wij", "we", "jullie", "u", "men", "er"}
+KNOWN = -1
 
 
 @dataclass(frozen=True)
@@ -388,6 +389,7 @@ def find_examples(
     wikis: Wikis,
     translator: Translator,
     overrides: dict[str, dict | None],
+    known: list[dict] = (),
 ) -> dict[str, Example]:
     rules = {entry["dutch"]: build_rules(entry["dutch"], entry.get("headwords", [])) for entry in lexicon}
     if stale := sorted(overrides.keys() - rules.keys()):
@@ -399,7 +401,7 @@ def find_examples(
         entry["dutch"]: Target.of(entry, meanings.get(entry["dutch"], Meaning()), positions[entry["dutch"]])
         for entry in lexicon
     }
-    vocabulary = Vocabulary(lexicon, positions)
+    vocabulary = Vocabulary([*known, *lexicon], {**{entry["dutch"]: KNOWN for entry in known}, **positions})
     examples = from_tatoeba(tatoeba, {**searched, **{text: rules[text] for text in chosen}}, targets, vocabulary, translator, chosen)
     from_opus(corpora, searched, targets, vocabulary, examples)
     for relaxed in (False, True):

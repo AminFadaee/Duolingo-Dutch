@@ -1,0 +1,14 @@
+{
+  "name": "Dutch Beyond Duolingo",
+  "tag_prefix": "DBD",
+  "media_prefix": "dbd",
+  "package": "dutch_beyond_duolingo.apkg",
+  "repository": "https://github.com/AminFadaee/Duolingo-Dutch",
+  "complements": ["data"],
+  "sources": {"nt2lex": {"min_zipf": 3.0}},
+  "description": [
+    "<b>Dutch Beyond Duolingo</b>: the words a learner of Dutch meets in textbooks up to B2 that Duolingo's Dutch course doesn't teach, each with its forms, a real example sentence and Dutch audio. A companion to the Duolingo Dutch deck: no word is in both.",
+    "Three cards per word: Dutch to English, English to Dutch and listening. Notes are tagged with their word type (<code>DBD::Noun</code>) and CEFR level and tier (<code>DBD::Level::A2::Essential</code>, then Core and Extended); use a filtered deck to study one tag, and suspend cards rather than deleting them, because deleted cards come back when you import an update.",
+    "Word list and levels from NT2Lex and wordfreq; forms and meanings from Wiktionary; sentences from Tatoeba, OPUS, Wiktionary and Wikipedia; translations of untranslated sentences by Opus-MT; audio by Supertonic. Shared under CC BY-SA 4.0."
+  ]
+}
