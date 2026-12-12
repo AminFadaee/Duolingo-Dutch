@@ -46,6 +46,7 @@ FIELDS = (
     "OtherMeanings",
     "Listen",
     "ListenHint",
+    "Level",
 )
 SOURCE_NAMES = {
     "tatoeba": "Tatoeba",
@@ -72,6 +73,7 @@ LISTEN_HINT = '{{#ListenHint}}<div class="cue">{{ListenHint}}</div>{{/ListenHint
 HINT = '{{#Hint}}<div class="cue">{{Hint}}</div>{{/Hint}}'
 FORMS = '{{#Forms}}<div class="forms">{{Forms}}</div>{{/Forms}}'
 DIVIDER = '<hr id="answer">'
+LEVEL = '{{#Level}}<div class="level">{{Level}}</div>{{/Level}}'
 TYPE_ANSWER = '{{#TypeAnswer}}<div class="typed">{{type:TypeAnswer}}</div>{{/TypeAnswer}}'
 
 
@@ -88,17 +90,17 @@ class Template:
 TEMPLATES = (
     Template(
         "Dutch to English",
-        f"{DUTCH}{{{{WordAudio}}}}{SENTENCE_LINE}",
+        f"{LEVEL}{DUTCH}{{{{WordAudio}}}}{SENTENCE_LINE}",
         f"{{{{FrontSide}}}}{DIVIDER}{ENGLISH}{ALSO}{FORMS}{SENTENCE_DETAILS}",
     ),
     Template(
         "English to Dutch",
-        f"{ENGLISH}{HINT}{TYPE_ANSWER}",
+        f"{LEVEL}{ENGLISH}{HINT}{TYPE_ANSWER}",
         f"{{{{FrontSide}}}}{DIVIDER}{DUTCH}{{{{WordAudio}}}}{ALSO}{FORMS}{SENTENCE}",
     ),
     Template(
         "Listening",
-        f'{{{{#Listen}}}}<div class="prompt">Listen</div>{{{{WordAudio}}}}{LISTEN_HINT}{TYPE_ANSWER}'
+        f'{{{{#Listen}}}}{LEVEL}<div class="prompt">Listen</div>{{{{WordAudio}}}}{LISTEN_HINT}{TYPE_ANSWER}'
         f'{{{{#Sentence}}}}<div class="hint">{SENTENCE_PLAYER} sentence</div>{{{{/Sentence}}}}{{{{/Listen}}}}',
         f"{{{{FrontSide}}}}{DIVIDER}{DUTCH}{ENGLISH}{ALSO}{FORMS}{SENTENCE}",
     ),
@@ -118,6 +120,7 @@ CSS = """
 .also { font-size: 15px; color: var(--soft); margin: 2px auto 0; max-width: 32em; }
 .cue { font-size: 16px; color: var(--muted); margin-top: 2px; }
 .forms { font-size: 16px; color: var(--soft); margin-top: 6px; }
+.level { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .prompt { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
 hr#answer { border: none; border-top: 1px solid var(--line); width: min(60%, 360px); margin: 16px auto; }
 .sentence { font-size: 20px; margin: 22px auto 4px; max-width: 32em; line-height: 1.45; }
@@ -140,6 +143,10 @@ button.play {
 """
 
 
+def level_text(level: dict | None) -> str:
+    return f"{level['level']} · {level['tier']}" if level else ""
+
+
 def stable_id(name: str) -> int:
     return int(hashlib.sha256(name.encode()).hexdigest()[:12], 16) % (1 << 40) + (1 << 30)
 
@@ -149,10 +156,11 @@ def description() -> str:
 <p><b>{DECK_NAME}</b>: the vocabulary of Duolingo's Dutch course, each word with its forms, a real example sentence
 and Dutch audio.</p>
 <p>Three cards per word: Dutch to English, English to Dutch and listening (none for names). Notes are tagged with their Duolingo skill
-(<code>DD::Basics_1</code>) and word type (<code>DD::Noun</code>); use a filtered deck to study one tag, and suspend
+(<code>DD::Basics_1</code>), word type (<code>DD::Noun</code>) and CEFR level and tier
+(<code>DD::Level::A1::Essential</code>, then Core and Extended); use a filtered deck to study one tag, and suspend
 cards rather than deleting them, because deleted cards come back when you import an update. Sentences tagged
 <code>DD::Machine_translated</code> have a machine translation.</p>
-<p>Word list from the Duolingo wiki; forms from Wiktionary; sentences from Tatoeba, OPUS, Wiktionary and Wikipedia;
+<p>Word list from the Duolingo wiki; forms from Wiktionary; levels from NT2Lex and wordfreq; sentences from Tatoeba, OPUS, Wiktionary and Wikipedia;
 translations of untranslated sentences by Opus-MT; audio by Supertonic. Shared under CC BY-SA 4.0.</p>
 <p>Source code, data and new releases: <a href="{REPOSITORY_URL}">{REPOSITORY_URL.removeprefix("https://")}</a>.
 Built {date.today().isoformat()}.</p>
@@ -251,6 +259,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
     changes = check_keys(read(NOTE_KEYS) if (data_dir / NOTE_KEYS).exists() else keys, keys, aliases)
     lexicon = pinned({entry["dutch"]: entry.get("headwords", []) for entry in read("lexicon.json")["entries"]}, overrides["articles"])
     audio = {entry["dutch"]: entry for entry in read("audio.json")["entries"]}
+    levels = {entry["dutch"]: entry for entry in read("levels.json")["entries"]}
     media = MediaLibrary(data_dir / "audio", build_dir / "media")
     model = genanki.Model(
         MODEL_ID,
@@ -287,8 +296,9 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
             "OtherMeanings": html.escape("; ".join(other_meanings(headwords, entry.translations))),
             "Listen": "1" if word_audio and listenable(headwords) else "",
             "ListenHint": html.escape("; ".join(entry.translations)) if entry.dutch in alike else "",
+            "Level": level_text(levels.get(entry.dutch)),
         }
-        tags = word_tags(entry.skills, headwords, bool(example and example.get("translated_by")))
+        tags = word_tags(entry.skills, headwords, bool(example and example.get("translated_by")), levels.get(entry.dutch))
         deck.add_note(genanki.Note(
             model=model,
             fields=[values[field] for field in FIELDS],

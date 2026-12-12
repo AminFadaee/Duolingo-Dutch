@@ -31,6 +31,7 @@ def test_tags():
         "DD::Machine_translated", "DD::Separable_verb", "DD::Verb", "DD::Verbs_Present",
     ]
     assert "DD::Separable_verb" not in word_tags([], [PHRASE], False)
+    assert word_tags([], [NOUN], False, {"level": "A2", "tier": "Core"}) == ["DD::Level::A2::Core", "DD::Noun"]
 
 
 def test_article_twins_need_a_the_gloss():

@@ -3,6 +3,7 @@ import json
 import sys
 from collections import defaultdict
 from dataclasses import asdict, is_dataclass
+from importlib.metadata import version
 from pathlib import Path
 
 DATA = Path("data")
@@ -135,6 +136,43 @@ def run_sentences(args: argparse.Namespace) -> None:
     report("Sentence shared by several words", [f"{', '.join(words)}: {text}" for text, words in sharing.items() if len(words) > 1])
 
 
+def run_levels(args: argparse.Namespace) -> None:
+    from wordfreq import zipf_frequency
+
+    from duolingo_anki.levels import (
+        NT2LEX_URL, SHARES, Grader, assign_tiers, frequency_key, grade_all, lookup_words, read_nt2lex, word_group,
+    )
+    from duolingo_anki.lexicon import WIKTIONARY_URL, load_entries
+    from duolingo_anki.sources import download
+
+    lexicon = json.loads(args.lexicon.read_text(encoding="utf-8"))["entries"]
+    nt2lex_source, wiktionary_source = download(NT2LEX_URL, args.cache_dir), download(WIKTIONARY_URL, args.cache_dir)
+    wiktionary = load_entries(wiktionary_source.path, lookup_words(lexicon))
+    grader = Grader(read_nt2lex(nt2lex_source.path), wiktionary)
+    related = {word for key in list(wiktionary) for word in grader.lemmas(key) + grader.listed_parts(key)}
+    wiktionary.update(load_entries(wiktionary_source.path, related - wiktionary.keys()))
+    judged = json.loads(args.words.with_name(WORD_OVERRIDES).read_text(encoding="utf-8"))["levels"]
+    graded, ungraded = grade_all(lexicon, grader, judged)
+    frequency = {entry["dutch"]: zipf_frequency(frequency_key(entry["dutch"], entry.get("headwords", [])), "nl") for entry in lexicon}
+    course = {}
+    for word in read_words(args.words):
+        course.setdefault(word.dutch, -len(course))
+    groups = {entry["dutch"]: word_group(entry.get("headwords", [])) for entry in lexicon}
+    tiers = assign_tiers(graded, groups, [frequency, course], SHARES)
+    write_json(args.output, {
+        "sources": {
+            "nt2lex": {"url": nt2lex_source.url, "last_modified": nt2lex_source.last_modified, "license": "CC BY-NC-SA 4.0"},
+            "wiktionary": {"url": wiktionary_source.url, "last_modified": wiktionary_source.last_modified},
+            "wordfreq": {"version": version("wordfreq"), "license": "CC BY-SA 4.0"},
+        },
+        "entries": [
+            {"dutch": dutch, "level": item.level, "tier": tiers[dutch].label, "basis": item.basis, "parts": list(item.parts)}
+            for dutch, item in graded.items()
+        ],
+    })
+    report("Without a level", ungraded)
+
+
 def run_audio(args: argparse.Namespace) -> None:
     from duolingo_anki.audio import MODEL as TTS_MODEL
     from duolingo_anki.audio import VOICES, Speaker, build_audio
@@ -179,6 +217,13 @@ def main() -> None:
     sentences_parser.add_argument("--overrides", type=Path, default=DATA / "sentence_overrides.json")
     sentences_parser.add_argument("--cache-dir", type=Path, default=CACHE)
     sentences_parser.set_defaults(run=run_sentences)
+
+    levels_parser = commands.add_parser("levels", help="grade each word with a CEFR level and a study tier")
+    levels_parser.add_argument("--words", type=Path, default=DATA / "words.json")
+    levels_parser.add_argument("--lexicon", type=Path, default=DATA / "lexicon.json")
+    levels_parser.add_argument("--output", type=Path, default=DATA / "levels.json")
+    levels_parser.add_argument("--cache-dir", type=Path, default=CACHE)
+    levels_parser.set_defaults(run=run_levels)
 
     audio_parser = commands.add_parser("audio", help="speak each word and its example sentence with Supertonic")
     audio_parser.add_argument("--sentences", type=Path, default=DATA / "sentences.json")

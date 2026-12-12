@@ -195,8 +195,10 @@ def tag(*parts: str) -> str:
     return "::".join([TAG_PREFIX, *(TAG_UNSAFE.sub("_", part).strip("_") for part in parts)])
 
 
-def word_tags(skills: list[str], headwords: list[dict], machine_translated: bool) -> list[str]:
+def word_tags(skills: list[str], headwords: list[dict], machine_translated: bool, level: dict | None = None) -> list[str]:
     tags = [tag(skill) for skill in skills]
+    if level:
+        tags.append(tag("Level", level["level"], level["tier"]))
     tags += [tag(PARTS_OF_SPEECH[pos]) for headword in headwords if (pos := headword.get("pos")) in PARTS_OF_SPEECH]
     if any(is_separable(headword) for headword in headwords):
         tags.append(tag("Separable_verb"))

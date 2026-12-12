@@ -45,6 +45,7 @@ def write_data(directory):
         "lexicon.json": {"entries": [{"dutch": dutch, "headwords": headwords} for dutch, headwords in LEXICON.items()]},
         "sentences.json": {"entries": [{"dutch": dutch, **({"example": EXAMPLES[dutch]} if dutch in EXAMPLES else {})} for dutch in LEXICON]},
         "audio.json": {"entries": audio},
+        "levels.json": {"entries": [{"dutch": "de man", "level": "A1", "tier": "Essential"}]},
         "word_overrides.json": {"glosses": {}, "articles": {}, "removed": []},
         "guid_aliases.json": {},
     }
@@ -81,6 +82,18 @@ def test_field_values(built):
     assert built["kleine"][1]["Hint"] == "inflected"
     assert built["klein"][1]["Hint"] == ""
     assert built["Gent"][1]["Listen"] == ""
+    assert man["Level"] == "A1 · Essential"
+    assert built["klein"][1]["Level"] == ""
+
+
+def test_notes_are_tagged_with_their_level(tmp_path):
+    write_data(tmp_path / "data")
+    build_deck(tmp_path / "data", tmp_path / "build", tmp_path / "deck.apkg")
+    with zipfile.ZipFile(tmp_path / "deck.apkg") as archive:
+        archive.extract("collection.anki2", tmp_path)
+    tags = dict(sqlite3.connect(tmp_path / "collection.anki2").execute("select substr(flds, 1, instr(flds, char(31)) - 1), tags from notes"))
+    assert "DD::Level::A1::Essential" in tags["de man"].split()
+    assert "DD::Level" not in tags["klein"]
 
 
 def test_words_without_a_sentence_are_kept(built):
