@@ -18,6 +18,7 @@ TEMPLATE = re.compile(r"\{\{[^{}]*\}\}")
 SEARCH_RESULTS = 5
 RETRIES = 6
 RETRY_STATUSES = {429, 503}
+TRANSIENT_ERRORS = {"ratelimited", "maxlag"}
 
 
 @dataclass(frozen=True)
@@ -60,6 +61,15 @@ def plain_text(wikitext: str, page: str) -> str:
     return " ".join(FORMATTING.sub("", text).split())
 
 
+def transient(data: dict) -> bool:
+    code = data.get("error", {}).get("code", "")
+    return code in TRANSIENT_ERRORS or code.startswith("internal_api_error")
+
+
+class WikiError(RuntimeError):
+    pass
+
+
 class Wikis:
     def __init__(self):
         self.client = httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=30, follow_redirects=True)
@@ -67,11 +77,14 @@ class Wikis:
     def query(self, api: str, **params) -> dict:
         for attempt in range(RETRIES):
             response = self.client.get(api, params={"format": "json", "formatversion": 2, **params})
-            if response.status_code not in RETRY_STATUSES or attempt == RETRIES - 1:
+            failed = response.status_code in RETRY_STATUSES or (response.is_success and transient(response.json()))
+            if not failed or attempt == RETRIES - 1:
                 break
             time.sleep(float(response.headers.get("retry-after", 2 ** attempt)))
         response.raise_for_status()
-        return response.json()
+        if transient(data := response.json()):
+            raise WikiError(f"{api}: {data['error'].get('code')}: {data['error'].get('info')}")
+        return data
 
     def wiktionary_examples(self, page: str) -> list[DutchSentence]:
         data = self.query(WIKTIONARY_API, action="parse", page=page, prop="wikitext", redirects=1)
@@ -89,7 +102,7 @@ class Wikis:
     def wikipedia_sentences(self, phrase: str) -> list[DutchSentence]:
         search = self.query(WIKIPEDIA_API, action="query", list="search", srsearch=f'"{phrase}"', srlimit=SEARCH_RESULTS)
         sentences = []
-        for result in search["query"]["search"]:
+        for result in search.get("query", {}).get("search", []):
             pages = self.query(
                 WIKIPEDIA_API, action="query", prop="extracts", explaintext=1, pageids=result["pageid"]
             )["query"]["pages"]
