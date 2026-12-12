@@ -41,9 +41,10 @@ instead:
 - Duolingo skill: `DD::Basics_1`, `DD::Food_2`, …
 - word type: `DD::Noun`, `DD::Verb`, `DD::Adjective`, `DD::Separable_verb`, …
 - `DD::Machine_translated` for the 1.4% of sentences whose translation is machine-made
+- CEFR level and study tier: `DD::Level::A1::Essential`, `DD::Level::B1::Core`, … (see [Levels](#levels))
 
 To study one skill, create a filtered deck (Tools → Create Filtered Deck) and search for
-`deck:"Duolingo Dutch" tag:DD::Food_1`. To skip cards, suspend them rather than deleting them: deleted cards come
+`deck:"Duolingo Dutch" tag:DD::Food_1`, or everything you need for A2 with `tag:DD::Level::A1 or tag:DD::Level::A2`. To skip cards, suspend them rather than deleting them: deleted cards come
 back when you import an update. Updates keep your progress. When an update adds a field to the cards, tick
 "Merge note types" in Anki's import dialog (Anki 23.10 or later) so your existing notes are updated in place.
 
@@ -54,6 +55,7 @@ back when you import an update. Updates keep your progress. When an update adds 
 | Scrape | `scrape` | | `words.json` | [Duolingo wiki](https://duolingo.fandom.com/wiki/Dutch_(Netherlands)) skill pages |
 | Lexicon | `lexicon` | `words.json` | `lexicon.json` | English Wiktionary via [kaikki.org](https://kaikki.org/dictionary/Dutch/), Tatoeba |
 | Sentences | `sentences` | `words.json`, `lexicon.json` | `sentences.json` | Tatoeba, OPUS, Dutch Wiktionary and Wikipedia |
+| Levels | `levels` | `lexicon.json` | `levels.json` | [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/), English Wiktionary, [wordfreq](https://github.com/rspeer/wordfreq) |
 | Audio | `audio` | `sentences.json`, `lexicon.json` | `audio.json`, `audio/` | [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) |
 | Deck | `deck` | all of the above | `build/duolingo_dutch.apkg` | |
 
@@ -120,6 +122,29 @@ deck where no source had a fitting one (*hagelslag*, *ongekookt*). Cards say "tr
 loses that translation. The step lists the words whose translation still misses the meaning and the sentences shared by
 several words.
 
+### Levels
+
+Gives every word a CEFR level and a study tier, for the `DD::Level::<level>::<tier>` tag.
+
+The level comes from [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/), a word list built from Dutch textbooks
+for learners from A1 to C1: the first level at which the word, or its base word (*levend*: *leven*), appears in more
+than one textbook. A word seen in only one textbook takes that textbook's level, unless the parts Wiktionary gives
+for it are seen at a lower level (*warenhuis*: *waren* + *huis*). NT2Lex has no C2, so no word is tagged C2. Words
+NT2Lex doesn't list take the level of their hardest part: compounds by the parts Wiktionary gives (*huurauto*:
+*huren* + *auto*) or, failing that, by splitting into words NT2Lex has; phrases and inflected forms by their words
+(*ik eet*, *in opstand komen*). Names are A1. The rest, about 100 words such as *hoi*, *oceaan* and *vla*, have a
+level set by hand in `word_overrides.json`, which fails the step once a rule covers the word.
+
+The tier says how soon to learn a word within its level. Words of a level are ranked against others of the same
+type (nouns, verbs, adjectives, numbers, the rest) by the average of three ranks: how often textbooks at that level
+use them (NT2Lex), how common they are in Dutch ([wordfreq](https://github.com/rspeer/wordfreq)), and how early the
+course teaches them. The top 30% are **Essential**, the next 40% **Core** and the rest **Extended**; for A1, the
+base everything else builds on, the split is 45%, 35% and 20%. Words found in only one textbook are at most Core,
+and names are Extended. Essential gives you a decent standing at a level, Core prepares you for it, and Extended is
+extra.
+
+Every card shows its level and tier in small letters at the top (*A2 · Core*).
+
 ### Audio
 
 Speaks every word and its example sentence. Each card gets voice F1 or M1, chosen from a hash of the word, and
@@ -136,6 +161,7 @@ default; `uv sync --no-default-groups` skips them when only packaging the commit
 uv run duolingo-anki scrape
 uv run duolingo-anki lexicon
 uv run duolingo-anki sentences
+uv run duolingo-anki levels
 uv run duolingo-anki audio
 uv run duolingo-anki deck
 ```
@@ -155,6 +181,7 @@ Releases are built by GitHub Actions from the committed data, so no pipeline ste
 uv run duolingo-anki scrape
 uv run duolingo-anki lexicon
 uv run duolingo-anki sentences
+uv run duolingo-anki levels
 uv run duolingo-anki audio
 uv run duolingo-anki deck
 git add data
