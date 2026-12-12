@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from duolingo_anki.collect import Candidate, Collector, Skip, collect, covered_words, parse_line, short_gloss
+from duolingo_anki.collect import Candidate, Collector, Skip, collect, covered_words, gloss_by_machine, parse_line, short_gloss
 from duolingo_anki.decks import Deck, ListSource, NT2LexSource, stable_id
 from duolingo_anki.levels import Evidence, NT2Lex
 
@@ -63,13 +63,15 @@ def test_nt2lex_words_need_two_texts_a_meaning_and_enough_use():
 
 
 def test_listed_words_keep_their_gloss_and_skip_what_other_decks_teach():
-    lines = ["# my words", "ochtend = early morning", "keus", "de jongen", "daarna", "ochtend", "gezellig = cosy"]
+    lines = ["# my words", "ochtend = early morning", "keus", "de jongen", "daarna", "ochtend", "gezellig = cosy", "de rotonde"]
     collection = collect(collector({}), [(ListSource("words.txt", tag="Mine"), lines)], None)
+    gloss_by_machine(collection, lambda texts: [{"de rotonde": "The roundabout."}[text] for text in texts])
     assert collection.words == [
         Candidate("ochtend", "de ochtend", "early morning", "Mine"),
         Candidate("keus", "de keus", "choice", "Mine"),
         Candidate("daarna", "daarna", "thereafter, afterwards", "Mine"),
         Candidate("gezellig", "gezellig", "cosy", "Mine"),
+        Candidate("rotonde", "de rotonde", "roundabout", "Machine_glossed"),
     ]
     assert collection.skipped[Skip.IN_OTHER_DECK] == ["jongen"]
     assert collection.skipped[Skip.DUPLICATE] == ["de ochtend"]
@@ -83,6 +85,8 @@ def test_listed_words_keep_their_gloss_and_skip_what_other_decks_teach():
         (["bow (ranged weapon), arc"], "bow (ranged weapon), arc"),
         (["introduction (act or process of introducing"], "introduction"),
         (["each of several parallel driving lanes on a road"], "each of several parallel driving lanes on a road"),
+        (["expression of surprise: gosh"], "gosh"),
+        (["mess as in: a disagreeable mixture of a large quantity of objects in disorder"], "mess"),
     ],
 )
 def test_short_gloss(senses, gloss):
@@ -90,7 +94,7 @@ def test_short_gloss(senses, gloss):
 
 
 def test_parse_line():
-    assert parse_line("  de verrassing = surprise ") == ("verrassing", "surprise")
+    assert parse_line("  de verrassing = surprise ") == ("verrassing", "de verrassing", "surprise")
     assert parse_line("# comment") is None and parse_line("") is None
 
 

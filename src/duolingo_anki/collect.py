@@ -1,13 +1,15 @@
 import re
 from collections import defaultdict
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import StrEnum
 
 from duolingo_anki.decks import ListSource, NT2LexSource
 from duolingo_anki.levels import ARTICLE, LEVELS, Evidence, NT2Lex
 from duolingo_anki.lexicon import noun_article
-from duolingo_anki.senses import common_senses
+from duolingo_anki.english import Meaning
+from duolingo_anki.matching import build_rules
+from duolingo_anki.senses import by_usage, common_senses
 
 EXCLUDED_TAGS = ("SPEC", "VZ(fin)", "TW")
 WIKTIONARY_POS = {"N": "noun", "WW": "verb", "ADJ": "adj", "BW": "adv", "VZ": "prep", "VNW": "pron", "VG": "conj", "TSW": "intj"}
@@ -16,9 +18,13 @@ MAX_GLOSS_WORDS = 4
 OUTSIDE_PARENTHESES = re.compile(r"[,;](?![^()]*\))")
 LONG_PARENTHESIS = re.compile(r"\s*\((?:[^()\s]+\s+){2,}[^()]*\)")
 UNCLOSED_PARENTHESIS = re.compile(r"\s*\([^)]*$")
+AS_IN = re.compile(r"\s+as in$")
+LEADING_THE = re.compile(r"^the\s+", re.IGNORECASE)
 LEADING_ARTICLE = re.compile(r"^(?:a|an|the)\s+", re.IGNORECASE)
 COMMENT = "#"
+MACHINE_GLOSSED = "Machine_glossed"
 PRONOMINAL = "pronominal"
+FORM_TAG = "form-of"
 
 
 class Skip(StrEnum):
@@ -31,7 +37,7 @@ class Skip(StrEnum):
 
 
 @dataclass(frozen=True)
-class Meaning:
+class Definition:
     entry: dict
     senses: list[str]
 
@@ -49,13 +55,17 @@ class Collection:
     words: list[Candidate] = field(default_factory=list)
     skipped: dict[Skip, list[str]] = field(default_factory=lambda: defaultdict(list))
     keys: set[str] = field(default_factory=set)
+    definitions: dict[str, Definition] = field(default_factory=dict)
+    untranslated: list[Candidate] = field(default_factory=list)
 
-    def add(self, candidate: Candidate) -> None:
+    def add(self, candidate: Candidate, definition: Definition | None = None) -> None:
         if candidate.key in self.keys:
             self.skipped[Skip.DUPLICATE].append(candidate.dutch)
-        else:
-            self.keys.add(candidate.key)
-            self.words.append(candidate)
+            return
+        self.keys.add(candidate.key)
+        self.words.append(candidate)
+        if definition:
+            self.definitions[candidate.key] = definition
 
 
 def covered_words(lexicons: list[list[dict]], pos: str | None = None) -> set[str]:
@@ -70,7 +80,8 @@ def covered_words(lexicons: list[list[dict]], pos: str | None = None) -> set[str
 
 
 def senses_of(entry: dict) -> list[str]:
-    return common_senses(entry) or [
+    own = {**entry, "senses": [sense for sense in entry.get("senses", []) if FORM_TAG not in sense.get("tags", [])]}
+    return common_senses(own) or [
         gloss.split(";", 1)[1].strip() for sense in entry.get("senses", []) if PRONOMINAL in sense.get("tags", [])
         for gloss in sense.get("glosses", [])[-1:] if ";" in gloss
     ]
@@ -89,9 +100,16 @@ def references(entry: dict) -> list[str]:
     return targets
 
 
+def without_label(sense: str) -> str:
+    label, colon, rest = sense.partition(":")
+    if not colon:
+        return sense
+    return rest.strip() if len(rest.split()) <= MAX_GLOSS_WORDS else AS_IN.sub("", label)
+
+
 def short_gloss(senses: list[str]) -> str:
     parts = {}
-    for part in OUTSIDE_PARENTHESES.split(LONG_PARENTHESIS.sub("", UNCLOSED_PARENTHESIS.sub("", senses[0]))):
+    for part in OUTSIDE_PARENTHESES.split(LONG_PARENTHESIS.sub("", UNCLOSED_PARENTHESIS.sub("", without_label(senses[0])))):
         if part := LEADING_ARTICLE.sub("", part.strip()):
             parts.setdefault(part.lower().removeprefix("to "), part)
     short = [part for part in parts.values() if len(part.split()) <= MAX_GLOSS_WORDS]
@@ -106,12 +124,12 @@ def excluded(tags: set[str]) -> bool:
     return any(all(tag.startswith(prefix) for tag in tags) for prefix in EXCLUDED_TAGS)
 
 
-def parse_line(line: str) -> tuple[str, str] | None:
+def parse_line(line: str) -> tuple[str, str, str] | None:
     line = line.strip()
     if not line or line.startswith(COMMENT):
         return None
-    word, _, gloss = line.partition("=")
-    return ARTICLE.sub("", word.strip()), gloss.strip()
+    written, _, gloss = line.partition("=")
+    return ARTICLE.sub("", written.strip()), written.strip(), gloss.strip()
 
 
 class Collector:
@@ -131,52 +149,55 @@ class Collector:
         self.covered_singulars = {owner.lower() for owners in plural_of.values() for owner in owners}
         self.frequency = frequency
 
-    def entries(self, word: str) -> list[dict]:
-        return [entry for spelling in spellings(word) for entry in self.wiktionary.get(spelling, [])]
+    def entries(self, word: str, only: str | None = None) -> list[dict]:
+        entries = [entry for spelling in spellings(word) for entry in self.wiktionary.get(spelling, [])]
+        return [entry for entry in entries if entry.get("pos") == only] if only else entries
 
-    def overlap(self, word: str) -> Skip | None:
+    def overlap(self, word: str, only: str | None = None) -> Skip | None:
         if word.lower() in self.covered:
             return Skip.IN_OTHER_DECK
-        entries = self.entries(word)
+        entries = self.entries(word, only)
         bases = set() if any(senses_of(entry) for entry in entries) else {target.lower() for entry in entries for target in references(entry)}
         forms = {plural.lower() for entry in entries for plural in plurals(entry)}
         if bases & self.covered or forms & self.covered_nouns or word.lower() in self.covered_singulars:
             return Skip.FORM_OF_OTHER_DECK
         return None
 
-    def meaning(self, word: str, pos: str | None = None) -> Meaning | Skip:
-        entries = self.entries(word)
+    def meaning(self, word: str, pos: str | None = None, only: str | None = None) -> Definition | Skip:
+        entries = self.entries(word, only)
         if not entries:
             return Skip.NOT_IN_WIKTIONARY
         if own := [entry for entry in entries if senses_of(entry)]:
             entry = next((entry for entry in own if entry.get("pos") == pos), own[0])
-            return Meaning(entry, senses_of(entry))
+            return Definition(entry, senses_of(entry))
         for entry in entries:
             for target in references(entry):
                 if senses := next((senses_of(other) for other in self.entries(target) if senses_of(other)), None):
-                    return Meaning(entry, senses)
+                    return Definition(entry, senses)
         return Skip.ONLY_A_FORM
 
     def zipf(self, entry: dict) -> float:
-        forms = [form["form"] for form in entry.get("forms", []) if " " not in form["form"]] if entry.get("pos") == "verb" else []
+        forms = single_forms(entry) if entry.get("pos") == "verb" else []
         return max(self.frequency(word) for word in (entry["word"], *forms))
 
-    def candidate(self, meaning: Meaning, gloss: str, tag: str | None) -> Candidate:
+    def candidate(self, meaning: Definition, gloss: str, tag: str | None) -> Candidate:
         word = meaning.entry["word"]
         article = noun_article(meaning.entry) if meaning.entry.get("pos") == "noun" else None
         translation = gloss or short_gloss(meaning.senses)
         return Candidate(word.lower(), f"{article} {word}" if article else word, translation, tag or "")
 
     def listed(self, source: ListSource, lines: list[str], collection: Collection) -> None:
-        for word, gloss in filter(None, map(parse_line, lines)):
-            if skip := self.overlap(word):
+        for word, written, gloss in filter(None, map(parse_line, lines)):
+            only = "noun" if written != word else None
+            if skip := self.overlap(word, only):
                 collection.skipped[skip].append(word)
-            elif isinstance(meaning := self.meaning(word), Meaning):
-                collection.add(self.candidate(meaning, gloss, source.tag))
+            elif isinstance(meaning := self.meaning(word, only=only), Definition):
+                candidate = self.candidate(meaning, gloss, source.tag)
+                collection.add(replace(candidate, dutch=written) if only else candidate, None if gloss else meaning)
             elif gloss:
-                collection.add(Candidate(word.lower(), word, gloss, source.tag or ""))
+                collection.add(Candidate(word.lower(), written, gloss, source.tag or ""))
             else:
-                collection.skipped[meaning].append(word)
+                collection.untranslated.append(Candidate(word.lower(), written, "", MACHINE_GLOSSED))
 
     def from_nt2lex(self, source: NT2LexSource, collection: Collection) -> None:
         ranked = []
@@ -195,9 +216,9 @@ class Collector:
                 collection.skipped[Skip.RARE].append(word)
             else:
                 level = LEVELS.index(min(spread.values(), key=Evidence.key).level)
-                ranked.append((level, -zipf, word, self.candidate(meaning, "", source.tag)))
-        for *_, candidate in sorted(ranked, key=lambda item: item[:3]):
-            collection.add(candidate)
+                ranked.append((level, -zipf, word, meaning))
+        for *_, meaning in sorted(ranked, key=lambda item: item[:3]):
+            collection.add(self.candidate(meaning, "", source.tag), meaning)
 
 
 def collect(collector: Collector, lists: list[tuple[ListSource, list[str]]], nt2lex: NT2LexSource | None) -> Collection:
@@ -207,3 +228,29 @@ def collect(collector: Collector, lists: list[tuple[ListSource, list[str]]], nt2
     if nt2lex:
         collector.from_nt2lex(nt2lex, collection)
     return collection
+
+
+def gloss_by_usage(collection: Collection, tatoeba) -> None:
+    rules = {
+        key: build_rules(definition.entry["word"], [{"word": definition.entry["word"], "forms": single_forms(definition.entry)}])
+        for key, definition in collection.definitions.items() if len(definition.senses) > 1
+    }
+    matches = {key: list(tatoeba.matches(word_rules)) for key, word_rules in rules.items()}
+    english = tatoeba.english({id_ for ids in matches.values() for id_ in ids})
+    for index, word in enumerate(collection.words):
+        if word.key in matches:
+            translations = [sentence.text for id_ in matches[word.key] for sentence in english.get(id_, [])]
+            senses = by_usage(collection.definitions[word.key].senses, translations, Meaning())
+            collection.words[index] = replace(word, translation=short_gloss(senses))
+
+
+def single_forms(entry: dict) -> list[str]:
+    return [form["form"] for form in entry.get("forms", []) if " " not in form["form"] and form["form"] != "-"]
+
+
+def gloss_by_machine(collection: Collection, translate: Callable[[list[str]], list[str]]) -> None:
+    translations = translate([word.dutch for word in collection.untranslated]) if collection.untranslated else []
+    for word, translation in zip(collection.untranslated, translations):
+        gloss = LEADING_THE.sub("", translation.strip().rstrip("."))
+        collection.add(replace(word, translation=gloss[:1].lower() + gloss[1:]))
+    collection.untranslated = []

@@ -53,11 +53,14 @@ def run_scrape(args: argparse.Namespace) -> None:
 def run_collect(args: argparse.Namespace) -> None:
     from wordfreq import zipf_frequency
 
-    from duolingo_anki.collect import Collector, collect, covered_words, references, spellings
+    from duolingo_anki.collect import Collector, collect, covered_words, gloss_by_machine, gloss_by_usage, parse_line, references, spellings
     from duolingo_anki.decks import Deck
     from duolingo_anki.levels import NT2LEX_URL, plural_owners, read_nt2lex
     from duolingo_anki.lexicon import WIKTIONARY_URL, load_entries
     from duolingo_anki.sources import download
+    from duolingo_anki.tatoeba import URLS as TATOEBA_URLS
+    from duolingo_anki.tatoeba import Files, Tatoeba
+    from duolingo_anki.translation import Translator
 
     deck = Deck.load(args.data_dir)
     lists = [(source, (args.data_dir / source.file).read_text(encoding="utf-8").splitlines()) for source in deck.lists]
@@ -66,7 +69,7 @@ def run_collect(args: argparse.Namespace) -> None:
     complements = [json.loads((path / "lexicon.json").read_text(encoding="utf-8"))["entries"] for path in deck.complements]
     covered, covered_nouns = covered_words(complements), covered_words(complements, "noun")
     wanted = {spelling for word in nt2lex.evidence for spelling in spellings(word)}
-    wanted |= {spelling for _, lines in lists for line in lines for spelling in spellings(line.partition("=")[0].strip())}
+    wanted |= {spelling for _, lines in lists for parsed in map(parse_line, lines) if parsed for spelling in spellings(parsed[0])}
     wiktionary = load_entries(wiktionary_path, wanted)
     referred = {spelling for entries in wiktionary.values() for entry in entries for word in references(entry) for spelling in spellings(word)}
     wiktionary.update(load_entries(wiktionary_path, referred - wiktionary.keys()))
@@ -79,6 +82,8 @@ def run_collect(args: argparse.Namespace) -> None:
         lambda word: zipf_frequency(word, "nl"),
     )
     collection = collect(collector, lists, deck.nt2lex)
+    gloss_by_usage(collection, Tatoeba(Files(*(download(url, args.cache_dir).path for url in TATOEBA_URLS))))
+    gloss_by_machine(collection, Translator().translate)
     write_json(args.output, [{"dutch": word.dutch, "translation": word.translation, "tag": word.tag} for word in collection.words])
     for reason, words in collection.skipped.items():
         print(f"Skipped, {reason}: {len(words)}", file=sys.stderr)
