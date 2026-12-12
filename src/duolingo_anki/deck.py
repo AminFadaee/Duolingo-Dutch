@@ -22,9 +22,10 @@ from duolingo_anki.cards import (
     typed_text,
     word_tags,
 )
-from duolingo_anki.decks import Deck, stable_id
+from duolingo_anki.decks import Deck, Order, stable_id
 from duolingo_anki.guids import check_keys, note_guid
 from duolingo_anki.hints import Note, note_hints
+from duolingo_anki.levels import study_order
 from duolingo_anki.senses import other_meanings
 
 FIELDS = (
@@ -270,6 +271,10 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path | None = None) -> B
     )
     deck = genanki.Deck(stable_id(config.name), config.name, description(config))
     examples = sorted(items, key=lambda entry: words[entry["dutch"]].position)
+    due = {item["dutch"]: words[item["dutch"]].position for item in examples}
+    if config.order == Order.LEVELS:
+        examples = sorted(examples, key=lambda entry: study_order(entry["dutch"], levels))
+        due = {item["dutch"]: position for position, item in enumerate(examples)}
     hints = note_hints([
         Note(item["dutch"], display_text(item["dutch"], lexicon[item["dutch"]]), "; ".join(words[item["dutch"]].translations), lexicon[item["dutch"]])
         for item in examples
@@ -303,7 +308,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path | None = None) -> B
             fields=[values[field] for field in FIELDS],
             tags=tags,
             guid=note_guid(entry.dutch, aliases, config.guid_namespace),
-            due=entry.position,
+            due=due[entry.dutch],
         ))
     if media.missing:
         raise MissingMediaError(f"{len(media.missing)} audio files are missing, e.g. {media.missing[0]}")

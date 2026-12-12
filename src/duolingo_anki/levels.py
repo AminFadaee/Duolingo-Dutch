@@ -52,6 +52,21 @@ class Tier(IntEnum):
         return self.name.capitalize()
 
 
+STUDY_PATH = tuple((level, tier.label) for level, tier in (
+    ("A1", Tier.ESSENTIAL), ("A2", Tier.ESSENTIAL), ("A1", Tier.CORE), ("A2", Tier.CORE), ("B1", Tier.ESSENTIAL),
+    ("A1", Tier.EXTENDED), ("B2", Tier.ESSENTIAL), ("A2", Tier.EXTENDED), ("B1", Tier.CORE), ("B2", Tier.CORE),
+    ("C1", Tier.ESSENTIAL), ("B1", Tier.EXTENDED), ("C2", Tier.ESSENTIAL), ("B2", Tier.EXTENDED), ("C1", Tier.CORE),
+    ("C2", Tier.CORE), ("C1", Tier.EXTENDED), ("C2", Tier.EXTENDED),
+))
+
+
+def study_order(dutch: str, levels: dict[str, dict]) -> tuple[int, float]:
+    level = levels.get(dutch)
+    if not level:
+        return len(STUDY_PATH), 0.0
+    return STUDY_PATH.index((level["level"], level["tier"])), -level.get("frequency", 0.0)
+
+
 @dataclass(frozen=True)
 class Evidence:
     level: str

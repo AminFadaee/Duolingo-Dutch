@@ -1,9 +1,15 @@
 import hashlib
 import json
+from enum import StrEnum
 from dataclasses import dataclass, field
 from pathlib import Path
 
 CONFIG = "deck.json"
+
+
+class Order(StrEnum):
+    WORDS = "words"
+    LEVELS = "levels"
 
 
 def stable_id(name: str) -> int:
@@ -36,6 +42,7 @@ class Deck:
     complements: tuple[Path, ...] = ()
     nt2lex: NT2LexSource | None = None
     lists: tuple[ListSource, ...] = field(default_factory=tuple)
+    order: Order = Order.WORDS
 
     @classmethod
     def load(cls, directory: Path) -> "Deck":
@@ -54,4 +61,5 @@ class Deck:
             complements=tuple(Path(path) for path in config.get("complements", [])),
             nt2lex=NT2LexSource(**sources["nt2lex"]) if "nt2lex" in sources else None,
             lists=tuple(ListSource(**source) for source in sources.get("lists", [])),
+            order=Order(config.get("order", Order.WORDS)),
         )

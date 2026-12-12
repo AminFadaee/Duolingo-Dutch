@@ -202,7 +202,12 @@ count as known when example sentences are chosen. Its sources are:
   optionally with its meaning (`verrassing = surprise`); lines starting with `#` are skipped. Words without a meaning
   take Wiktionary's.
 
-The step lists the words it skipped and why. Everything in `decks/` except the configuration of Dutch Beyond Duolingo
+The step lists the words it skipped and why. New cards come in the order of the word list, unless `deck.json` sets
+`"order": "levels"`: then they follow a study path that mixes levels and tiers (A1 Essential, A2 Essential, A1 Core,
+A2 Core, B1 Essential, A1 Extended, B2 Essential, A2 Extended, B1 Core, B2 Core, C1 Essential, B1 Extended, C2
+Essential, B2 Extended, C1 Core, C2 Core, C1 Extended, C2 Extended), most common words first within each step.
+
+Everything in `decks/` except the configuration of Dutch Beyond Duolingo
 is ignored by git, so a personal deck stays on your computer:
 
 ```json
@@ -218,8 +223,8 @@ is ignored by git, so a personal deck stays on your computer:
 ```
 
 **Dutch Beyond Duolingo** (`decks/dutch-beyond-duolingo/`) complements this deck with 3,015 words from NT2Lex,
-mostly A2 to B2, that Duolingo's course doesn't teach. Its data is committed like this deck's and it is released
-alongside it.
+mostly A2 to B2, that Duolingo's course doesn't teach. It follows the study path. Its data is committed like this
+deck's and it is released alongside it.
 
 ## Releasing
 

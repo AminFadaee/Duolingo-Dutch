@@ -127,3 +127,23 @@ def test_source_line_names_written_sentences_and_translations():
     from duolingo_anki.deck import source_html
     assert source_html({"source": "deck", "written": "sentence"}) == "Written for this deck"
     assert source_html({"source": "tatoeba", "url": "https://t/1", "written": "translation"}) == '<a href="https://t/1">Tatoeba</a> · translation written for this deck'
+
+
+def test_a_deck_can_follow_the_study_path(tmp_path):
+    data = tmp_path / "data"
+    write_data(data)
+    config = json.loads((data / "deck.json").read_text(encoding="utf-8"))
+    (data / "deck.json").write_text(json.dumps({**config, "order": "levels"}), encoding="utf-8")
+    (data / "levels.json").write_text(json.dumps({"entries": [
+        {"dutch": "de man", "level": "A1", "tier": "Extended", "frequency": 6.0},
+        {"dutch": "klein", "level": "A2", "tier": "Essential", "frequency": 5.0},
+        {"dutch": "Gent", "level": "A1", "tier": "Essential", "frequency": 3.0},
+        {"dutch": "kleine", "level": "A1", "tier": "Essential", "frequency": 4.0},
+    ]}), encoding="utf-8")
+    build_deck(data, tmp_path / "build", tmp_path / "deck.apkg")
+    with zipfile.ZipFile(tmp_path / "deck.apkg") as archive:
+        archive.extract("collection.anki2", tmp_path)
+    rows = sqlite3.connect(tmp_path / "collection.anki2").execute(
+        "select substr(n.flds, 1, instr(n.flds, char(31)) - 1) from cards c join notes n on n.id = c.nid where c.ord = 0 order by c.due"
+    ).fetchall()
+    assert [dutch for (dutch,) in rows] == ["kleine", "Gent", "klein", "de man", "de winterkleren"]

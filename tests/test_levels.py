@@ -1,6 +1,6 @@
 import pytest
 
-from duolingo_anki.levels import Basis, Evidence, Graded, Grader, NT2Lex, Tier, assign_tiers, grade_all, percentiles
+from duolingo_anki.levels import STUDY_PATH, Basis, Evidence, Graded, Grader, NT2Lex, Tier, assign_tiers, grade_all, percentiles, study_order
 
 NT2LEX = NT2Lex(
     evidence={
@@ -134,3 +134,9 @@ def test_tiers_rank_each_word_type_on_its_own():
 
 def test_percentiles_spread_from_zero_to_one():
     assert percentiles({"a": 1.0, "b": 5.0, "c": 3.0}) == {"a": 0.0, "c": 0.5, "b": 1.0}
+
+
+def test_the_study_path_mixes_levels_and_tiers():
+    levels = {"a": {"level": "A1", "tier": "Extended"}, "b": {"level": "B1", "tier": "Essential"}, "c": {"level": "A2", "tier": "Core"}}
+    assert sorted(levels, key=lambda dutch: study_order(dutch, levels)) == ["c", "b", "a"]
+    assert study_order("unknown", levels) == (len(STUDY_PATH), 0.0)

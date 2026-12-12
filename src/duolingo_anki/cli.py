@@ -213,7 +213,10 @@ def run_levels(args: argparse.Namespace) -> None:
             "wordfreq": {"version": version("wordfreq"), "license": "CC BY-SA 4.0"},
         },
         "entries": [
-            {"dutch": dutch, "level": item.level, "tier": tiers[dutch].label, "basis": item.basis, "parts": list(item.parts)}
+            {
+                "dutch": dutch, "level": item.level, "tier": tiers[dutch].label, "basis": item.basis, "parts": list(item.parts),
+                "frequency": round(frequency[dutch], 2),
+            }
             for dutch, item in graded.items()
         ],
     })
