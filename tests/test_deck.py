@@ -48,6 +48,10 @@ def write_data(directory):
         "levels.json": {"entries": [{"dutch": "de man", "level": "A1", "tier": "Essential"}]},
         "word_overrides.json": {"glosses": {}, "articles": {}, "removed": []},
         "guid_aliases.json": {},
+        "deck.json": {
+            "name": "Duolingo Dutch", "tag_prefix": "DD", "media_prefix": "dd", "package": "duolingo_dutch.apkg",
+            "model_id": 1759241381, "guid_namespace": None, "description": ["The vocabulary of Duolingo's Dutch course."],
+        },
     }
     for name, content in files.items():
         (directory / name).write_text(json.dumps(content), encoding="utf-8")

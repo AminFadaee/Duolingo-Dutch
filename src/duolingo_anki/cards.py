@@ -10,7 +10,6 @@ AFFIX = re.compile(r"^-|\w-(\(|$)")
 PATTERN_MARKERS = ("...", "…", "+")
 WORD = re.compile(r"[\w'-]+")
 TAG_UNSAFE = re.compile(r"[^\w-]+")
-TAG_PREFIX = "DD"
 FINAL_D = re.compile(r"d\b")
 GLOSS_PREFIX = re.compile(r"^(?:to|the|a|an) ")
 PARTS_OF_SPEECH = {
@@ -191,17 +190,17 @@ def highlight(sentence: str, match: str) -> str:
     return "".join(parts)
 
 
-def tag(*parts: str) -> str:
-    return "::".join([TAG_PREFIX, *(TAG_UNSAFE.sub("_", part).strip("_") for part in parts)])
+def tag(prefix: str, *parts: str) -> str:
+    return "::".join([prefix, *(TAG_UNSAFE.sub("_", part).strip("_") for part in parts)])
 
 
-def word_tags(skills: list[str], headwords: list[dict], machine_translated: bool, level: dict | None = None) -> list[str]:
-    tags = [tag(skill) for skill in skills]
+def word_tags(prefix: str, skills: list[str], headwords: list[dict], machine_translated: bool, level: dict | None = None) -> list[str]:
+    tags = [tag(prefix, skill) for skill in skills if skill]
     if level:
-        tags.append(tag("Level", level["level"], level["tier"]))
-    tags += [tag(PARTS_OF_SPEECH[pos]) for headword in headwords if (pos := headword.get("pos")) in PARTS_OF_SPEECH]
+        tags.append(tag(prefix, "Level", level["level"], level["tier"]))
+    tags += [tag(prefix, PARTS_OF_SPEECH[pos]) for headword in headwords if (pos := headword.get("pos")) in PARTS_OF_SPEECH]
     if any(is_separable(headword) for headword in headwords):
-        tags.append(tag("Separable_verb"))
+        tags.append(tag(prefix, "Separable_verb"))
     if machine_translated:
-        tags.append(tag("Machine_translated"))
+        tags.append(tag(prefix, "Machine_translated"))
     return sorted(set(tags))

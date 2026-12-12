@@ -27,11 +27,11 @@ def test_highlight_marks_matched_words_and_escapes():
 
 
 def test_tags():
-    assert word_tags(["Verbs: Present"], [SEPARABLE], True) == [
+    assert word_tags("DD", ["Verbs: Present"], [SEPARABLE], True) == [
         "DD::Machine_translated", "DD::Separable_verb", "DD::Verb", "DD::Verbs_Present",
     ]
-    assert "DD::Separable_verb" not in word_tags([], [PHRASE], False)
-    assert word_tags([], [NOUN], False, {"level": "A2", "tier": "Core"}) == ["DD::Level::A2::Core", "DD::Noun"]
+    assert "DD::Separable_verb" not in word_tags("DD", [], [PHRASE], False)
+    assert word_tags("DD", [], [NOUN], False, {"level": "A2", "tier": "Core"}) == ["DD::Level::A2::Core", "DD::Noun"]
 
 
 def test_article_twins_need_a_the_gloss():

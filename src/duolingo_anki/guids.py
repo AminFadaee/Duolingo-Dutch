@@ -40,8 +40,9 @@ def origins(aliases: dict[str, str]) -> dict[str, str]:
     return found
 
 
-def note_guid(dutch: str, aliases: dict[str, str]) -> str:
-    return genanki.guid_for(origins(aliases).get(dutch, dutch))
+def note_guid(dutch: str, aliases: dict[str, str], namespace: str | None = None) -> str:
+    key = origins(aliases).get(dutch, dutch)
+    return genanki.guid_for(namespace, key) if namespace else genanki.guid_for(key)
 
 
 def key_changes(record: dict[str, list[str]], current: dict[str, list[str]], aliases: dict[str, str]) -> KeyChanges:

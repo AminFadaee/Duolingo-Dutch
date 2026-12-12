@@ -1,4 +1,3 @@
-import hashlib
 import html
 import json
 from collections import defaultdict
@@ -23,14 +22,11 @@ from duolingo_anki.cards import (
     typed_text,
     word_tags,
 )
+from duolingo_anki.decks import Deck, stable_id
 from duolingo_anki.guids import check_keys, note_guid
 from duolingo_anki.hints import Note, note_hints
 from duolingo_anki.senses import other_meanings
 
-DECK_NAME = "Duolingo Dutch"
-MODEL_ID = 1_759_241_381
-MEDIA_PREFIX = "dd"
-REPOSITORY_URL = "https://github.com/AminFadaee/Duolingo-Dutch"
 FIELDS = (
     "Id",
     "Dutch",
@@ -147,24 +143,15 @@ def level_text(level: dict | None) -> str:
     return f"{level['level']} · {level['tier']}" if level else ""
 
 
-def stable_id(name: str) -> int:
-    return int(hashlib.sha256(name.encode()).hexdigest()[:12], 16) % (1 << 40) + (1 << 30)
-
-
-def description() -> str:
-    return f"""
-<p><b>{DECK_NAME}</b>: the vocabulary of Duolingo's Dutch course, each word with its forms, a real example sentence
-and Dutch audio.</p>
-<p>Three cards per word: Dutch to English, English to Dutch and listening (none for names). Notes are tagged with their Duolingo skill
-(<code>DD::Basics_1</code>), word type (<code>DD::Noun</code>) and CEFR level and tier
-(<code>DD::Level::A1::Essential</code>, then Core and Extended); use a filtered deck to study one tag, and suspend
-cards rather than deleting them, because deleted cards come back when you import an update. Sentences tagged
-<code>DD::Machine_translated</code> have a machine translation.</p>
-<p>Word list from the Duolingo wiki; forms from Wiktionary; levels from NT2Lex and wordfreq; sentences from Tatoeba, OPUS, Wiktionary and Wikipedia;
-translations of untranslated sentences by Opus-MT; audio by Supertonic. Shared under CC BY-SA 4.0.</p>
-<p>Source code, data and new releases: <a href="{REPOSITORY_URL}">{REPOSITORY_URL.removeprefix("https://")}</a>.
-Built {date.today().isoformat()}.</p>
-"""
+def description(deck: Deck) -> str:
+    paragraphs = [f"<p>{paragraph}</p>" for paragraph in deck.description]
+    built = f"Built {date.today().isoformat()}."
+    if deck.repository:
+        link = f'<a href="{deck.repository}">{deck.repository.removeprefix("https://")}</a>'
+        paragraphs.append(f"<p>Source code, data and new releases: {link}.\n{built}</p>")
+    else:
+        paragraphs.append(f"<p>{built}</p>")
+    return "\n" + "\n".join(paragraphs) + "\n"
 
 
 def source_html(example: dict) -> str:
@@ -182,9 +169,10 @@ class MissingMediaError(FileNotFoundError):
 
 
 class MediaLibrary:
-    def __init__(self, audio_dir: Path, build_dir: Path):
+    def __init__(self, audio_dir: Path, build_dir: Path, prefix: str):
         self.audio_dir = audio_dir
         self.build_dir = build_dir
+        self.prefix = prefix
         self.files: set[str] = set()
         self.missing: list[Path] = []
 
@@ -201,10 +189,10 @@ class MediaLibrary:
         return name
 
     def sound(self, clip: dict | None) -> str:
-        return f"[sound:{name}]" if clip and (name := self.copy(clip["file"], f"{MEDIA_PREFIX}-{clip['file']}")) else ""
+        return f"[sound:{name}]" if clip and (name := self.copy(clip["file"], f"{self.prefix}-{clip['file']}")) else ""
 
     def player(self, clip: dict) -> str:
-        name = self.copy(clip["file"], f"_{MEDIA_PREFIX}-{clip['file']}")
+        name = self.copy(clip["file"], f"_{self.prefix}-{clip['file']}")
         return f'<audio src="{name}" preload="none"></audio>' if name else ""
 
 
@@ -241,35 +229,46 @@ def entries(words: list[dict]) -> dict[str, Entry]:
 
 NOTE_KEYS = "note_keys.json"
 GUID_ALIASES = "guid_aliases.json"
+WORD_OVERRIDES = "word_overrides.json"
+EMPTY_OVERRIDES = {"glosses": {}, "articles": {}, "removed": [], "levels": {}}
 
 
 @dataclass(frozen=True)
 class Built:
     notes: int
     removed: list[str]
+    output: Path
 
 
-def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
-    read = lambda name: json.loads((data_dir / name).read_text(encoding="utf-8"))
-    overrides = read("word_overrides.json")
+def read_data(data_dir: Path, name: str, default: object = None) -> object:
+    path = data_dir / name
+    if default is not None and not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def build_deck(data_dir: Path, build_dir: Path, output: Path | None = None) -> Built:
+    config = Deck.load(data_dir)
+    read = lambda name, default=None: read_data(data_dir, name, default)
+    overrides = {**EMPTY_OVERRIDES, **read(WORD_OVERRIDES, {})}
     words = entries(corrected(read("words.json"), overrides))
     items = read("sentences.json")["entries"]
     keys = {item["dutch"]: words[item["dutch"]].skills for item in items}
-    aliases = read(GUID_ALIASES)
+    aliases = read(GUID_ALIASES, {})
     changes = check_keys(read(NOTE_KEYS) if (data_dir / NOTE_KEYS).exists() else keys, keys, aliases)
     lexicon = pinned({entry["dutch"]: entry.get("headwords", []) for entry in read("lexicon.json")["entries"]}, overrides["articles"])
     audio = {entry["dutch"]: entry for entry in read("audio.json")["entries"]}
     levels = {entry["dutch"]: entry for entry in read("levels.json")["entries"]}
-    media = MediaLibrary(data_dir / "audio", build_dir / "media")
+    media = MediaLibrary(data_dir / "audio", build_dir / "media", config.media_prefix)
     model = genanki.Model(
-        MODEL_ID,
-        DECK_NAME,
+        config.model_id,
+        config.name,
         fields=[{"name": field} for field in FIELDS],
         templates=[template.as_genanki() for template in TEMPLATES],
         css=CSS,
         sort_field_index=1,
     )
-    deck = genanki.Deck(stable_id(DECK_NAME), DECK_NAME, description())
+    deck = genanki.Deck(stable_id(config.name), config.name, description(config))
     examples = sorted(items, key=lambda entry: words[entry["dutch"]].position)
     hints = note_hints([
         Note(item["dutch"], display_text(item["dutch"], lexicon[item["dutch"]]), "; ".join(words[item["dutch"]].translations), lexicon[item["dutch"]])
@@ -298,17 +297,18 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
             "ListenHint": html.escape("; ".join(entry.translations)) if entry.dutch in alike else "",
             "Level": level_text(levels.get(entry.dutch)),
         }
-        tags = word_tags(entry.skills, headwords, bool(example and example.get("translated_by")), levels.get(entry.dutch))
+        tags = word_tags(config.tag_prefix, entry.skills, headwords, bool(example and example.get("translated_by")), levels.get(entry.dutch))
         deck.add_note(genanki.Note(
             model=model,
             fields=[values[field] for field in FIELDS],
             tags=tags,
-            guid=note_guid(entry.dutch, aliases),
+            guid=note_guid(entry.dutch, aliases, config.guid_namespace),
             due=entry.position,
         ))
     if media.missing:
         raise MissingMediaError(f"{len(media.missing)} audio files are missing, e.g. {media.missing[0]}")
+    output = output or build_dir / config.package
     output.parent.mkdir(parents=True, exist_ok=True)
     genanki.Package(deck, media_files=sorted(media.files)).write_to_file(str(output))
     (data_dir / NOTE_KEYS).write_text(json.dumps(dict(sorted(keys.items())), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return Built(len(deck.notes), changes.removed)
+    return Built(len(deck.notes), changes.removed, output)
