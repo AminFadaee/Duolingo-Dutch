@@ -9,6 +9,7 @@
   "description": [
     "<b>Duolingo Dutch</b>: the vocabulary of Duolingo's Dutch course, each word with its forms, a real example sentence\nand Dutch audio.",
     "Three cards per word: Dutch to English, English to Dutch and listening (none for names). Notes are tagged with their Duolingo skill\n(<code>DD::Basics_1</code>), word type (<code>DD::Noun</code>) and CEFR level and tier\n(<code>DD::Level::A1::Essential</code>, then Core and Extended); use a filtered deck to study one tag, and suspend\ncards rather than deleting them, because deleted cards come back when you import an update. Sentences tagged\n<code>DD::Machine_translated</code> have a machine translation.",
-    "Word list from the Duolingo wiki; forms from Wiktionary; levels from NT2Lex and wordfreq; sentences from Tatoeba, OPUS, Wiktionary and Wikipedia;\ntranslations of untranslated sentences by Opus-MT; audio by Supertonic. Shared under CC BY-SA 4.0."
+    "Word list from the Duolingo wiki; forms from Wiktionary; levels from NT2Lex and wordfreq; sentences from Tatoeba, OPUS, Wiktionary and Wikipedia;\ntranslations of untranslated sentences by Opus-MT; audio by Supertonic. Shared under CC BY-SA 4.0.",
+    "Companion deck: <b>Dutch Beyond Duolingo</b>, the words from Dutch textbooks that the course doesn't teach."
   ]
 }

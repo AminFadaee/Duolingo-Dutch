@@ -6,5 +6,3 @@ __pycache__/
 build/
 decks/*
 !decks/dutch-beyond-duolingo/
-decks/dutch-beyond-duolingo/*
-!decks/dutch-beyond-duolingo/deck.json

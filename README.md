@@ -5,7 +5,9 @@ words and phrases from all 117 skills, each with its grammatical forms, Dutch au
 its English translation and audio. Almost all sentences are real ones from public sources.
 
 **Get the deck:** [on AnkiWeb](https://ankiweb.net/shared/info/400760191), or download `duolingo_dutch.apkg` from the
-[latest release](https://github.com/AminFadaee/Duolingo-Dutch/releases/latest).
+[latest release](https://github.com/AminFadaee/Duolingo-Dutch/releases/latest). Its companion, **Dutch Beyond
+Duolingo**, has 3,015 words from Dutch textbooks that the course doesn't teach (`dutch_beyond_duolingo.apkg` in the
+same release; see [Other decks](#other-decks)).
 
 Everything is produced by a reproducible pipeline from public sources. Running it at the same moment gives the
 same data; running it later picks up upstream edits. Not affiliated with Duolingo.
@@ -169,6 +171,11 @@ uv run duolingo-anki deck
 
 Each step reads the previous step's file, so any step can be rerun on its own. Every command takes `--help`.
 
+Downloads are cached in `.cache/` (about 550 MB) and fetched again only when the upstream file changes. The models
+go to the usual Hugging Face and Supertonic caches (about 700 MB together). On a 6-core laptop CPU the lexicon
+takes about a minute, the sentences about 5 minutes, the audio a little over an hour and the deck under a minute. No GPU
+is needed.
+
 ## Other decks
 
 The same pipeline builds other decks. A deck is a folder with a `deck.json`; `data/` is the Duolingo Dutch one. Every
@@ -210,13 +217,9 @@ is ignored by git, so a personal deck stays on your computer:
 }
 ```
 
-**Dutch Beyond Duolingo** (`decks/dutch-beyond-duolingo/`) complements this deck with about 3,000 words from NT2Lex
-up to B2 that Duolingo's course doesn't teach. It is not published yet.
-
-Downloads are cached in `.cache/` (about 550 MB) and fetched again only when the upstream file changes. The models
-go to the usual Hugging Face and Supertonic caches (about 700 MB together). On a 6-core laptop CPU the lexicon
-takes about a minute, the sentences about 5 minutes, the audio a little over an hour and the deck under a minute. No GPU
-is needed.
+**Dutch Beyond Duolingo** (`decks/dutch-beyond-duolingo/`) complements this deck with 3,015 words from NT2Lex,
+mostly A2 to B2, that Duolingo's course doesn't teach. Its data is committed like this deck's and it is released
+alongside it.
 
 ## Releasing
 
@@ -229,7 +232,8 @@ uv run duolingo-anki sentences
 uv run duolingo-anki levels
 uv run duolingo-anki audio
 uv run duolingo-anki deck
-git add data
+for step in collect lexicon sentences levels audio deck; do uv run duolingo-anki $step --data-dir decks/dutch-beyond-duolingo; done
+git add data decks/dutch-beyond-duolingo
 git commit -m "Update data"
 git push
 git tag v$(date +%Y.%m.%d)
@@ -237,7 +241,8 @@ git push origin v$(date +%Y.%m.%d)
 ```
 
 Versions are dates, so the version says how fresh the data is. Pushing the tag builds `duolingo_dutch.apkg` and
-publishes it as a release under that tag. The AnkiWeb copy is updated separately by sharing the deck again from Anki.
+`dutch_beyond_duolingo.apkg` and publishes them as a release under that tag. The AnkiWeb copies are updated
+separately by sharing the decks again from Anki.
 
 ## Development
 
