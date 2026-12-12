@@ -69,67 +69,13 @@
           "pos": "pron",
           "lemma": "zich",
           "forms": [
-            "'k",
-            "'m",
-            "'r",
-            "'t",
-            "d'r",
-            "ge",
-            "gij",
-            "h'r",
-            "haar",
-            "haars",
-            "hare",
-            "harer",
-            "hem",
-            "hen",
-            "het",
-            "hij",
-            "hun",
-            "hunne",
-            "hunner",
-            "huns",
-            "ie",
-            "ik",
-            "je",
-            "jij",
-            "jou",
-            "jouw",
-            "jouwe",
-            "jouwer",
-            "jouws",
-            "jullie",
-            "m'n",
-            "me",
-            "mij",
-            "mijn",
-            "mijne",
-            "mijner",
-            "mijns",
-            "ons",
-            "onze",
-            "onzer",
-            "onzes",
             "u",
-            "uw",
-            "uwe",
-            "uwer",
-            "uws",
-            "we",
-            "wij",
-            "z'n",
-            "ze",
-            "zich",
-            "zij",
-            "zijn",
-            "zijne",
-            "zijner",
-            "zijns"
+            "zich"
           ],
           "senses": [
+            "himself",
             "expresses an unintended result with many otherwise non-reflexive and ergative verbs",
-            "Second person singular and plural formal reflexive pronoun",
-            "Third person singular and plural reflexive pronoun"
+            "yourself, yourselves"
           ]
         }
       ]
@@ -810,8 +756,8 @@
           ],
           "senses": [
             "huh",
-            "does it?, is it?, right?, eh?",
-            "ugh, aww"
+            "ugh, aww",
+            "creates a tag question"
           ]
         }
       ]
@@ -6875,7 +6821,7 @@
             "overheid"
           ],
           "senses": [
-            "the government"
+            "the government, the authorities"
           ]
         }
       ]
@@ -12091,7 +12037,7 @@
             "immers"
           ],
           "senses": [
-            "Indicates that an explanation is being given for an earlier statement"
+            "indeed, after all"
           ]
         }
       ]
@@ -12240,7 +12186,7 @@
           ],
           "senses": [
             "sky, heavens (visible sky)",
-            "heaven (divine abode"
+            "heaven"
           ]
         }
       ]
@@ -12454,7 +12400,7 @@
             "chauffeuse"
           ],
           "senses": [
-            "driver (person who drives a motorized vehicle"
+            "driver"
           ]
         }
       ]
@@ -13770,7 +13716,7 @@
           ],
           "senses": [
             "a stay",
-            "a place where a stay is possible"
+            "a home, residence"
           ]
         }
       ]
@@ -13826,7 +13772,7 @@
             "wolvin"
           ],
           "senses": [
-            "wolf (Canis lupus",
+            "wolf",
             "one of many other canids of the family Canidae"
           ]
         }
@@ -13902,7 +13848,7 @@
             "ehh"
           ],
           "senses": [
-            "er, uh (confusion"
+            "er, uh"
           ]
         }
       ]
@@ -14062,8 +14008,8 @@
             "lieverds"
           ],
           "senses": [
-            "dear, darling, honey",
-            "a person who is kind or sweet"
+            "a sweetheart",
+            "dear, darling, honey"
           ]
         }
       ]
@@ -14148,7 +14094,7 @@
           "senses": [
             "tent",
             "pavillion",
-            "a building"
+            "a joint"
           ]
         }
       ]
@@ -14674,7 +14620,7 @@
             "geboet"
           ],
           "senses": [
-            "to pay for something as punishment",
+            "to suffer consequences",
             "to expiate"
           ]
         }
@@ -16716,7 +16662,7 @@
             "menend"
           ],
           "senses": [
-            "to mean (to be serious and sincere",
+            "to mean",
             "to think"
           ]
         }
@@ -17477,11 +17423,9 @@
             "tsja"
           ],
           "senses": [
-            "Used to express thinking or pondering",
+            "hmm, yeah well",
             "Used to express ambivalence or resignation",
-            "Used to express indifference",
-            "Used to express that something is to be expected or anticipated",
-            "Used to indirectly express disagreement or disapproval"
+            "Used to express indifference"
           ]
         }
       ]
@@ -18840,7 +18784,7 @@
           "senses": [
             "friendly, polite",
             "real, genuine",
-            "impressive for being indistinguishable from the real thing"
+            "nothing less than"
           ]
         }
       ]
@@ -23315,8 +23259,8 @@
           ],
           "register": "formal",
           "senses": [
+            "brother",
             "friar",
-            "member of a brotherhood",
             "male medical nurse"
           ]
         }
@@ -24567,7 +24511,7 @@
           ],
           "senses": [
             "a skin, a hide",
-            "a sheet (e.g. of paper",
+            "a sheet",
             "a fur, a pelt"
           ]
         }
@@ -29191,7 +29135,7 @@
             "verschrokt"
           ],
           "senses": [
-            "to frighten, startle (weak inflection",
+            "to frighten, startle",
             "to be frightened"
           ]
         }
@@ -42923,7 +42867,6 @@
             "singletje"
           ],
           "senses": [
-            "a single (short music record",
             "a single"
           ]
         }
@@ -43624,7 +43567,7 @@
             "revolutietje"
           ],
           "senses": [
-            "revolution (sudden change"
+            "revolution"
           ]
         }
       ]
@@ -46492,7 +46435,7 @@
             "bestemminkje"
           ],
           "senses": [
-            "the place set for the end of a journey",
+            "destination",
             "purpose, future function of something",
             "aim for one's life"
           ]
@@ -52392,11 +52335,9 @@
             "accentje"
           ],
           "senses": [
-            "accent (distinctive pronunciation of a language",
             "accent",
             "accent (stress or emphasis)",
-            "a mark that indicates musical accent",
-            "accent (emphasis laid on a part of an artistic design or composition"
+            "a mark that indicates musical accent"
           ]
         }
       ]
@@ -53903,7 +53844,7 @@
             "borreltje"
           ],
           "senses": [
-            "a shot of an alcoholic drink such as rum or gin",
+            "a tot",
             "an informal"
           ]
         }
@@ -55052,7 +54993,7 @@
             "gezelligheidje"
           ],
           "senses": [
-            "the state or fact of being cozy",
+            "Gemütlichkeit, coziness",
             "conviviality"
           ]
         }
@@ -55720,7 +55661,7 @@
           ],
           "senses": [
             "to appoint",
-            "to behave in an exaggerating"
+            "to attitudinize"
           ]
         }
       ]
@@ -59824,7 +59765,7 @@
             "universitairs"
           ],
           "senses": [
-            "of, from or pertaining to university"
+            "academic"
           ]
         }
       ]
@@ -61547,7 +61488,7 @@
           ],
           "senses": [
             "to rest, depend",
-            "to resign oneself"
+            "settle for"
           ]
         }
       ]
@@ -63226,7 +63167,7 @@
             "achterbankje"
           ],
           "senses": [
-            "the set of adjacent",
+            "rear bench",
             "the hindmost of a set of benches or couches"
           ]
         }
@@ -64974,7 +64915,7 @@
             "meest Utrechts"
           ],
           "senses": [
-            "from Utrecht"
+            "Utrechtian"
           ]
         }
       ]
@@ -68052,7 +67993,7 @@
             "dramaatje"
           ],
           "senses": [
-            "drama (theatrical work",
+            "drama",
             "something tragic, a tragedy"
           ]
         }
@@ -70611,7 +70552,7 @@
             "introductietje"
           ],
           "senses": [
-            "an introduction (act or process of introducing"
+            "an introduction"
           ]
         }
       ]
@@ -77042,7 +76983,7 @@
             "vijandigste"
           ],
           "senses": [
-            "hostile (with an aggressive approach"
+            "hostile"
           ]
         }
       ]
@@ -77216,7 +77157,7 @@
             "rinkelt"
           ],
           "senses": [
-            "to make a ringing sound, as of a bell"
+            "to jingle"
           ]
         }
       ]
@@ -77768,7 +77709,7 @@
             "collaboratie"
           ],
           "senses": [
-            "collaboration with the Nazis"
+            "treason, traitorous collaboration"
           ]
         }
       ]
@@ -78476,7 +78417,7 @@
             "keerzijdes"
           ],
           "senses": [
-            "the backside of something",
+            "the reverse",
             "the darker or less pleasant side of someone or something"
           ]
         }
