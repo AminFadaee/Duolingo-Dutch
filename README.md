@@ -127,12 +127,12 @@ several words.
 Gives every word a CEFR level and a study tier, for the `DD::Level::<level>::<tier>` tag.
 
 The level comes from [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/), a word list built from Dutch textbooks
-for learners from A1 to C1: the first level at which the word, or its base word (*levend*: *leven*), appears in more
-than one textbook. A word seen in only one textbook takes that textbook's level, unless the parts Wiktionary gives
+for learners from A1 to C1: the first level at which the word, or its base word (*levend*: *leven*, *uitvoerende*: *uitvoeren*), its plural or,
+for an ordinal, its number (*tweede*: *twee*) appears in more than one textbook. A word seen in only one textbook takes that textbook's level, unless the parts Wiktionary gives
 for it are seen at a lower level (*warenhuis*: *waren* + *huis*). NT2Lex has no C2, so no word is tagged C2. Words
 NT2Lex doesn't list take the level of their hardest part: compounds by the parts Wiktionary gives (*huurauto*:
 *huren* + *auto*) or, failing that, by splitting into words NT2Lex has; phrases and inflected forms by their words
-(*ik eet*, *in opstand komen*). Names are A1. The rest, about 100 words such as *hoi*, *oceaan* and *vla*, have a
+(*ik eet*, *in opstand komen*). Names are A1. The rest, about 90 words such as *hoi*, *oceaan* and *vla*, have a
 level set by hand in `word_overrides.json`, which fails the step once a rule covers the word.
 
 The tier says how soon to learn a word within its level. Words of a level are ranked against others of the same

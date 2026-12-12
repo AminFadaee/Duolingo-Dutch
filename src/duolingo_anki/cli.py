@@ -140,7 +140,7 @@ def run_levels(args: argparse.Namespace) -> None:
     from wordfreq import zipf_frequency
 
     from duolingo_anki.levels import (
-        NT2LEX_URL, SHARES, Grader, assign_tiers, frequency_key, grade_all, lookup_words, read_nt2lex, word_group,
+        LEMMA_STEPS, NT2LEX_URL, SHARES, Grader, assign_tiers, frequency_key, grade_all, lookup_words, plural_owners, read_nt2lex, word_group,
     )
     from duolingo_anki.lexicon import WIKTIONARY_URL, load_entries
     from duolingo_anki.sources import download
@@ -148,9 +148,11 @@ def run_levels(args: argparse.Namespace) -> None:
     lexicon = json.loads(args.lexicon.read_text(encoding="utf-8"))["entries"]
     nt2lex_source, wiktionary_source = download(NT2LEX_URL, args.cache_dir), download(WIKTIONARY_URL, args.cache_dir)
     wiktionary = load_entries(wiktionary_source.path, lookup_words(lexicon))
-    grader = Grader(read_nt2lex(nt2lex_source.path), wiktionary)
-    related = {word for key in list(wiktionary) for word in grader.lemmas(key) + grader.listed_parts(key)}
-    wiktionary.update(load_entries(wiktionary_source.path, related - wiktionary.keys()))
+    words = lookup_words(lexicon)
+    grader = Grader(read_nt2lex(nt2lex_source.path), wiktionary, plural_owners(wiktionary_source.path, words))
+    for _ in range(LEMMA_STEPS):
+        related = {word for key in list(wiktionary) for word in grader.base_words(key) + grader.listed_parts(key)}
+        wiktionary.update(load_entries(wiktionary_source.path, related - wiktionary.keys()))
     judged = json.loads(args.words.with_name(WORD_OVERRIDES).read_text(encoding="utf-8"))["levels"]
     graded, ungraded = grade_all(lexicon, grader, judged)
     frequency = {entry["dutch"]: zipf_frequency(frequency_key(entry["dutch"], entry.get("headwords", [])), "nl") for entry in lexicon}

@@ -1970,7 +1970,7 @@
     {
       "dutch": "jong",
       "level": "A1",
-      "tier": "Core",
+      "tier": "Essential",
       "basis": "textbooks"
     },
     {
@@ -3050,19 +3050,19 @@
     },
     {
       "dutch": "eerste",
-      "level": "B1",
-      "tier": "Core",
-      "basis": "textbook"
+      "level": "A2",
+      "tier": "Essential",
+      "basis": "textbooks"
     },
     {
       "dutch": "tweede",
-      "level": "A1",
+      "level": "A2",
       "tier": "Essential",
-      "basis": "judged"
+      "basis": "textbooks"
     },
     {
       "dutch": "derde",
-      "level": "A1",
+      "level": "A2",
       "tier": "Essential",
       "basis": "judged"
     },
@@ -3092,7 +3092,7 @@
     },
     {
       "dutch": "dertien",
-      "level": "A2",
+      "level": "B1",
       "tier": "Essential",
       "basis": "textbooks"
     },
@@ -3128,9 +3128,9 @@
     },
     {
       "dutch": "negentien",
-      "level": "B2",
-      "tier": "Essential",
-      "basis": "textbooks"
+      "level": "A2",
+      "tier": "Core",
+      "basis": "textbook"
     },
     {
       "dutch": "twintig",
@@ -3146,9 +3146,9 @@
     },
     {
       "dutch": "zesde",
-      "level": "A1",
-      "tier": "Core",
-      "basis": "judged"
+      "level": "B2",
+      "tier": "Essential",
+      "basis": "textbooks"
     },
     {
       "dutch": "te",
@@ -3211,7 +3211,7 @@
     {
       "dutch": "totdat",
       "level": "A2",
-      "tier": "Core",
+      "tier": "Essential",
       "basis": "textbooks"
     },
     {
@@ -3805,7 +3805,7 @@
     {
       "dutch": "hoelang",
       "level": "B2",
-      "tier": "Essential",
+      "tier": "Core",
       "basis": "textbooks"
     },
     {
@@ -4850,9 +4850,9 @@
     },
     {
       "dutch": "eenentwintig",
-      "level": "B2",
-      "tier": "Core",
-      "basis": "textbooks"
+      "level": "A2",
+      "tier": "Extended",
+      "basis": "textbook"
     },
     {
       "dutch": "tweeëntwintig",
@@ -4887,7 +4887,7 @@
     {
       "dutch": "vijfentwintig",
       "level": "B1",
-      "tier": "Core",
+      "tier": "Extended",
       "basis": "textbooks"
     },
     {
@@ -4930,7 +4930,7 @@
     {
       "dutch": "dertig",
       "level": "A2",
-      "tier": "Core",
+      "tier": "Essential",
       "basis": "textbooks"
     },
     {
@@ -4948,7 +4948,7 @@
     {
       "dutch": "zestig",
       "level": "A2",
-      "tier": "Extended",
+      "tier": "Core",
       "basis": "textbooks"
     },
     {
@@ -5158,7 +5158,7 @@
     {
       "dutch": "het seizoen",
       "level": "A2",
-      "tier": "Essential",
+      "tier": "Core",
       "basis": "textbooks"
     },
     {
@@ -5541,7 +5541,7 @@
     },
     {
       "dutch": "stief-(zus/broer/moeder/vader)",
-      "level": "B1",
+      "level": "A2",
       "tier": "Extended",
       "basis": "judged"
     },
@@ -5672,7 +5672,7 @@
     {
       "dutch": "nog nooit",
       "level": "A1",
-      "tier": "Extended",
+      "tier": "Core",
       "basis": "parts",
       "parts": [
         "nog",
@@ -5962,7 +5962,7 @@
       "dutch": "de bon / het bonnetje",
       "level": "A2",
       "tier": "Core",
-      "basis": "judged"
+      "basis": "textbooks"
     },
     {
       "dutch": "contant",
@@ -6536,7 +6536,7 @@
     {
       "dutch": "gevaarlijk",
       "level": "A2",
-      "tier": "Essential",
+      "tier": "Core",
       "basis": "textbooks"
     },
     {
@@ -6614,7 +6614,7 @@
     {
       "dutch": "slim",
       "level": "A2",
-      "tier": "Essential",
+      "tier": "Core",
       "basis": "textbooks"
     },
     {
@@ -7533,7 +7533,7 @@
     {
       "dutch": "gefeliciteerd",
       "level": "B1",
-      "tier": "Core",
+      "tier": "Essential",
       "basis": "textbooks"
     },
     {
@@ -8165,7 +8165,7 @@
     {
       "dutch": "de bes",
       "level": "C1",
-      "tier": "Core",
+      "tier": "Extended",
       "basis": "textbook"
     },
     {
@@ -8207,7 +8207,7 @@
     {
       "dutch": "de champignon",
       "level": "C1",
-      "tier": "Core",
+      "tier": "Extended",
       "basis": "textbook"
     },
     {
@@ -9065,7 +9065,7 @@
     {
       "dutch": "het individu",
       "level": "B1",
-      "tier": "Extended",
+      "tier": "Core",
       "basis": "textbook"
     },
     {
@@ -9112,8 +9112,8 @@
     },
     {
       "dutch": "de Amerikaan",
-      "level": "A2",
-      "tier": "Core",
+      "level": "A1",
+      "tier": "Extended",
       "basis": "judged"
     },
     {
@@ -10503,7 +10503,7 @@
     {
       "dutch": "jonger",
       "level": "A1",
-      "tier": "Extended",
+      "tier": "Core",
       "basis": "textbooks"
     },
     {
@@ -10514,8 +10514,8 @@
     },
     {
       "dutch": "vaker",
-      "level": "A2",
-      "tier": "Core",
+      "level": "A1",
+      "tier": "Extended",
       "basis": "judged"
     },
     {
@@ -11330,7 +11330,7 @@
     {
       "dutch": "de temperatuur",
       "level": "B1",
-      "tier": "Core",
+      "tier": "Essential",
       "basis": "textbooks"
     },
     {
@@ -12321,7 +12321,7 @@
     {
       "dutch": "toekomstig",
       "level": "B2",
-      "tier": "Essential",
+      "tier": "Core",
       "basis": "textbooks"
     },
     {
@@ -12710,9 +12710,9 @@
     },
     {
       "dutch": "de media",
-      "level": "B2",
-      "tier": "Core",
-      "basis": "textbook"
+      "level": "B1",
+      "tier": "Essential",
+      "basis": "textbooks"
     },
     {
       "dutch": "de verbinding",
@@ -13141,7 +13141,7 @@
     },
     {
       "dutch": "Zweden",
-      "level": "A1",
+      "level": "A2",
       "tier": "Extended",
       "basis": "judged"
     },
@@ -13352,13 +13352,13 @@
     {
       "dutch": "intussen",
       "level": "A2",
-      "tier": "Extended",
+      "tier": "Core",
       "basis": "textbooks"
     },
     {
       "dutch": "nogal",
       "level": "A2",
-      "tier": "Extended",
+      "tier": "Core",
       "basis": "textbooks"
     },
     {
@@ -13406,7 +13406,7 @@
     {
       "dutch": "doorgaans",
       "level": "B1",
-      "tier": "Extended",
+      "tier": "Core",
       "basis": "textbooks"
     },
     {
@@ -14091,7 +14091,7 @@
     {
       "dutch": "de standpunt",
       "level": "B1",
-      "tier": "Extended",
+      "tier": "Core",
       "basis": "textbooks"
     },
     {
@@ -14744,9 +14744,9 @@
     },
     {
       "dutch": "gespierd",
-      "level": "B1",
+      "level": "A2",
       "tier": "Extended",
-      "basis": "textbook"
+      "basis": "textbooks"
     },
     {
       "dutch": "depressief",
@@ -15889,9 +15889,13 @@
     },
     {
       "dutch": "de uitvoerende macht",
-      "level": "C1",
-      "tier": "Essential",
-      "basis": "judged"
+      "level": "B1",
+      "tier": "Extended",
+      "basis": "parts",
+      "parts": [
+        "uitvoerende",
+        "macht"
+      ]
     },
     {
       "dutch": "het advies",
@@ -15937,8 +15941,8 @@
     },
     {
       "dutch": "de wetgevende macht",
-      "level": "B2",
-      "tier": "Core",
+      "level": "A2",
+      "tier": "Extended",
       "basis": "parts",
       "parts": [
         "wetgevende",
@@ -15947,13 +15951,17 @@
     },
     {
       "dutch": "de Tweede Kamer",
-      "level": "A1",
+      "level": "A2",
       "tier": "Extended",
-      "basis": "name"
+      "basis": "parts",
+      "parts": [
+        "Tweede",
+        "Kamer"
+      ]
     },
     {
       "dutch": "de Eerste Kamer",
-      "level": "B1",
+      "level": "A2",
       "tier": "Core",
       "basis": "parts",
       "parts": [
@@ -16167,7 +16175,7 @@
       "dutch": "de chemicalie",
       "level": "B2",
       "tier": "Extended",
-      "basis": "judged"
+      "basis": "textbook"
     },
     {
       "dutch": "de weegschaal",
@@ -16317,7 +16325,7 @@
     },
     {
       "dutch": "de wanhoop",
-      "level": "B2",
+      "level": "B1",
       "tier": "Extended",
       "basis": "judged"
     },
@@ -16771,7 +16779,7 @@
     },
     {
       "dutch": "de priesteres",
-      "level": "B2",
+      "level": "B1",
       "tier": "Extended",
       "basis": "judged"
     },
@@ -16825,7 +16833,7 @@
     },
     {
       "dutch": "de atheïst",
-      "level": "B2",
+      "level": "B1",
       "tier": "Extended",
       "basis": "judged"
     },
@@ -16925,13 +16933,13 @@
     },
     {
       "dutch": "de vraatzucht",
-      "level": "C1",
+      "level": "B2",
       "tier": "Extended",
       "basis": "judged"
     },
     {
       "dutch": "de ijdelheid",
-      "level": "C1",
+      "level": "B2",
       "tier": "Extended",
       "basis": "judged"
     },
@@ -16990,7 +16998,7 @@
     {
       "dutch": "de aanval",
       "level": "A2",
-      "tier": "Extended",
+      "tier": "Core",
       "basis": "textbooks"
     },
     {
@@ -17496,7 +17504,7 @@
     {
       "dutch": "het bakje troost",
       "level": "B2",
-      "tier": "Extended",
+      "tier": "Core",
       "basis": "parts",
       "parts": [
         "bakje",
@@ -17587,7 +17595,7 @@
     },
     {
       "dutch": "de praline",
-      "level": "A2",
+      "level": "B1",
       "tier": "Extended",
       "basis": "judged"
     },
@@ -17623,7 +17631,7 @@
     },
     {
       "dutch": "de cuberdon",
-      "level": "B1",
+      "level": "B2",
       "tier": "Extended",
       "basis": "judged"
     },

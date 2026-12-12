@@ -1,3 +1,4 @@
+import json
 import re
 from bisect import bisect_left
 from collections import defaultdict
@@ -16,11 +17,15 @@ CGN_TAGS = {
 }
 PART_TEMPLATES = {"compound", "com", "affix", "af", "prefix", "suffix", "confix"}
 LINKS = ("", "s", "en", "e")
+SUFFIXES = {"lijk", "heid", "ing", "isch", "baar", "loos", "zaam", "schap", "achtig"}
 ARTICLE = re.compile(r"^(de|het)\s+", re.IGNORECASE)
 NOTE = re.compile(r"\([^)]*\)")
 TOKEN = re.compile(r"[^\W\d_]+(?:'[^\W\d_]+)?")
 DIAERESIS = str.maketrans("ëïöüä", "eioua")
 MIN_PART = 3
+ORDINAL_TAG = "TW(rang)"
+ORDINAL_ENDINGS = ("ste", "de", "e")
+LEMMA_STEPS = 2
 MAX_DEPTH = 2
 NAME_LEVEL = "A1"
 ESSENTIAL_SHARE = 0.3
@@ -102,7 +107,8 @@ def read_nt2lex(path: Path) -> NT2Lex:
                 continue
             first_spread = first_level(row, spread, lambda value: float(value) > 0)
             evidence = Evidence(first_spread, True) if first_spread else Evidence(first_seen, False)
-            word, tag = row[0].lower(), row[1].split("(")[0]
+            word = row[0].lower()
+            tag = ORDINAL_TAG if row[1].startswith(ORDINAL_TAG) else row[1].split("(")[0]
             by_tag = nt2lex.evidence.setdefault(word, {})
             if tag not in by_tag or evidence.key() < by_tag[tag].key():
                 by_tag[tag] = evidence
@@ -113,22 +119,48 @@ def read_nt2lex(path: Path) -> NT2Lex:
 
 
 class Grader:
-    def __init__(self, nt2lex: NT2Lex, wiktionary: dict[str, list[dict]]):
+    def __init__(self, nt2lex: NT2Lex, wiktionary: dict[str, list[dict]], plural_of: dict[str, list[str]] = {}):
         self.nt2lex = nt2lex
         self.wiktionary = wiktionary
+        self.plural_of = plural_of
 
     def evidence(self, word: str, pos: str | None = None) -> Evidence | None:
         by_tag = self.nt2lex.evidence.get(word.lower(), {})
         matching = [evidence for tag, evidence in by_tag.items() if tag == CGN_TAGS.get(pos)]
-        return min(matching or by_tag.values(), key=Evidence.key, default=None)
+        others = [evidence for tag, evidence in by_tag.items() if tag != ORDINAL_TAG]
+        return min(matching or others or by_tag.values(), key=Evidence.key, default=None)
+
+    def ordinal(self, word: str) -> tuple[str, Evidence] | None:
+        for ending in ORDINAL_ENDINGS:
+            cardinal = word.lower().removesuffix(ending)
+            if cardinal != word.lower() and (evidence := self.nt2lex.evidence.get(cardinal, {}).get(ORDINAL_TAG)):
+                return cardinal, evidence
+        return None
+
+    def entries(self, word: str) -> list[dict]:
+        return self.wiktionary.get(word, []) + (self.wiktionary.get(word.lower(), []) if word != word.lower() else [])
+
+    def base_words(self, word: str) -> list[str]:
+        return list(dict.fromkeys(
+            target["word"] for entry in self.entries(word) for sense in entry.get("senses", []) for target in sense.get("form_of", [])
+        ))
 
     def lemmas(self, word: str) -> list[str]:
-        return list(dict.fromkeys(
-            target["word"]
-            for entry in self.wiktionary.get(word, []) + self.wiktionary.get(word.lower(), [])
-            for sense in entry.get("senses", [])
-            for target in sense.get("form_of", [])
-        ))
+        found, frontier = [], [word]
+        for _ in range(LEMMA_STEPS):
+            frontier = [lemma for item in frontier for lemma in self.base_words(item) if lemma != word and lemma not in found]
+            found += frontier
+        return list(dict.fromkeys(found))
+
+    def plurals(self, word: str) -> list[str]:
+        return [
+            form["form"] for entry in self.entries(word) if entry.get("pos") == "noun"
+            for form in entry.get("forms", []) if "plural" in form.get("tags", [])
+        ]
+
+    def plural_links(self, word: str) -> list[tuple[str, Evidence]]:
+        linked = (*self.plurals(word), *self.plural_of.get(word.lower(), []))
+        return [(other, evidence) for other in linked if (evidence := self.nt2lex.evidence.get(other.lower(), {}).get(CGN_TAGS["noun"]))]
 
     def listed_parts(self, word: str) -> list[str]:
         for entry in self.wiktionary.get(word, []):
@@ -155,10 +187,13 @@ class Grader:
                     if word[end:stop] == link and (stop not in best or len(candidate) < len(best[stop])):
                         best[stop] = candidate
         parts = best.get(len(word), [])
-        return parts if len(parts) > 1 else []
+        return parts if len(parts) > 1 and parts[-1].lower() not in SUFFIXES else []
 
     def token(self, token: str, pos: str | None = None, depth: int = 0) -> Graded | None:
         found = [(word, evidence) for word in (token, *self.lemmas(token)) if (evidence := self.evidence(word, pos))]
+        found += self.plural_links(token)
+        if ordinal := self.ordinal(token):
+            found.insert(0, ordinal)
         if spread := next(((word, evidence) for word, evidence in found if evidence.spread), None):
             return self.graded(*spread)
         if depth == MAX_DEPTH:
@@ -265,3 +300,16 @@ def grade_all(lexicon: list[dict], grader: Grader, judged: dict[str, str]) -> tu
     if stale:
         raise ValueError(f"Level overrides no longer needed or matching the word list: {', '.join(stale)}")
     return graded, ungraded
+
+
+def plural_owners(path: Path, words: set[str]) -> dict[str, list[str]]:
+    owners: dict[str, list[str]] = {}
+    with path.open(encoding="utf-8") as file:
+        for line in file:
+            if '"plural"' not in line or '"pos": "noun"' not in line:
+                continue
+            entry = json.loads(line)
+            for form in entry.get("forms", []):
+                if "plural" in form.get("tags", []) and form["form"] in words and form["form"] != entry["word"]:
+                    owners.setdefault(form["form"], []).append(entry["word"])
+    return owners

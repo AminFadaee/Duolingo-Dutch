@@ -20,16 +20,26 @@ NT2LEX = NT2Lex(
         "huis": {"N": Evidence("A1", True)},
         "levend": {"ADJ": Evidence("C1", False)},
         "leven": {"WW": Evidence("A1", True)},
+        "twee": {"TW": Evidence("A1", True), "TW(rang)": Evidence("A2", True)},
+        "uitvoeren": {"WW": Evidence("B1", True)},
+        "kleed": {"N": Evidence("A1", True)},
+        "metalen": {"ADJ": Evidence("C1", True)},
+        "metaal": {"N": Evidence("A2", False)},
+        "rechter": {"N": Evidence("A2", True)},
+        "lijk": {"N": Evidence("A2", True)},
     },
     usage={word: [1.0] * 5 for word in (
         "ik", "eten", "huren", "auto", "opstand", "in", "komen", "regen", "bui", "dun", "schattig", "warenhuis", "waren", "huis",
-        "levend", "leven",
+        "levend", "leven", "twee", "uitvoeren", "kleed", "metalen", "metaal", "rechter", "lijk",
     )},
 )
 WIKTIONARY = {
     "eet": [{"word": "eet", "senses": [{"form_of": [{"word": "eten"}]}]}],
     "huurauto": [{"word": "huurauto", "etymology_templates": [{"name": "compound", "args": {"1": "nl", "2": "huren", "3": "auto"}}]}],
     "levend": [{"word": "levend", "senses": [{"form_of": [{"word": "leven"}]}]}],
+    "uitvoerende": [{"word": "uitvoerende", "senses": [{"form_of": [{"word": "uitvoerend"}]}]}],
+    "uitvoerend": [{"word": "uitvoerend", "senses": [{"form_of": [{"word": "uitvoeren"}]}]}],
+    "metaal": [{"word": "metaal", "pos": "noun", "forms": [{"form": "metalen", "tags": ["plural"]}]}],
     "warenhuis": [{"word": "warenhuis", "etymology_templates": [{"name": "compound", "args": {"1": "nl", "2": "waren", "3": "huis"}}]}],
 }
 
@@ -63,6 +73,25 @@ def test_compounds_and_phrases_take_their_hardest_part(dutch, headwords, level, 
 def test_a_single_textbook_level_gives_way_to_a_compound_or_base_word_seen_more_widely(dutch, level, basis):
     graded = grade(dutch, [{"word": dutch, "lemma": dutch}])
     assert (graded.level, graded.basis) == (level, basis)
+
+
+def test_ordinals_take_the_ordinal_row_of_their_number():
+    assert grade("tweede", [{"word": "tweede", "lemma": "tweede", "pos": "adj"}]).level == "A2"
+    assert grade("twee", [{"word": "twee", "lemma": "twee", "pos": "num"}]).level == "A1"
+
+
+def test_base_words_are_followed_two_steps():
+    assert grade("uitvoerende", [{"word": "uitvoerende", "lemma": "uitvoerende"}]).level == "B1"
+
+
+def test_plurals_link_nouns_only():
+    plural_of = {"kleren": ["kleed"]}
+    assert Grader(NT2LEX, WIKTIONARY, plural_of).grade("de kleren", [{"word": "kleren", "lemma": "kleren", "pos": "noun"}]).level == "A1"
+    assert grade("het metaal", [{"word": "metaal", "lemma": "metaal", "pos": "noun"}]).level == "A2"
+
+
+def test_a_split_never_ends_in_a_suffix():
+    assert Grader(NT2LEX, WIKTIONARY).split("rechterlijk") == []
 
 
 def test_names_are_a1():
