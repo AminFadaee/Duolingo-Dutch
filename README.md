@@ -6,7 +6,7 @@ its English translation and audio. Almost all sentences are real ones from publi
 
 **Get the deck:** [on AnkiWeb](https://ankiweb.net/shared/info/400760191), or download `duolingo_dutch.apkg` from the
 [latest release](https://github.com/AminFadaee/Duolingo-Dutch/releases/latest). Its companion, **Dutch Beyond
-Duolingo**, has 3,015 words from Dutch textbooks that the course doesn't teach (`dutch_beyond_duolingo.apkg` in the
+Duolingo**, has 2,996 words from Dutch textbooks that the course doesn't teach (`dutch_beyond_duolingo.apkg` in the
 same release; see [Other decks](#other-decks)).
 
 Everything is produced by a reproducible pipeline from public sources. Running it at the same moment gives the
@@ -71,11 +71,14 @@ when the Duolingo wiki fixes a typo, the step stops and prints the line to add t
 the old text to the new so the note keeps its identity. Words that disappear without a successor are listed.
 
 Duolingo only provides the word list, its English glosses and the skill tags. Repeated glosses of a word are merged,
-and the few wrong ones are corrected in `word_overrides.json` (*calender*; *slaan* glossed "to turn", which is
-*afslaan*; *opslaan* taught only as "to make sense" instead of "to save"), which every step applies. It also removes
-words that aren't Dutch (*jemand ...s*). Grammar (article, plural, verb forms) comes from Wiktionary, which an official
-word list check showed to be the more accurate of the two; the same file pins an article by hand where needed
-(*de school*). Every override fails the build when it no longer matches.
+and wrong ones are corrected in `word_overrides.json` (*calender*; *slaan* glossed "to turn", which is *afslaan*;
+*opslaan* taught only as "to make sense" instead of "to save"), which every step applies. It also removes words that
+aren't Dutch (*jemand ...s*). Grammar (article, plural, verb forms) comes from Wiktionary, which an official word list
+check showed to be the more accurate of the two; the same file pins an article by hand where Wiktionary's entry is
+another meaning (*het bot* for bone, not *de bot*, a flounder). It also replaces the other meanings a card shows,
+which come from Wiktionary, where they are definitions, archaic, or belong to a homograph with another article.
+Every card of both decks was checked by Claude, an AI model, and the corrections it suggested are what these files
+hold; a native speaker has not reviewed them. Every override fails the build when it no longer matches.
 
 ### Scrape
 
@@ -117,10 +120,11 @@ words taught up to that point in the course. When no Tatoeba sentence carries th
 tried for a short one that does. Each word gets a sentence of its own unless all its best options are taken by
 words that match them better. Words without any example sentence keep their cards without one.
 
-`sentence_overrides.json` sets the sentence by hand for a few dozen words: a Tatoeba sentence and translation where
-the matched sentence used a different word (*vraag het aan* for *aanvragen*, *haal je in* for *halen*); a corrected
-translation of a human-written Dutch sentence whose machine translation was wrong; or a sentence written for this
-deck where no source had a fitting one (*hagelslag*, *ongekookt*). Cards say "translation written for this deck" or
+`sentence_overrides.json` sets the sentence by hand where the matched one was wrong: a Tatoeba sentence and
+translation where the matched sentence used a different word or sense (*vraag het aan* for *aanvragen*, *haal je in*
+for *halen*); a corrected translation of a human-written Dutch sentence whose translation was wrong; or a sentence
+written for this deck where no source had a fitting one (*hagelslag*, *ongekookt*). These were chosen or written with
+Claude in the same review. Cards say "translation written for this deck" or
 "Written for this deck" in their source line. The step fails when a chosen sentence no longer contains the word or
 loses that translation. The step lists the words whose translation still misses the meaning and the sentences shared by
 several words.
@@ -222,7 +226,7 @@ is ignored by git, so a personal deck stays on your computer:
 }
 ```
 
-**Dutch Beyond Duolingo** (`decks/dutch-beyond-duolingo/`) complements this deck with 3,015 words from NT2Lex,
+**Dutch Beyond Duolingo** (`decks/dutch-beyond-duolingo/`) complements this deck with 2,996 words from NT2Lex,
 mostly A2 to B2, that Duolingo's course doesn't teach. It follows the study path. Its data is committed like this
 deck's and it is released alongside it.
 

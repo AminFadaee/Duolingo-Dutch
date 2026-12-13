@@ -21,9 +21,10 @@ sentence or page, the `translation_url` and the `authors`.
 | [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/) (Tack, François, Desmet & Fairon, 2018) | the CEFR level of each word and how often textbook texts use it; the word list of Dutch Beyond Duolingo | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); see below |
 | [wordfreq](https://github.com/rspeer/wordfreq) by Robyn Speer | how common each word is, to order words within a level | data [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
-A few sentences and translations, listed in `sentence_overrides.json` and marked "written for this deck" on the
+Some sentences and translations, listed in `sentence_overrides.json` and marked "written for this deck" on the
 cards, were written for this deck with the help of Claude, an AI model, where no source had a fitting sentence or a
-correct translation. They are released under the same CC BY-SA 4.0 license.
+correct translation. The glosses and other meanings corrected in `word_overrides.json` were also suggested by Claude.
+They are released under the same CC BY-SA 4.0 license.
 
 Of NT2Lex, the deck uses only the level of each word and a rank derived from its counts; none of NT2Lex's own data is
 included. The authors have been asked for permission to use these levels in a CC BY-SA deck. Please cite: A. Tack,
