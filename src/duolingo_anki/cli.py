@@ -53,7 +53,7 @@ def run_scrape(args: argparse.Namespace) -> None:
 def run_collect(args: argparse.Namespace) -> None:
     from wordfreq import zipf_frequency
 
-    from duolingo_anki.collect import Collector, collect, covered_words, gloss_by_machine, gloss_by_usage, parse_line, references, spellings
+    from duolingo_anki.collect import Collector, card_words, collect, covered_words, gloss_by_machine, gloss_by_usage, parse_line, references, spellings
     from duolingo_anki.decks import Deck
     from duolingo_anki.levels import NT2LEX_URL, plural_owners, read_nt2lex
     from duolingo_anki.lexicon import WIKTIONARY_URL, load_entries
@@ -80,6 +80,7 @@ def run_collect(args: argparse.Namespace) -> None:
         covered_nouns,
         plural_owners(wiktionary_path, covered_nouns),
         lambda word: zipf_frequency(word, "nl"),
+        card_words(complements),
     )
     collection = collect(collector, lists, deck.nt2lex)
     gloss_by_usage(collection, Tatoeba(Files(*(download(url, args.cache_dir).path for url in TATOEBA_URLS))))

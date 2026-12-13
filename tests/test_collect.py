@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from duolingo_anki.collect import Candidate, Collector, Skip, collect, covered_words, gloss_by_machine, parse_line, short_gloss
+from duolingo_anki.collect import Candidate, Collector, Skip, card_words, collect, covered_words, gloss_by_machine, parse_line, short_gloss
 from duolingo_anki.decks import Deck, ListSource, NT2LexSource, stable_id
 from duolingo_anki.levels import Evidence, NT2Lex
 
@@ -34,6 +34,7 @@ WIKTIONARY = {
     "jongens": [{"word": "jongens", "pos": "noun", "senses": [{"form_of": [{"word": "jongen"}], "glosses": ["plural of jongen"]}]}],
     "keus": [{"word": "keus", "pos": "noun", "head_templates": [{"name": "nl-noun", "args": {"1": "f"}}], "senses": [{"alt_of": [{"word": "keuze"}], "glosses": ["alternative form of keuze"]}]}],
     "keuze": [noun("keuze", "choice", "keuzes", "f")],
+    "vallen": [{"word": "vallen", "pos": "verb", "senses": [{"glosses": ["to fall"]}]}],
     "daarna": [{"word": "daarna", "pos": "adv", "senses": [{
         "form_of": [{"word": "na"}], "tags": ["pronominal"], "glosses": ["pronominal adverb form of na + dat; thereafter, afterwards"],
     }]}],
@@ -41,12 +42,14 @@ WIKTIONARY = {
 MAIN_DECK = [[
     {"dutch": "de jongen", "headwords": [{"word": "jongen", "lemma": "jongen", "pos": "noun"}]},
     {"dutch": "bakken", "headwords": [{"word": "bakken", "lemma": "bakken", "pos": "verb"}]},
+    {"dutch": "gevallen", "headwords": [{"word": "gevallen", "lemma": "vallen", "pos": "verb"}]},
 ]]
 
 
 def collector(words: dict[str, tuple[str, str, bool]]) -> Collector:
     return Collector(
         nt2lex(words), WIKTIONARY, covered_words(MAIN_DECK), covered_words(MAIN_DECK, "noun"), {}, lambda word: FREQUENCY.get(word, 0.0),
+        card_words(MAIN_DECK),
     )
 
 
@@ -62,8 +65,8 @@ def test_nt2lex_words_need_two_texts_a_meaning_and_enough_use():
     assert collection.skipped[Skip.FORM_OF_OTHER_DECK] == ["jongens"]
 
 
-def test_listed_words_keep_their_gloss_and_skip_what_other_decks_teach():
-    lines = ["# my words", "ochtend = early morning", "keus", "de jongen", "daarna", "ochtend", "gezellig = cosy", "de rotonde"]
+def test_listed_words_keep_their_gloss_and_skip_only_cards_other_decks_have():
+    lines = ["# my words", "ochtend = early morning", "keus", "de jongen", "daarna", "ochtend", "gezellig = cosy", "de rotonde", "vallen"]
     collection = collect(collector({}), [(ListSource("words.txt", tag="Mine"), lines)], None)
     gloss_by_machine(collection, lambda texts: [{"de rotonde": "The roundabout."}[text] for text in texts])
     assert collection.words == [
@@ -71,6 +74,7 @@ def test_listed_words_keep_their_gloss_and_skip_what_other_decks_teach():
         Candidate("keus", "de keus", "choice", "Mine"),
         Candidate("daarna", "daarna", "thereafter, afterwards", "Mine"),
         Candidate("gezellig", "gezellig", "cosy", "Mine"),
+        Candidate("vallen", "vallen", "to fall", "Mine"),
         Candidate("rotonde", "de rotonde", "roundabout", "Machine_glossed"),
     ]
     assert collection.skipped[Skip.IN_OTHER_DECK] == ["jongen"]

@@ -20,6 +20,7 @@ LONG_PARENTHESIS = re.compile(r"\s*\((?:[^()\s]+\s+){2,}[^()]*\)")
 UNCLOSED_PARENTHESIS = re.compile(r"\s*\([^)]*$")
 AS_IN = re.compile(r"\s+as in$")
 LEADING_THE = re.compile(r"^the\s+", re.IGNORECASE)
+CARD_ARTICLE = re.compile(r"^(?:de|het|de/het)\s+")
 COMMENT = "#"
 MACHINE_GLOSSED = "Machine_glossed"
 PRONOMINAL = "pronominal"
@@ -76,6 +77,10 @@ def covered_words(lexicons: list[list[dict]], pos: str | None = None) -> set[str
                     for word in (headword["word"], headword.get("lemma", headword["word"])):
                         words.add(word.lower().replace("|", ""))
     return words
+
+
+def card_words(lexicons: list[list[dict]]) -> set[str]:
+    return {CARD_ARTICLE.sub("", entry["dutch"]).lower() for lexicon in lexicons for entry in lexicon}
 
 
 def senses_of(entry: dict) -> list[str]:
@@ -140,10 +145,12 @@ class Collector:
         covered_nouns: set[str],
         plural_of: dict[str, list[str]],
         frequency: Callable[[str], float],
+        cards: set[str] = frozenset(),
     ):
         self.nt2lex = nt2lex
         self.wiktionary = wiktionary
         self.covered = covered
+        self.cards = cards
         self.covered_nouns = covered_nouns
         self.covered_singulars = {owner.lower() for owners in plural_of.values() for owner in owners}
         self.frequency = frequency
@@ -188,8 +195,8 @@ class Collector:
     def listed(self, source: ListSource, lines: list[str], collection: Collection) -> None:
         for word, written, gloss in filter(None, map(parse_line, lines)):
             only = "noun" if written != word else None
-            if skip := self.overlap(word, only):
-                collection.skipped[skip].append(word)
+            if word.lower() in self.cards:
+                collection.skipped[Skip.IN_OTHER_DECK].append(word)
             elif isinstance(meaning := self.meaning(word, only=only), Definition):
                 candidate = self.candidate(meaning, gloss, source.tag)
                 collection.add(replace(candidate, dutch=written) if only else candidate, None if gloss else meaning)
