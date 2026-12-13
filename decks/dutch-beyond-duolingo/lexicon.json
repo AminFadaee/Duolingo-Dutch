@@ -2918,10 +2918,6 @@
             "overkwame",
             "overkwamen"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to come across, seem",
             "to come by, visit"
@@ -3679,10 +3675,6 @@
             "vergevend",
             "vergevens"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to forgive"
           ]
@@ -3825,10 +3817,6 @@
             "begroeft",
             "begroeve",
             "begroeven"
-          ],
-          "inflection": [
-            "participle",
-            "past"
           ],
           "senses": [
             "to bury"
@@ -4026,10 +4014,6 @@
             "ontstonde",
             "ontstonden",
             "ontstondt"
-          ],
-          "inflection": [
-            "participle",
-            "past"
           ],
           "senses": [
             "to arise, to come into being"
@@ -4356,10 +4340,6 @@
             "bevielen",
             "bevielt"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to please, satisfy",
             "to give birth"
@@ -4500,10 +4480,6 @@
             "doorlope",
             "doorlopen",
             "doorlopend"
-          ],
-          "inflection": [
-            "participle",
-            "past"
           ],
           "senses": [
             "to go through, to go from start to end"
@@ -4826,10 +4802,6 @@
             "ondergingt",
             "ondergáán"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to undergo, endure",
             "to put up with"
@@ -4862,10 +4834,6 @@
             "onderhouden",
             "onderhoudend",
             "onderhoudt"
-          ],
-          "inflection": [
-            "participle",
-            "past"
           ],
           "senses": [
             "to maintain, to keep in good condition",
@@ -5291,10 +5259,6 @@
             "verliete",
             "verlieten"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to leave",
             "to abandon",
@@ -5327,10 +5291,6 @@
             "verlope",
             "verlopen",
             "verlopend"
-          ],
-          "inflection": [
-            "participle",
-            "past"
           ],
           "senses": [
             "to proceed, to go by",
@@ -5368,10 +5328,6 @@
             "verrieden",
             "verriedt"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to betray",
             "to give away, to spoil (a secret)"
@@ -5403,10 +5359,6 @@
             "versliepe",
             "versliepen",
             "versliept"
-          ],
-          "inflection": [
-            "participle",
-            "past"
           ],
           "senses": [
             "to oversleep"
@@ -8771,42 +8723,6 @@
       ]
     },
     {
-      "dutch": "voldoend",
-      "headwords": [
-        {
-          "word": "voldoend",
-          "pos": "verb",
-          "lemma": "voldoen",
-          "verb": {
-            "infinitive": "voldoen",
-            "past_singular": "voldeed",
-            "past_plural": "voldeden",
-            "past_participle": "voldaan"
-          },
-          "forms": [
-            "voldaan",
-            "voldede",
-            "voldeden",
-            "voldeed",
-            "voldeedt",
-            "voldoe",
-            "voldoen",
-            "voldoend",
-            "voldoet"
-          ],
-          "inflection": [
-            "participle",
-            "present"
-          ],
-          "senses": [
-            "to satisfy, to meet",
-            "to suffice",
-            "to pay in full (a sum of money owed)"
-          ]
-        }
-      ]
-    },
-    {
       "dutch": "de wens",
       "headwords": [
         {
@@ -10899,7 +10815,7 @@
             "schalen"
           ],
           "senses": [
-            "shell (of an egg or a nut)"
+            "shallow bowl"
           ]
         }
       ]
@@ -11520,16 +11436,18 @@
           "lemma": "tip",
           "noun": {
             "article": "de",
-            "plural": "tippen",
+            "plural": "tips",
             "diminutive": "tipje"
           },
           "forms": [
             "tip",
             "tipje",
-            "tippen"
+            "tips"
           ],
           "senses": [
-            "tip, extreme end of something"
+            "tip",
+            "hint, tip",
+            "tip, piece of good advice"
           ]
         }
       ]
@@ -12013,15 +11931,15 @@
       "headwords": [
         {
           "word": "hoezo",
-          "pos": "adv",
+          "pos": "intj",
           "lemma": "hoezo",
           "forms": [
             "hoezo",
             "hz"
           ],
           "senses": [
-            "in what way, in what respect",
-            "why"
+            "how/what do you mean?",
+            "how so? how is that?"
           ]
         }
       ]
@@ -12332,24 +12250,6 @@
           "senses": [
             "tonight",
             "last night"
-          ]
-        }
-      ]
-    },
-    {
-      "dutch": "Vecht",
-      "headwords": [
-        {
-          "word": "Vecht",
-          "pos": "name",
-          "lemma": "Vecht",
-          "noun": {},
-          "forms": [
-            "Vecht"
-          ],
-          "senses": [
-            "a river in Utrecht, Netherlands",
-            "a river in Overijssel, Netherlands"
           ]
         }
       ]
@@ -15437,9 +15337,9 @@
             "schoten"
           ],
           "senses": [
-            "a shot",
-            "the act(ivity) of shooting",
-            "a vegetal shoot"
+            "lap, upper leg",
+            "womb",
+            "various corresponding parts of certain vestments"
           ]
         }
       ]
@@ -18615,20 +18515,15 @@
       "headwords": [
         {
           "word": "paradijs",
-          "pos": "noun",
+          "pos": "name",
           "lemma": "paradijs",
-          "noun": {
-            "article": "het",
-            "plural": "paradijzen",
-            "diminutive": "paradijsje"
-          },
+          "noun": {},
           "forms": [
-            "paradijs",
-            "paradijsje",
-            "paradijzen"
+            "Paradijs",
+            "paradijs"
           ],
           "senses": [
-            "a paradise, wonderland, place to be"
+            "the Biblical Paradise, Garden of Eden"
           ]
         }
       ]
@@ -19231,7 +19126,8 @@
           "senses": [
             "a hole, hollow, cavity",
             "any other bodily cavity that resembles a hole",
-            "a cargo hold"
+            "a cargo hold",
+            "burrow"
           ]
         }
       ]
@@ -19255,15 +19151,15 @@
             "hol",
             "holde",
             "holden",
-            "holen",
             "holle",
             "hollen",
             "hollend",
             "holt"
           ],
           "senses": [
-            "to (make) hollow, empty (the inside)",
-            "to make by hollowing"
+            "to run fast or frantically",
+            "to rage",
+            "to (be/ go on) strike"
           ]
         }
       ]
@@ -22402,7 +22298,8 @@
           "senses": [
             "to use up (e.g. money) or eat up",
             "to put make-up on, to apply cosmetics",
-            "to make (a bed)"
+            "to make (a bed)",
+            "to finish, conclude"
           ]
         }
       ]
@@ -29597,16 +29494,13 @@
       "headwords": [
         {
           "word": "urenlang",
-          "pos": "adj",
+          "pos": "adv",
           "lemma": "urenlang",
-          "adjective": {},
           "forms": [
-            "urenlang",
-            "urenlange",
-            "urenlangs"
+            "urenlang"
           ],
           "senses": [
-            "lasting hours (on end)"
+            "for hours (on end), (for) a long time"
           ]
         }
       ]
@@ -32857,16 +32751,13 @@
       "headwords": [
         {
           "word": "wekenlang",
-          "pos": "adj",
+          "pos": "adv",
           "lemma": "wekenlang",
-          "adjective": {},
           "forms": [
-            "wekenlang",
-            "wekenlange",
-            "wekenlangs"
+            "wekenlang"
           ],
           "senses": [
-            "lasting weeks"
+            "for weeks"
           ]
         }
       ]
@@ -33250,8 +33141,7 @@
           "senses": [
             "the act of slinging",
             "a pendulum. Such object in mechanics",
-            "a garland",
-            "a sling (projectile weapon)"
+            "a garland"
           ]
         }
       ]
@@ -35003,24 +34893,6 @@
       ]
     },
     {
-      "dutch": "Waterkant",
-      "headwords": [
-        {
-          "word": "Waterkant",
-          "pos": "name",
-          "lemma": "Waterkant",
-          "noun": {},
-          "forms": [
-            "Waterkant"
-          ],
-          "senses": [
-            "a hamlet in Bergen op Zoom",
-            "a neighbourhood of Barendrecht"
-          ]
-        }
-      ]
-    },
-    {
       "dutch": "de conducteur",
       "headwords": [
         {
@@ -35064,42 +34936,6 @@
           ],
           "senses": [
             "a turkey"
-          ]
-        }
-      ]
-    },
-    {
-      "dutch": "knik",
-      "headwords": [
-        {
-          "word": "knik",
-          "pos": "verb",
-          "lemma": "knikken",
-          "verb": {
-            "infinitive": "knikken",
-            "past_singular": "knikte",
-            "past_plural": "knikten",
-            "past_participle": "geknikt",
-            "auxiliary": "hebben"
-          },
-          "forms": [
-            "geknikt",
-            "knik",
-            "knikke",
-            "knikken",
-            "knikkend",
-            "knikt",
-            "knikte",
-            "knikten"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
-          ],
-          "senses": [
-            "to nod as in to express agreement"
           ]
         }
       ]
@@ -38838,10 +38674,6 @@
             "voorziend",
             "voorziet"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to provide, to supply",
             "to foresee, to predict, to expect",
@@ -38909,10 +38741,6 @@
             "ervoeren",
             "ervoert"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to experience, to undergo"
           ]
@@ -38943,10 +38771,6 @@
             "misdroege",
             "misdroegen",
             "misdroegt"
-          ],
-          "inflection": [
-            "participle",
-            "past"
           ],
           "senses": [
             "to misbehave"
@@ -39141,10 +38965,6 @@
             "begingen",
             "begingt"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to commit (e.g. a misdeed)",
             "to walk upon, to tread on",
@@ -39178,10 +38998,6 @@
             "behouden",
             "behoudend",
             "behoudt"
-          ],
-          "inflection": [
-            "participle",
-            "past"
           ],
           "senses": [
             "to save, keep",
@@ -43435,26 +43251,13 @@
       "headwords": [
         {
           "word": "nabij",
-          "pos": "adj",
+          "pos": "prep",
           "lemma": "nabij",
-          "adjective": {
-            "comparative": "nabijer",
-            "superlative": "nabijst"
-          },
           "forms": [
-            "het nabijst",
-            "het nabijste",
-            "nabij",
-            "nabije",
-            "nabijer",
-            "nabijere",
-            "nabijers",
-            "nabijs",
-            "nabijst",
-            "nabijste"
+            "nabij"
           ],
           "senses": [
-            "near, proximal"
+            "near"
           ]
         }
       ]
@@ -43544,7 +43347,8 @@
           "senses": [
             "container",
             "drinking vessel, usually a cup or mug",
-            "a large amount, lots"
+            "a large amount, lots",
+            "rubbish bin, trash can, dustbin"
           ]
         }
       ]
@@ -44652,25 +44456,6 @@
           ],
           "senses": [
             "dam"
-          ]
-        }
-      ]
-    },
-    {
-      "dutch": "Job",
-      "headwords": [
-        {
-          "word": "Job",
-          "pos": "name",
-          "lemma": "Job",
-          "noun": {},
-          "forms": [
-            "Job"
-          ],
-          "senses": [
-            "Job",
-            "Job (Biblical character)",
-            "a male given name"
           ]
         }
       ]
@@ -46351,10 +46136,6 @@
             "onderscheidend",
             "onderscheidt"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to distinguish, to discriminate",
             "to distinguish, discern",
@@ -46949,7 +46730,8 @@
           "senses": [
             "proportion",
             "ratio, proportion",
-            "relation, connection"
+            "relation, connection",
+            "intimate relationship between two persons"
           ]
         }
       ]
@@ -46959,16 +46741,13 @@
       "headwords": [
         {
           "word": "aanvankelijk",
-          "pos": "adj",
+          "pos": "adv",
           "lemma": "aanvankelijk",
-          "adjective": {},
           "forms": [
-            "aanvankelijk",
-            "aanvankelijke",
-            "aanvankelijks"
+            "aanvankelijk"
           ],
           "senses": [
-            "initial"
+            "initially, at first"
           ]
         }
       ]
@@ -49619,44 +49398,6 @@
       ]
     },
     {
-      "dutch": "verdomme",
-      "headwords": [
-        {
-          "word": "verdomme",
-          "pos": "verb",
-          "lemma": "verdommen",
-          "verb": {
-            "infinitive": "verdommen",
-            "past_singular": "verdomde",
-            "past_plural": "verdomden",
-            "past_participle": "verdomd",
-            "auxiliary": "hebben"
-          },
-          "forms": [
-            "verdom",
-            "verdomd",
-            "verdomde",
-            "verdomden",
-            "verdomme",
-            "verdommen",
-            "verdommend",
-            "verdomt"
-          ],
-          "inflection": [
-            "dated",
-            "formal",
-            "present",
-            "singular",
-            "subjunctive"
-          ],
-          "senses": [
-            "to damn",
-            "to refuse to do"
-          ]
-        }
-      ]
-    },
-    {
       "dutch": "de wijziging",
       "headwords": [
         {
@@ -50251,36 +49992,6 @@
             "telescope",
             "pair of binoculars",
             "viewer"
-          ]
-        }
-      ]
-    },
-    {
-      "dutch": "kondigen",
-      "headwords": [
-        {
-          "word": "kondigen",
-          "pos": "verb",
-          "lemma": "kondigen",
-          "verb": {
-            "infinitive": "kondigen",
-            "past_singular": "kondigde",
-            "past_plural": "kondigden",
-            "past_participle": "gekondigd",
-            "auxiliary": "hebben"
-          },
-          "forms": [
-            "gekondigd",
-            "kondig",
-            "kondigde",
-            "kondigden",
-            "kondige",
-            "kondigen",
-            "kondigend",
-            "kondigt"
-          ],
-          "senses": [
-            "to announce, to make known"
           ]
         }
       ]
@@ -52170,42 +51881,6 @@
           "senses": [
             "just about",
             "practically"
-          ]
-        }
-      ]
-    },
-    {
-      "dutch": "breiden",
-      "headwords": [
-        {
-          "word": "breiden",
-          "pos": "verb",
-          "lemma": "breien",
-          "verb": {
-            "infinitive": "breien",
-            "past_singular": "breide",
-            "past_plural": "breiden",
-            "past_participle": "gebreid",
-            "auxiliary": "hebben"
-          },
-          "forms": [
-            "brei",
-            "breide",
-            "breiden",
-            "breie",
-            "breien",
-            "breiend",
-            "breijen",
-            "breit",
-            "gebreid"
-          ],
-          "inflection": [
-            "indicative",
-            "past",
-            "plural"
-          ],
-          "senses": [
-            "to knit"
           ]
         }
       ]
@@ -55776,34 +55451,6 @@
           "senses": [
             "smooth, easy",
             "quick, fast"
-          ]
-        }
-      ]
-    },
-    {
-      "dutch": "warren",
-      "headwords": [
-        {
-          "word": "warren",
-          "pos": "noun",
-          "lemma": "war",
-          "noun": {
-            "article": "de",
-            "plural": "warren",
-            "diminutive": "warretje"
-          },
-          "forms": [
-            "war",
-            "warren",
-            "warretje"
-          ],
-          "inflection": [
-            "plural"
-          ],
-          "senses": [
-            "confusion, disarray",
-            "tangle, mess",
-            "an elevated area on the floor of a body of water"
           ]
         }
       ]
@@ -62354,25 +62001,6 @@
       ]
     },
     {
-      "dutch": "Voorst",
-      "headwords": [
-        {
-          "word": "Voorst",
-          "pos": "name",
-          "lemma": "Voorst",
-          "noun": {},
-          "forms": [
-            "Voorst"
-          ],
-          "senses": [
-            "Voorst",
-            "a hamlet in Oude IJsselstreek",
-            "a hamlet in Roerdalen"
-          ]
-        }
-      ]
-    },
-    {
       "dutch": "aflossen",
       "headwords": [
         {
@@ -63536,32 +63164,6 @@
           ],
           "senses": [
             "negotiation"
-          ]
-        }
-      ]
-    },
-    {
-      "dutch": "volksvertegenwoordigers",
-      "headwords": [
-        {
-          "word": "volksvertegenwoordigers",
-          "pos": "noun",
-          "lemma": "volksvertegenwoordiger",
-          "noun": {
-            "article": "de",
-            "plural": "volksvertegenwoordigers",
-            "diminutive": "volksvertegenwoordigertje"
-          },
-          "forms": [
-            "volksvertegenwoordiger",
-            "volksvertegenwoordigers",
-            "volksvertegenwoordigertje"
-          ],
-          "inflection": [
-            "plural"
-          ],
-          "senses": [
-            "representative of the people"
           ]
         }
       ]
@@ -65176,8 +64778,7 @@
             "mandarijntje"
           ],
           "senses": [
-            "a mandarin, Far Eastern high official",
-            "a pundit, someone in/with authority"
+            "a tangerine"
           ]
         }
       ]
@@ -65230,32 +64831,6 @@
           ],
           "senses": [
             "fundamental"
-          ]
-        }
-      ]
-    },
-    {
-      "dutch": "proosten",
-      "headwords": [
-        {
-          "word": "proosten",
-          "pos": "noun",
-          "lemma": "proost",
-          "noun": {
-            "article": "de",
-            "plural": "proosten",
-            "diminutive": "proostje"
-          },
-          "forms": [
-            "proost",
-            "proosten",
-            "proostje"
-          ],
-          "inflection": [
-            "plural"
-          ],
-          "senses": [
-            "provost"
           ]
         }
       ]
@@ -66452,10 +66027,6 @@
             "begeven",
             "begevend"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to give way, to collapse, to break down",
             "to go (somewhere), move towards"
@@ -66487,10 +66058,6 @@
             "betredend",
             "betreed",
             "betreedt"
-          ],
-          "inflection": [
-            "participle",
-            "past"
           ],
           "senses": [
             "to enter, to come in",
@@ -66653,10 +66220,6 @@
             "vergingen",
             "vergingt"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to rot, to perish, to expire",
             "to founder (ship)",
@@ -66799,36 +66362,6 @@
           ],
           "senses": [
             "to unite"
-          ]
-        }
-      ]
-    },
-    {
-      "dutch": "beelden",
-      "headwords": [
-        {
-          "word": "beelden",
-          "pos": "verb",
-          "lemma": "beelden",
-          "verb": {
-            "infinitive": "beelden",
-            "past_singular": "beeldde",
-            "past_plural": "beeldden",
-            "past_participle": "gebeeld",
-            "auxiliary": "hebben"
-          },
-          "forms": [
-            "beeld",
-            "beeldde",
-            "beeldden",
-            "beelde",
-            "beelden",
-            "beeldend",
-            "beeldt",
-            "gebeeld"
-          ],
-          "senses": [
-            "to give an impression of something"
           ]
         }
       ]
@@ -68577,27 +68110,6 @@
           "senses": [
             "objection",
             "difficulty, obstacle"
-          ]
-        }
-      ]
-    },
-    {
-      "dutch": "de gij",
-      "headwords": [
-        {
-          "word": "gij",
-          "pos": "noun",
-          "lemma": "gij",
-          "noun": {
-            "article": "de",
-            "plural": "gijen",
-            "diminutive": "gijtje"
-          },
-          "forms": [
-            "ge",
-            "gij",
-            "gijen",
-            "gijtje"
           ]
         }
       ]
@@ -72906,42 +72418,6 @@
       ]
     },
     {
-      "dutch": "claim",
-      "headwords": [
-        {
-          "word": "claim",
-          "pos": "verb",
-          "lemma": "claimen",
-          "verb": {
-            "infinitive": "claimen",
-            "past_singular": "claimde",
-            "past_plural": "claimden",
-            "past_participle": "geclaimd",
-            "auxiliary": "hebben"
-          },
-          "forms": [
-            "claim",
-            "claimde",
-            "claimden",
-            "claime",
-            "claimen",
-            "claimend",
-            "claimt",
-            "geclaimd"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
-          ],
-          "senses": [
-            "to claim"
-          ]
-        }
-      ]
-    },
-    {
       "dutch": "dramatisch",
       "headwords": [
         {
@@ -74019,41 +73495,6 @@
           ],
           "senses": [
             "skipper, captain (master of a ship)"
-          ]
-        }
-      ]
-    },
-    {
-      "dutch": "verantwoord",
-      "headwords": [
-        {
-          "word": "verantwoord",
-          "pos": "verb",
-          "lemma": "verantwoorden",
-          "verb": {
-            "infinitive": "verantwoorden",
-            "past_singular": "verantwoordde",
-            "past_plural": "verantwoordden",
-            "past_participle": "verantwoord",
-            "auxiliary": "hebben"
-          },
-          "forms": [
-            "verantwoord",
-            "verantwoordde",
-            "verantwoordden",
-            "verantwoorde",
-            "verantwoorden",
-            "verantwoordend",
-            "verantwoordt"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
-          ],
-          "senses": [
-            "to justify, be responsible for"
           ]
         }
       ]
@@ -76245,23 +75686,6 @@
       ]
     },
     {
-      "dutch": "Winkelstraat",
-      "headwords": [
-        {
-          "word": "Winkelstraat",
-          "pos": "name",
-          "lemma": "Winkelstraat",
-          "noun": {},
-          "forms": [
-            "Winkelstraat"
-          ],
-          "senses": [
-            "a hamlet in Someren"
-          ]
-        }
-      ]
-    },
-    {
       "dutch": "het doorzettingsvermogen",
       "headwords": [
         {
@@ -76984,25 +76408,6 @@
           ],
           "senses": [
             "hostile"
-          ]
-        }
-      ]
-    },
-    {
-      "dutch": "Bijbels",
-      "headwords": [
-        {
-          "word": "Bijbels",
-          "pos": "adj",
-          "lemma": "Bijbels",
-          "adjective": {},
-          "forms": [
-            "Bijbels",
-            "Bijbelse",
-            "bijbels"
-          ],
-          "senses": [
-            "Biblical"
           ]
         }
       ]
@@ -77810,42 +77215,6 @@
           "senses": [
             "a gift wrapped in an ingenious or creative manner",
             "a surprise gift"
-          ]
-        }
-      ]
-    },
-    {
-      "dutch": "vertoon",
-      "headwords": [
-        {
-          "word": "vertoon",
-          "pos": "verb",
-          "lemma": "vertonen",
-          "verb": {
-            "infinitive": "vertonen",
-            "past_singular": "vertoonde",
-            "past_plural": "vertoonden",
-            "past_participle": "vertoond",
-            "auxiliary": "hebben"
-          },
-          "forms": [
-            "vertone",
-            "vertonen",
-            "vertonend",
-            "vertoon",
-            "vertoond",
-            "vertoonde",
-            "vertoonden",
-            "vertoont"
-          ],
-          "inflection": [
-            "first-person",
-            "indicative",
-            "present",
-            "singular"
-          ],
-          "senses": [
-            "to show, exhibit"
           ]
         }
       ]

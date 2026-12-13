@@ -2109,13 +2109,6 @@
       "frequency": 4.35
     },
     {
-      "dutch": "voldoend",
-      "level": "B1",
-      "tier": "Essential",
-      "basis": "textbooks",
-      "frequency": 4.2
-    },
-    {
       "dutch": "de wens",
       "level": "A2",
       "tier": "Essential",
@@ -2279,7 +2272,7 @@
     {
       "dutch": "daarop",
       "level": "A2",
-      "tier": "Core",
+      "tier": "Essential",
       "basis": "textbooks",
       "frequency": 4.68
     },
@@ -3075,13 +3068,6 @@
       "frequency": 4.45
     },
     {
-      "dutch": "Vecht",
-      "level": "A1",
-      "tier": "Extended",
-      "basis": "name",
-      "frequency": 4.45
-    },
-    {
       "dutch": "de bodem",
       "level": "A2",
       "tier": "Essential",
@@ -3868,7 +3854,7 @@
     {
       "dutch": "de voorraad",
       "level": "A2",
-      "tier": "Essential",
+      "tier": "Core",
       "basis": "textbooks",
       "frequency": 4.28
     },
@@ -4749,9 +4735,9 @@
     },
     {
       "dutch": "het paradijs",
-      "level": "A2",
-      "tier": "Core",
-      "basis": "textbooks",
+      "level": "A1",
+      "tier": "Extended",
+      "basis": "name",
       "frequency": 4.09
     },
     {
@@ -5142,7 +5128,7 @@
     {
       "dutch": "onderaan",
       "level": "A2",
-      "tier": "Extended",
+      "tier": "Core",
       "basis": "textbooks",
       "frequency": 4.02
     },
@@ -5170,7 +5156,7 @@
     {
       "dutch": "begrijpelijk",
       "level": "A2",
-      "tier": "Core",
+      "tier": "Extended",
       "basis": "textbooks",
       "frequency": 4.01
     },
@@ -5415,7 +5401,7 @@
     {
       "dutch": "roeien",
       "level": "A2",
-      "tier": "Essential",
+      "tier": "Core",
       "basis": "textbooks",
       "frequency": 3.97
     },
@@ -6584,7 +6570,7 @@
     {
       "dutch": "middelbaar",
       "level": "A2",
-      "tier": "Core",
+      "tier": "Extended",
       "basis": "textbooks",
       "frequency": 3.77
     },
@@ -7606,7 +7592,7 @@
     {
       "dutch": "de roeping",
       "level": "A2",
-      "tier": "Extended",
+      "tier": "Core",
       "basis": "textbooks",
       "frequency": 3.59
     },
@@ -9144,13 +9130,6 @@
       "frequency": 3.23
     },
     {
-      "dutch": "Waterkant",
-      "level": "A1",
-      "tier": "Extended",
-      "basis": "name",
-      "frequency": 3.23
-    },
-    {
       "dutch": "de conducteur",
       "level": "A2",
       "tier": "Extended",
@@ -9163,13 +9142,6 @@
       "tier": "Extended",
       "basis": "textbooks",
       "frequency": 3.22
-    },
-    {
-      "dutch": "knik",
-      "level": "A2",
-      "tier": "Core",
-      "basis": "textbooks",
-      "frequency": 3.1
     },
     {
       "dutch": "knikken",
@@ -11267,7 +11239,7 @@
     {
       "dutch": "nabij",
       "level": "B1",
-      "tier": "Essential",
+      "tier": "Core",
       "basis": "textbooks",
       "frequency": 4.51
     },
@@ -11612,13 +11584,6 @@
       "level": "B1",
       "tier": "Essential",
       "basis": "textbooks",
-      "frequency": 4.4
-    },
-    {
-      "dutch": "Job",
-      "level": "A1",
-      "tier": "Extended",
-      "basis": "name",
       "frequency": 4.4
     },
     {
@@ -12240,7 +12205,7 @@
     {
       "dutch": "rot",
       "level": "B1",
-      "tier": "Essential",
+      "tier": "Core",
       "basis": "textbooks",
       "frequency": 4.29
     },
@@ -12982,7 +12947,7 @@
     {
       "dutch": "onderling",
       "level": "B1",
-      "tier": "Core",
+      "tier": "Essential",
       "basis": "textbooks",
       "frequency": 4.14
     },
@@ -12992,13 +12957,6 @@
       "tier": "Core",
       "basis": "textbooks",
       "frequency": 4.14
-    },
-    {
-      "dutch": "verdomme",
-      "level": "B2",
-      "tier": "Extended",
-      "basis": "textbook",
-      "frequency": 2.2
     },
     {
       "dutch": "de wijziging",
@@ -13162,13 +13120,6 @@
       "frequency": 4.11
     },
     {
-      "dutch": "kondigen",
-      "level": "B1",
-      "tier": "Core",
-      "basis": "textbooks",
-      "frequency": 3.48
-    },
-    {
       "dutch": "de regeling",
       "level": "B1",
       "tier": "Core",
@@ -13241,7 +13192,7 @@
     {
       "dutch": "handhaven",
       "level": "B1",
-      "tier": "Core",
+      "tier": "Essential",
       "basis": "textbooks",
       "frequency": 4.1
     },
@@ -13673,13 +13624,6 @@
       "frequency": 4.04
     },
     {
-      "dutch": "breiden",
-      "level": "A2",
-      "tier": "Extended",
-      "basis": "textbooks",
-      "frequency": 3.42
-    },
-    {
       "dutch": "legaal",
       "level": "B1",
       "tier": "Core",
@@ -13969,7 +13913,7 @@
     {
       "dutch": "strikt",
       "level": "B1",
-      "tier": "Core",
+      "tier": "Essential",
       "basis": "textbooks",
       "frequency": 3.98
     },
@@ -14039,7 +13983,7 @@
     {
       "dutch": "de minderheid",
       "level": "B1",
-      "tier": "Extended",
+      "tier": "Core",
       "basis": "textbooks",
       "frequency": 3.97
     },
@@ -14630,13 +14574,6 @@
       "tier": "Core",
       "basis": "textbooks",
       "frequency": 3.87
-    },
-    {
-      "dutch": "warren",
-      "level": "B1",
-      "tier": "Core",
-      "basis": "textbooks",
-      "frequency": 4.56
     },
     {
       "dutch": "de bevoegdheid",
@@ -15439,7 +15376,7 @@
     {
       "dutch": "eeuwenlang",
       "level": "B1",
-      "tier": "Core",
+      "tier": "Extended",
       "basis": "textbooks",
       "frequency": 3.69
     },
@@ -15614,7 +15551,7 @@
     {
       "dutch": "de kennismaking",
       "level": "B1",
-      "tier": "Core",
+      "tier": "Extended",
       "basis": "textbooks",
       "frequency": 3.65
     },
@@ -16403,13 +16340,6 @@
       "frequency": 3.22
     },
     {
-      "dutch": "Voorst",
-      "level": "A1",
-      "tier": "Extended",
-      "basis": "name",
-      "frequency": 3.4
-    },
-    {
       "dutch": "aflossen",
       "level": "B1",
       "tier": "Extended",
@@ -16531,7 +16461,7 @@
     {
       "dutch": "het vervoermiddel",
       "level": "B1",
-      "tier": "Core",
+      "tier": "Extended",
       "basis": "textbooks",
       "frequency": 3.37
     },
@@ -16723,13 +16653,6 @@
       "tier": "Extended",
       "basis": "textbooks",
       "frequency": 3.32
-    },
-    {
-      "dutch": "volksvertegenwoordigers",
-      "level": "B1",
-      "tier": "Extended",
-      "basis": "textbooks",
-      "frequency": 3.22
     },
     {
       "dutch": "de bungalow",
@@ -17105,7 +17028,7 @@
     {
       "dutch": "alleenstaand",
       "level": "B1",
-      "tier": "Extended",
+      "tier": "Core",
       "basis": "textbooks",
       "frequency": 3.17
     },
@@ -17185,13 +17108,6 @@
       "tier": "Extended",
       "basis": "textbooks",
       "frequency": 3.16
-    },
-    {
-      "dutch": "proosten",
-      "level": "A2",
-      "tier": "Core",
-      "basis": "textbooks",
-      "frequency": 3.86
     },
     {
       "dutch": "de uitstap",
@@ -17535,13 +17451,6 @@
       "tier": "Essential",
       "basis": "textbooks",
       "frequency": 3.78
-    },
-    {
-      "dutch": "beelden",
-      "level": "B2",
-      "tier": "Essential",
-      "basis": "textbooks",
-      "frequency": 4.92
     },
     {
       "dutch": "kant-en-klaar",
@@ -18035,13 +17944,6 @@
     },
     {
       "dutch": "het bezwaar",
-      "level": "B2",
-      "tier": "Essential",
-      "basis": "textbooks",
-      "frequency": 4.31
-    },
-    {
-      "dutch": "de gij",
       "level": "B2",
       "tier": "Essential",
       "basis": "textbooks",
@@ -19184,7 +19086,7 @@
     {
       "dutch": "het verschijnsel",
       "level": "B2",
-      "tier": "Core",
+      "tier": "Essential",
       "basis": "textbooks",
       "frequency": 3.87
     },
@@ -19222,13 +19124,6 @@
       "tier": "Essential",
       "basis": "textbooks",
       "frequency": 3.85
-    },
-    {
-      "dutch": "claim",
-      "level": "B2",
-      "tier": "Core",
-      "basis": "textbooks",
-      "frequency": 3.58
     },
     {
       "dutch": "dramatisch",
@@ -19525,13 +19420,6 @@
       "frequency": 3.73
     },
     {
-      "dutch": "verantwoord",
-      "level": "B2",
-      "tier": "Core",
-      "basis": "textbooks",
-      "frequency": 3.59
-    },
-    {
       "dutch": "verantwoorden",
       "level": "B2",
       "tier": "Core",
@@ -19555,7 +19443,7 @@
     {
       "dutch": "stichten",
       "level": "B2",
-      "tier": "Essential",
+      "tier": "Core",
       "basis": "textbooks",
       "frequency": 3.72
     },
@@ -20131,13 +20019,6 @@
       "frequency": 3.52
     },
     {
-      "dutch": "Winkelstraat",
-      "level": "A1",
-      "tier": "Extended",
-      "basis": "name",
-      "frequency": 3.52
-    },
-    {
       "dutch": "het doorzettingsvermogen",
       "level": "B2",
       "tier": "Extended",
@@ -20231,7 +20112,7 @@
     {
       "dutch": "kalmeren",
       "level": "B2",
-      "tier": "Extended",
+      "tier": "Core",
       "basis": "textbooks",
       "frequency": 3.48
     },
@@ -20332,13 +20213,6 @@
       "tier": "Core",
       "basis": "textbooks",
       "frequency": 3.44
-    },
-    {
-      "dutch": "Bijbels",
-      "level": "B2",
-      "tier": "Core",
-      "basis": "textbooks",
-      "frequency": 3.43
     },
     {
       "dutch": "de hittegolf",
@@ -20563,13 +20437,6 @@
       "tier": "Extended",
       "basis": "textbooks",
       "frequency": 3.3
-    },
-    {
-      "dutch": "vertoon",
-      "level": "B2",
-      "tier": "Core",
-      "basis": "textbooks",
-      "frequency": 4.01
     },
     {
       "dutch": "de bedenker",
