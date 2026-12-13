@@ -221,3 +221,11 @@ def test_choose_entry_keeps_a_word_over_a_verb_it_inflects_unless_taught_as_a_ve
     assert entry["pos"] == "adj"
     entry, lemma = choose_entry(part, content_words("thin"), entries, verb_skill=True)
     assert (entry["pos"], lemma["word"]) == ("verb", "dunnen")
+
+
+def test_an_infinitive_glossed_as_a_verb_is_not_read_as_its_participle():
+    lemma = {"word": "vergeven", "pos": "verb", "senses": [{"glosses": ["to forgive"]}]}
+    participle = {"word": "vergeven", "pos": "verb", "senses": [{"form_of": [{"word": "vergeven"}], "glosses": ["past participle of vergeven"]}]}
+    entries = {"vergeven": [participle, lemma]}
+    entry, _ = choose_entry(Part("vergeven", None, ("vergeven",)), content_words("to forgive"), entries, verb_glossed=True)
+    assert entry is lemma

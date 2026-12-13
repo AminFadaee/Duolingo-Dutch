@@ -160,7 +160,7 @@ def choose_entry(
         gloss_overlap(pair[1], translation),
         gloss_overlap(pair[1], first_gloss),
         pair[0]["pos"] == "verb" if verb_glossed or verb_skill else not (pair[0]["pos"] == "verb" and pair[0] is not pair[1]),
-        pair[0] is not pair[1],
+        (pair[0] is pair[1]) if verb_glossed and pair[0]["word"] == pair[1]["word"] else pair[0] is not pair[1],
     ))
 
 
