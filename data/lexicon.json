@@ -167,7 +167,7 @@
           ],
           "senses": [
             "a boy, any male child",
-            "Colloquial term used by men to address other familiar men",
+            "kids, guys",
             "members of a male 'peers' group"
           ]
         }
@@ -192,7 +192,7 @@
           ],
           "senses": [
             "a boy, any male child",
-            "Colloquial term used by men to address other familiar men",
+            "kids, guys",
             "members of a male 'peers' group"
           ]
         }
@@ -1532,7 +1532,7 @@
             "heeft"
           ],
           "senses": [
-            "second-person (u) singular present indicative of hebben"
+            "have"
           ]
         }
       ]
@@ -2372,7 +2372,7 @@
             "wijntje"
           ],
           "senses": [
-            "wine (an alcoholic beverage produced by a certain fermentation procedure"
+            "wine"
           ]
         }
       ]
@@ -2582,7 +2582,7 @@
             "fruit"
           ],
           "senses": [
-            "fruit (produced by trees or bushes"
+            "fruit"
           ]
         }
       ]
@@ -6758,8 +6758,8 @@
             "singular"
           ],
           "senses": [
-            "to know (a person",
-            "to know, experience"
+            "to know, experience",
+            "to be familiar with"
           ]
         }
       ]
@@ -6796,8 +6796,8 @@
             "third-person"
           ],
           "senses": [
-            "to know (a person",
-            "to know, experience"
+            "to know, experience",
+            "to be familiar with"
           ]
         }
       ]
@@ -6827,8 +6827,8 @@
             "kent"
           ],
           "senses": [
-            "to know (a person",
-            "to know, experience"
+            "to know, experience",
+            "to be familiar with"
           ]
         }
       ]
@@ -8567,7 +8567,7 @@
             "interessantste"
           ],
           "senses": [
-            "interesting",
+            "fascinating",
             "notable, important",
             "profitable, beneficial"
           ]
@@ -8604,7 +8604,7 @@
             "singular"
           ],
           "senses": [
-            "interesting",
+            "fascinating",
             "notable, important",
             "profitable, beneficial"
           ]
@@ -12735,7 +12735,7 @@
             "Amsterdam"
           ],
           "senses": [
-            "Amsterdam (a city and municipality of North Holland",
+            "Amsterdam",
             "Amsterdam Island"
           ]
         }
@@ -14191,7 +14191,7 @@
           ],
           "senses": [
             "day (period of 24 hours)",
-            "a meeting or assembly with legal or political power",
+            "a diet",
             "daytime"
           ]
         }
@@ -14486,7 +14486,7 @@
           ],
           "senses": [
             "a quarter of an hour, i.e. 15 minutes",
-            "the quarter(s) at (a) person(s)'s disposal to live in",
+            "one's living quarters",
             "a neighborhood",
             "a quarter of an heraldic field"
           ]
@@ -15061,7 +15061,7 @@
             "muziekje"
           ],
           "senses": [
-            "music (sound"
+            "music (sound; art)"
           ]
         }
       ]
@@ -15878,8 +15878,8 @@
           ],
           "senses": [
             "a chair",
-            "any seat, from stool to throne",
-            "a place of residence"
+            "something fixed on it",
+            "a dais"
           ]
         }
       ]
@@ -17271,7 +17271,7 @@
           "senses": [
             "desk",
             "office, office building",
-            "agency (government organisation"
+            "agency"
           ]
         }
       ]
@@ -18718,10 +18718,6 @@
             "vergeten",
             "vergetend"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to forget (lose remembrance of)",
             "to forget (fail to do)",
@@ -19634,7 +19630,6 @@
             "jaren"
           ],
           "senses": [
-            "year (the time it takes the Earth to circle the Sun",
             "year"
           ]
         }
@@ -20171,7 +20166,7 @@
           ],
           "senses": [
             "a century, 100 years",
-            "many years, a very long time"
+            "far too long, (an) eternity"
           ]
         }
       ]
@@ -24334,8 +24329,8 @@
             "gebeld"
           ],
           "senses": [
-            "to call",
-            "to ring, like using a bell"
+            "to ring, like using a bell",
+            "to dial"
           ]
         }
       ]
@@ -26719,7 +26714,7 @@
           ],
           "senses": [
             "habitat, place of residence",
-            "any group of houses with a distinct name and identity"
+            "includes hamlets"
           ]
         }
       ]
@@ -27833,8 +27828,7 @@
             "zeeën"
           ],
           "senses": [
-            "sea",
-            "sea (a vast mass, expanse"
+            "sea"
           ]
         }
       ]
@@ -28880,13 +28874,27 @@
       "headwords": [
         {
           "word": "jammer",
-          "pos": "intj",
+          "pos": "adj",
           "lemma": "jammer",
+          "adjective": {
+            "comparative": "jammerder",
+            "superlative": "jammerst"
+          },
           "forms": [
-            "jammer"
+            "het jammerst",
+            "het jammerste",
+            "jammer",
+            "jammerder",
+            "jammerdere",
+            "jammerders",
+            "jammere",
+            "jammers",
+            "jammerst",
+            "jammerste"
           ],
           "senses": [
-            "too bad, unfortunately"
+            "too bad, a pity",
+            "unfortunate, sad"
           ]
         }
       ]
@@ -29339,7 +29347,7 @@
           "senses": [
             "to knock or beat audibly",
             "to be correct, to be true",
-            "to pulsate, like a heart"
+            "to make sense, to be true"
           ]
         }
       ]
@@ -32772,7 +32780,7 @@
           ],
           "senses": [
             "a boy, any male child",
-            "Colloquial term used by men to address other familiar men",
+            "kids, guys",
             "members of a male 'peers' group"
           ]
         }
@@ -33031,7 +33039,7 @@
             "Amerika's"
           ],
           "senses": [
-            "America",
+            "America, the Americas",
             "a hamlet in Noordenveld"
           ]
         }
@@ -33147,7 +33155,7 @@
           ],
           "senses": [
             "a suitcase",
-            "a luggage compartment in a small vehicle"
+            "a trunk, a boot"
           ]
         }
       ]
@@ -34534,8 +34542,8 @@
             "plural"
           ],
           "senses": [
-            "to know (a person",
-            "to know, experience"
+            "to know, experience",
+            "to be familiar with"
           ]
         }
       ]
@@ -34828,10 +34836,6 @@
             "gedroegen",
             "gedroegt",
             "zich gedragen"
-          ],
-          "inflection": [
-            "participle",
-            "past"
           ],
           "senses": [
             "to behave, to behave oneself"
@@ -35426,7 +35430,7 @@
             "bevolkinkje"
           ],
           "senses": [
-            "population (the actual group of residents of an area"
+            "population"
           ]
         }
       ]
@@ -35996,10 +36000,6 @@
             "bestonde",
             "bestonden",
             "bestondt"
-          ],
-          "inflection": [
-            "participle",
-            "past"
           ],
           "senses": [
             "to exist, to be",
@@ -40307,10 +40307,6 @@
             "ontvingen",
             "ontvingt"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to receive"
           ]
@@ -40725,9 +40721,9 @@
             "zult"
           ],
           "senses": [
-            "used to indicate intent or disposition to perform an action in the future: will",
-            "used to form the future tense of a verb",
-            "used to form the conditional mood of a verb"
+            "will, going to",
+            "would",
+            "used to indicate intent or disposition to perform an action in the future: will"
           ]
         }
       ]
@@ -41420,10 +41416,6 @@
             "ontspannen",
             "ontspannend",
             "ontspant"
-          ],
-          "inflection": [
-            "participle",
-            "past"
           ],
           "senses": [
             "to relax",
@@ -45942,10 +45934,6 @@
             "verstonden",
             "verstondt"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to understand (language"
           ]
@@ -45989,7 +45977,7 @@
           ],
           "senses": [
             "to pronounce",
-            "to speak out (assert or promote one's opinion",
+            "to speak out",
             "to announce"
           ]
         }
@@ -47663,7 +47651,7 @@
             "knoppen"
           ],
           "senses": [
-            "a button, control device to push etc",
+            "metonymy: control, power to stop",
             "a knob, roundish handle, ornament etc",
             "a bud of a plant"
           ]
@@ -47848,7 +47836,6 @@
           ],
           "senses": [
             "a keyboard",
-            "a keyboard (musical instrument operated by keys",
             "a typewriter's keyboard"
           ]
         }
@@ -48150,10 +48137,6 @@
             "vervingen",
             "vervingt"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to replace, substitute"
           ]
@@ -48285,8 +48268,8 @@
             "past"
           ],
           "senses": [
-            "to call",
-            "to ring, like using a bell"
+            "to ring, like using a bell",
+            "to dial"
           ]
         }
       ]
@@ -49345,7 +49328,7 @@
             "professionelers"
           ],
           "senses": [
-            "professional (relating to one's profession or work"
+            "professional"
           ]
         }
       ]
@@ -52431,7 +52414,6 @@
             "Australiër"
           ],
           "senses": [
-            "Australia (a country consisting of a main island",
             "Australia"
           ]
         }
@@ -52876,7 +52858,7 @@
             "Londen"
           ],
           "senses": [
-            "London (the capital city of the United Kingdom"
+            "London"
           ]
         }
       ]
@@ -53985,31 +53967,26 @@
       "headwords": [
         {
           "word": "verrassend",
-          "pos": "verb",
-          "lemma": "verrassen",
-          "verb": {
-            "infinitive": "verrassen",
-            "past_singular": "verraste",
-            "past_plural": "verrasten",
-            "past_participle": "verrast",
-            "auxiliary": "hebben"
+          "pos": "adj",
+          "lemma": "verrassend",
+          "adjective": {
+            "comparative": "verrassender",
+            "superlative": "verrassendst"
           },
           "forms": [
-            "verras",
-            "verrasschen",
-            "verrasse",
-            "verrassen",
+            "het verrassendst",
+            "het verrassendste",
             "verrassend",
-            "verrast",
-            "verraste",
-            "verrasten"
-          ],
-          "inflection": [
-            "participle",
-            "present"
+            "verrassende",
+            "verrassender",
+            "verrassendere",
+            "verrassenders",
+            "verrassends",
+            "verrassendst",
+            "verrassendste"
           ],
           "senses": [
-            "to surprise, to amaze, to awe"
+            "surprising"
           ]
         }
       ]
@@ -55711,10 +55688,6 @@
             "onthoudend",
             "onthoudt"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to keep in mind, to remember",
             "to abstain",
@@ -56954,7 +56927,7 @@
             "bestellinkje"
           ],
           "senses": [
-            "order (request for some product or service"
+            "order"
           ]
         }
       ]
@@ -58732,10 +58705,6 @@
             "genezen",
             "genezend"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to heal"
           ]
@@ -59605,7 +59574,7 @@
             "mutsje"
           ],
           "senses": [
-            "tuque (knitted winter cap)",
+            "a similar soft (nearly) brimless hat",
             "vagina",
             "annoying or stupid woman"
           ]
@@ -60164,8 +60133,8 @@
           ],
           "senses": [
             "proof",
-            "the totality of proof and/or evidence used to make a case",
-            "evidence"
+            "evidence",
+            "argumentation"
           ]
         }
       ]
@@ -60322,7 +60291,7 @@
             "samenlevinkje"
           ],
           "senses": [
-            "society (long-standing group of people sharing cultural aspects",
+            "society",
             "cohabitation"
           ]
         }
@@ -63426,7 +63395,7 @@
             "het gezelligste"
           ],
           "senses": [
-            "having an inviting and friendly ambiance"
+            "cosy"
           ]
         }
       ]
@@ -63536,7 +63505,7 @@
           ],
           "senses": [
             "government",
-            "governing (act of",
+            "governing",
             "rule, reign (of a prince etc.)"
           ]
         }
@@ -63991,10 +63960,6 @@
             "overtreed",
             "overtreedt"
           ],
-          "inflection": [
-            "participle",
-            "past"
-          ],
           "senses": [
             "to break, to transgress, to violate"
           ]
@@ -64269,8 +64234,8 @@
           ],
           "senses": [
             "unit (measure)",
-            "unit (squad or party",
-            "unity"
+            "unity",
+            "unit"
           ]
         }
       ]
@@ -64549,10 +64514,6 @@
             "bedroege",
             "bedroegen",
             "bedroegt"
-          ],
-          "inflection": [
-            "participle",
-            "past"
           ],
           "senses": [
             "to amount to"
@@ -68256,7 +68217,8 @@
             "koloniën"
           ],
           "senses": [
-            "colony"
+            "colony",
+            "siege of herons"
           ]
         }
       ]
@@ -68335,7 +68297,7 @@
           ],
           "senses": [
             "plantation",
-            "a small group of plants and trees"
+            "a small planted area"
           ]
         }
       ]
@@ -69028,7 +68990,7 @@
             "Den Haag"
           ],
           "senses": [
-            "The Hague (a city and municipality",
+            "The Hague",
             "the national government or administrative authority of the Netherlands"
           ]
         }
@@ -70173,8 +70135,7 @@
             "Vlaanderen"
           ],
           "senses": [
-            "Flanders",
-            "Flanders (a historical county of Western Europe"
+            "Flanders"
           ]
         }
       ]

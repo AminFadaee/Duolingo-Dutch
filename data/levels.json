@@ -6731,7 +6731,7 @@
     {
       "dutch": "ruilen",
       "level": "A2",
-      "tier": "Core",
+      "tier": "Extended",
       "basis": "textbooks",
       "frequency": 4.04
     },
@@ -8537,7 +8537,7 @@
     {
       "dutch": "jammer",
       "level": "A2",
-      "tier": "Core",
+      "tier": "Essential",
       "basis": "textbooks",
       "frequency": 4.85
     },
@@ -9416,7 +9416,7 @@
     {
       "dutch": "zoet",
       "level": "A2",
-      "tier": "Core",
+      "tier": "Extended",
       "basis": "textbooks",
       "frequency": 4.19
     },
@@ -14238,7 +14238,7 @@
     {
       "dutch": "toekomstig",
       "level": "B2",
-      "tier": "Core",
+      "tier": "Essential",
       "basis": "textbooks",
       "frequency": 3.49
     },
@@ -15657,10 +15657,10 @@
     },
     {
       "dutch": "verrassend",
-      "level": "A2",
-      "tier": "Extended",
+      "level": "B2",
+      "tier": "Core",
       "basis": "textbooks",
-      "frequency": 4.04
+      "frequency": 4.26
     },
     {
       "dutch": "stinkend",
@@ -17873,7 +17873,7 @@
     {
       "dutch": "failliet",
       "level": "B2",
-      "tier": "Core",
+      "tier": "Extended",
       "basis": "textbook",
       "frequency": 4.09
     },

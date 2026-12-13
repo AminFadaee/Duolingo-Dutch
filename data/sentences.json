@@ -3,19 +3,19 @@
     "tatoeba": [
       {
         "url": "https://downloads.tatoeba.org/exports/per_language/nld/nld_sentences_detailed.tsv.bz2",
-        "last_modified": "Sat, 24 Oct 2026 06:41:06 GMT"
+        "last_modified": "Sat, 12 Dec 2026 06:38:17 GMT"
       },
       {
         "url": "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences_detailed.tsv.bz2",
-        "last_modified": "Sat, 24 Oct 2026 06:41:06 GMT"
+        "last_modified": "Sat, 12 Dec 2026 06:38:17 GMT"
       },
       {
         "url": "https://downloads.tatoeba.org/exports/per_language/nld/nld-eng_links.tsv.bz2",
-        "last_modified": "Sat, 24 Oct 2026 06:55:00 GMT"
+        "last_modified": "Sat, 12 Dec 2026 06:50:58 GMT"
       },
       {
         "url": "https://downloads.tatoeba.org/exports/links.tar.bz2",
-        "last_modified": "Sat, 24 Oct 2026 06:21:11 GMT"
+        "last_modified": "Sat, 12 Dec 2026 06:19:28 GMT"
       }
     ],
     "opus": [
@@ -46,31 +46,26 @@
     {
       "dutch": "de",
       "example": {
-        "text": "Het is de zijne.",
-        "translation": "It's his.",
+        "text": "De kat drinkt de melk.",
+        "translation": "The cat is drinking the milk.",
         "match": "de",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/4967872",
-        "translation_url": "https://tatoeba.org/en/sentences/show/2187229",
-        "authors": [
-          "Raizin",
-          "CK"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
       "dutch": "de man",
       "example": {
         "text": "De man droeg een tijgermasker.",
-        "translation": "That man was wearing a tiger mask.",
+        "translation": "The man was wearing a tiger mask.",
         "match": "man",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/2961914",
-        "translation_url": "https://tatoeba.org/en/sentences/show/700651",
         "authors": [
           "Globetrotter",
           "papabear"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -435,16 +430,11 @@
     {
       "dutch": "je",
       "example": {
-        "text": "Je bent een brood.",
-        "translation": "You're a bread.",
+        "text": "Je hebt een mooie kat.",
+        "translation": "You have a beautiful cat.",
         "match": "je",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/7715208",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1241061",
-        "authors": [
-          "MarijnKp",
-          "Scott"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -674,15 +664,15 @@
       "dutch": "dat",
       "example": {
         "text": "Ze zei dat ze een verpleegster was, maar dat was een leugen.",
-        "translation": "She said she was nurse, which was a lie.",
+        "translation": "She said that she was a nurse, but that was a lie.",
         "match": "dat",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/4223088",
-        "translation_url": "https://tatoeba.org/en/sentences/show/313058",
         "authors": [
           "PaulP",
           "jakov"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -839,15 +829,15 @@
       "dutch": "spreekt",
       "example": {
         "text": "Een dronken man spreekt de waarheid.",
-        "translation": "A drunk mind speaks a sober heart.",
+        "translation": "A drunk man speaks the truth.",
         "match": "spreekt",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/765853",
-        "translation_url": "https://tatoeba.org/en/sentences/show/13037926",
         "authors": [
           "Martha",
           "rul"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -868,16 +858,11 @@
     {
       "dutch": "hallo",
       "example": {
-        "text": "Hij zei de vrouw hallo.",
+        "text": "Hij zei hallo tegen de vrouw.",
         "translation": "He said hello to the woman.",
         "match": "hallo",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/1714234",
-        "translation_url": "https://tatoeba.org/en/sentences/show/383529",
-        "authors": [
-          "LaPingvino",
-          "Mouseneb"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -2622,16 +2607,11 @@
     {
       "dutch": "menu's",
       "example": {
-        "text": "Heeft u een Engels menu?",
-        "translation": "Do you have an English menu?",
-        "match": "menu",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/3552764",
-        "translation_url": "https://tatoeba.org/en/sentences/show/3550080",
-        "authors": [
-          "Citrine",
-          "CK"
-        ]
+        "text": "Mogen we de menu's zien?",
+        "translation": "May we see the menus?",
+        "match": "menu's",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -2811,16 +2791,11 @@
     {
       "dutch": "de jassen",
       "example": {
-        "text": "Ze dede hun jassen en handschoenen uit.",
+        "text": "Ze deden hun jassen en handschoenen uit.",
         "translation": "They took off their coats and gloves.",
         "match": "jassen",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/11173332",
-        "translation_url": "https://tatoeba.org/en/sentences/show/7407079",
-        "authors": [
-          "doemaar14",
-          "CH"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -3050,16 +3025,11 @@
     {
       "dutch": "de truien",
       "example": {
-        "text": "Zijn trui is grijs.",
-        "translation": "His sweater is gray.",
-        "match": "trui",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/7708931",
-        "translation_url": "https://tatoeba.org/en/sentences/show/435118",
-        "authors": [
-          "MarijnKp",
-          "lukaszpp"
-        ]
+        "text": "Mijn truien liggen in de kast.",
+        "translation": "My sweaters are in the closet.",
+        "match": "truien",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -3214,16 +3184,11 @@
     {
       "dutch": "de pakken",
       "example": {
-        "text": "Hij draagt een deftig pak.",
-        "translation": "He's wearing a posh suit.",
-        "match": "pak",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/6008116",
-        "translation_url": "https://tatoeba.org/en/sentences/show/11035673",
-        "authors": [
-          "Ag12x",
-          "sundown"
-        ]
+        "text": "Mijn vader heeft twee zwarte pakken.",
+        "translation": "My father has two black suits.",
+        "match": "pakken",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -3408,15 +3373,15 @@
       "dutch": "kom",
       "example": {
         "text": "Pak je tas en kom!",
-        "translation": "Grab your mug and come!",
+        "translation": "Grab your bag and come!",
         "match": "kom",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/8585931",
-        "translation_url": "https://tatoeba.org/en/sentences/show/9808644",
         "authors": [
           "Elsofie",
           "megamanenm"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -3738,15 +3703,15 @@
       "dutch": "maakt",
       "example": {
         "text": "Ga je me tonen hoe je kaas maakt?",
-        "translation": "Would you teach me how to make cheese?",
+        "translation": "Are you going to show me how you make cheese?",
         "match": "maakt",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/3237699",
-        "translation_url": "https://tatoeba.org/en/sentences/show/40278",
         "authors": [
           "PaulP",
           "CK"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -3843,15 +3808,15 @@
       "dutch": "geven",
       "example": {
         "text": "Ik ga je dat niet geven.",
-        "translation": "I won't give you this.",
+        "translation": "I'm not going to give you that.",
         "match": "geven",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/10044595",
-        "translation_url": "https://tatoeba.org/en/sentences/show/8928493",
         "authors": [
           "Nylez",
           "CK"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -4094,16 +4059,11 @@
     {
       "dutch": "licht",
       "example": {
-        "text": "Ik zie het licht.",
-        "translation": "I can see the light.",
+        "text": "Deze tas is heel licht.",
+        "translation": "This bag is very light.",
         "match": "licht",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/1678449",
-        "translation_url": "https://tatoeba.org/en/sentences/show/323700",
-        "authors": [
-          "Akradna",
-          "CK"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -5742,14 +5702,14 @@
       "dutch": "de kleur",
       "example": {
         "text": "Dat is jouw kleur!",
-        "translation": "This is your color!",
+        "translation": "That's your color!",
         "match": "kleur",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/8934334",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1482137",
         "authors": [
           "Micsmithel"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -5830,16 +5790,11 @@
     {
       "dutch": "in",
       "example": {
-        "text": "Schrijf je niet in.",
-        "translation": "Don't enroll.",
+        "text": "De kat slaapt in de doos.",
+        "translation": "The cat is sleeping in the box.",
         "match": "in",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/7181310",
-        "translation_url": "https://tatoeba.org/en/sentences/show/922690",
-        "authors": [
-          "Micsmithel",
-          "sacredceltic"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -5860,16 +5815,11 @@
     {
       "dutch": "op",
       "example": {
-        "text": "Ik geef het op.",
-        "translation": "I give up.",
+        "text": "Het boek ligt op de tafel.",
+        "translation": "The book is on the table.",
         "match": "op",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/700147",
-        "translation_url": "https://tatoeba.org/en/sentences/show/241200",
-        "authors": [
-          "martinod",
-          "CK"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -6010,16 +5960,11 @@
     {
       "dutch": "krijgen",
       "example": {
-        "text": "Ze krijgen me niet te pakken.",
-        "translation": "I won't get caught.",
-        "match": "krijgen",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/8503305",
-        "translation_url": "https://tatoeba.org/en/sentences/show/2280323",
-        "authors": [
-          "Elsofie",
-          "CK"
-        ]
+        "text": "Ik krijg morgen een nieuwe fiets.",
+        "translation": "I'm getting a new bike tomorrow.",
+        "match": "krijg",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -6595,15 +6540,15 @@
     {
       "dutch": "fietsen",
       "example": {
-        "text": "Hoeveel fietsen heb je?",
-        "translation": "How many bikes do you have?",
+        "text": "Kan ze fietsen?",
+        "translation": "Can she ride a bike?",
         "match": "fietsen",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/13522003",
-        "translation_url": "https://tatoeba.org/en/sentences/show/5923963",
+        "url": "https://tatoeba.org/en/sentences/show/1620911",
+        "translation_url": "https://tatoeba.org/en/sentences/show/5158637",
         "authors": [
-          "PaulP",
-          "mailohilohi"
+          "Akradna",
+          "Objectivesea"
         ]
       }
     },
@@ -6820,16 +6765,11 @@
     {
       "dutch": "tweede",
       "example": {
-        "text": "Ik ben de tweede uit drie kinderen.",
-        "translation": "I'm the second oldest of three children.",
+        "text": "Dit is mijn tweede keer in Amsterdam.",
+        "translation": "This is my second time in Amsterdam.",
         "match": "tweede",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/1849873",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1849429",
-        "authors": [
-          "fekundulo",
-          "CK"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -7671,16 +7611,11 @@
     {
       "dutch": "om",
       "example": {
-        "text": "Wat is hier leuk om te doen?",
-        "translation": "What is fun to do around here?",
+        "text": "Ze zaten om de tafel.",
+        "translation": "They sat around the table.",
         "match": "om",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/7547540",
-        "translation_url": "https://tatoeba.org/en/sentences/show/7496156",
-        "authors": [
-          "MarijnKp",
-          "Ricardo14"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -8897,16 +8832,11 @@
     {
       "dutch": "lijken (op)",
       "example": {
-        "text": "Jullie lijken haar niet leuk te vinden.",
-        "translation": "You don't seem to like her.",
-        "match": "lijken",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/7915694",
-        "translation_url": "https://tatoeba.org/en/sentences/show/7915516",
-        "authors": [
-          "MarijnKp",
-          "Hybrid"
-        ]
+        "text": "Hij lijkt op zijn vader.",
+        "translation": "He looks like his father.",
+        "match": "lijkt",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -8943,15 +8873,15 @@
       "dutch": "het uitzicht",
       "example": {
         "text": "Kijk eens wat een uitzicht.",
-        "translation": "Look at the view.",
+        "translation": "Just look at that view!",
         "match": "uitzicht",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/8537996",
-        "translation_url": "https://tatoeba.org/en/sentences/show/3818795",
         "authors": [
           "simonbr",
           "CK"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -9331,15 +9261,15 @@
     {
       "dutch": "er",
       "example": {
-        "text": "Er is een probleem dat je niet ziet.",
-        "translation": "There's a problem there that you don't see.",
+        "text": "Er is geen zout.",
+        "translation": "There's no salt.",
         "match": "er",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/380114",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1390",
+        "url": "https://tatoeba.org/en/sentences/show/814110",
+        "translation_url": "https://tatoeba.org/en/sentences/show/707453",
         "authors": [
-          "Dorenda",
-          "human600"
+          "simonbr",
+          "papabear"
         ]
       }
     },
@@ -9451,15 +9381,15 @@
     {
       "dutch": "het werk",
       "example": {
-        "text": "Ik werk voor jou.",
-        "translation": "I work for you.",
+        "text": "Goed werk!",
+        "translation": "Good work!",
         "match": "werk",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/825427",
-        "translation_url": "https://tatoeba.org/en/sentences/show/825428",
+        "url": "https://tatoeba.org/en/sentences/show/2354873",
+        "translation_url": "https://tatoeba.org/en/sentences/show/1230517",
         "authors": [
-          "Citrine",
-          "sundown"
+          "megamanenm",
+          "alec"
         ]
       }
     },
@@ -9846,6 +9776,7 @@
         "url": "https://tatoeba.org/en/sentences/show/12406989",
         "translation_url": "https://tatoeba.org/en/sentences/show/1638263",
         "authors": [
+          "PaulP",
           "Spamster"
         ]
       }
@@ -9898,16 +9829,11 @@
     {
       "dutch": "kunnen",
       "example": {
-        "text": "We kunnen beter gaan.",
-        "translation": "We better be going.",
-        "match": "kunnen",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/2346422",
-        "translation_url": "https://tatoeba.org/en/sentences/show/2206657",
-        "authors": [
-          "PaulP",
-          "Hybrid"
-        ]
+        "text": "Kun je me morgen helpen?",
+        "translation": "Can you help me tomorrow?",
+        "match": "kun",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -10033,16 +9959,11 @@
     {
       "dutch": "het slot",
       "example": {
-        "text": "Dat slot is mooi.",
-        "translation": "That lock is beautiful.",
+        "text": "Doe de deur op slot.",
+        "translation": "Lock the door.",
         "match": "slot",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/448448",
-        "translation_url": "https://tatoeba.org/en/sentences/show/11510461",
-        "authors": [
-          "koosscharroo",
-          "megamanenm"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -10107,16 +10028,11 @@
     {
       "dutch": "de vloer",
       "example": {
-        "text": "Zit op de vloer.",
-        "translation": "Sit on the floor.",
+        "text": "Ga op de vloer zitten.",
+        "translation": "Sit down on the floor.",
         "match": "vloer",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/10741844",
-        "translation_url": "https://tatoeba.org/en/sentences/show/10565400",
-        "authors": [
-          "doemaar14",
-          "CK"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -10465,16 +10381,11 @@
     {
       "dutch": "de zorg",
       "example": {
-        "text": "Ik zorg voor mijn lichaam.",
-        "translation": "I take care of my body.",
+        "text": "De zorg voor ouderen is belangrijk.",
+        "translation": "Care for the elderly is important.",
         "match": "zorg",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/7914821",
-        "translation_url": "https://tatoeba.org/en/sentences/show/5186109",
-        "authors": [
-          "MarijnKp",
-          "CK"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -10540,15 +10451,15 @@
       "dutch": "het gezicht",
       "example": {
         "text": "Zijn gezicht werd rood.",
-        "translation": "Her face turned red.",
+        "translation": "His face turned red.",
         "match": "gezicht",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/730158",
-        "translation_url": "https://tatoeba.org/en/sentences/show/309153",
         "authors": [
           "martinod",
           "CK"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -12879,30 +12790,21 @@
     {
       "dutch": "gezet",
       "example": {
-        "text": "Grote apparaten mag je niet zomaar buiten zetten.",
-        "translation": "You are not allowed to simply place large appliances outside.",
-        "match": "zetten",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/13044069",
-        "translation_url": "https://tatoeba.org/en/sentences/show/13044070",
-        "authors": [
-          "kiryopi"
-        ]
+        "text": "Ik heb de bloemen op tafel gezet.",
+        "translation": "I placed the flowers on the table.",
+        "match": "gezet",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
       "dutch": "gemaakt",
       "example": {
-        "text": "Hij heeft carrière gemaakt.",
-        "translation": "He made a carreer.",
+        "text": "Ik heb een taart gemaakt.",
+        "translation": "I made a cake.",
         "match": "gemaakt",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/720376",
-        "translation_url": "https://tatoeba.org/en/sentences/show/11759639",
-        "authors": [
-          "martinod",
-          "Slam4"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -12983,15 +12885,15 @@
     {
       "dutch": "nog nooit",
       "example": {
-        "text": "Ik had je nog nooit zo gezien.",
-        "translation": "I had not seen you for ever like that.",
+        "text": "Nog nooit van gehoord!",
+        "translation": "Never heard of it.",
         "match": "nog nooit",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/3701869",
-        "translation_url": "https://tatoeba.org/en/sentences/show/11177391",
+        "url": "https://tatoeba.org/en/sentences/show/9995192",
+        "translation_url": "https://tatoeba.org/en/sentences/show/8960712",
         "authors": [
-          "vvv123",
-          "SunnyMoon"
+          "Micsmithel",
+          "sundown"
         ]
       }
     },
@@ -13042,16 +12944,11 @@
     {
       "dutch": "gebruikt",
       "example": {
-        "text": "Mijn broer gebruikt het.",
-        "translation": "My brother uses it.",
+        "text": "Ik heb gisteren jouw fiets gebruikt.",
+        "translation": "I used your bike yesterday.",
         "match": "gebruikt",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/7499869",
-        "translation_url": "https://tatoeba.org/en/sentences/show/5757371",
-        "authors": [
-          "MarijnKp",
-          "CM"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -13133,14 +13030,14 @@
       "dutch": "de winkel",
       "example": {
         "text": "De winkel verkoopt groenten.",
-        "translation": "The store deals in vegetables.",
+        "translation": "The store sells vegetables.",
         "match": "winkel",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/1479965",
-        "translation_url": "https://tatoeba.org/en/sentences/show/44856",
         "authors": [
           "Citrine"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -13651,14 +13548,14 @@
     {
       "dutch": "op|staan",
       "example": {
-        "text": "Alsjeblieft sta niet op.",
-        "translation": "Please don't get up.",
-        "match": "sta op",
+        "text": "Ze staat vroeg op.",
+        "translation": "She gets up early.",
+        "match": "staat op",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/1540401",
-        "translation_url": "https://tatoeba.org/en/sentences/show/38565",
+        "url": "https://tatoeba.org/en/sentences/show/1478035",
+        "translation_url": "https://tatoeba.org/en/sentences/show/1442079",
         "authors": [
-          "Globetrotter",
+          "Citrine",
           "CK"
         ]
       }
@@ -13666,14 +13563,15 @@
     {
       "dutch": "uit|gaan",
       "example": {
-        "text": "Ga uit de weg!",
-        "translation": "Get out of the way!",
-        "match": "ga uit",
+        "text": "Laten we uitgaan.",
+        "translation": "Let's go out.",
+        "match": "uitgaan",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/6218867",
-        "translation_url": "https://tatoeba.org/en/sentences/show/6218864",
+        "url": "https://tatoeba.org/en/sentences/show/2008894",
+        "translation_url": "https://tatoeba.org/en/sentences/show/2007927",
         "authors": [
-          "megamanenm"
+          "LaraCroft",
+          "CK"
         ]
       }
     },
@@ -13784,16 +13682,11 @@
     {
       "dutch": "af|spreken",
       "example": {
-        "text": "Ik kan niet meer met u afspreken.",
-        "translation": "I cannot agree with you anymore.",
+        "text": "We moeten nog een datum afspreken.",
+        "translation": "We still need to agree on a date.",
         "match": "afspreken",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/9698652",
-        "translation_url": "https://tatoeba.org/en/sentences/show/11177347",
-        "authors": [
-          "Nylez",
-          "SunnyMoon"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -14467,15 +14360,15 @@
       "dutch": "het ziekenhuis",
       "example": {
         "text": "Hier is een ziekenhuis.",
-        "translation": "This is a hospital.",
+        "translation": "There's a hospital here.",
         "match": "ziekenhuis",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/445846",
-        "translation_url": "https://tatoeba.org/en/sentences/show/61614",
         "authors": [
           "koosscharroo",
           "adjusting"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -15305,14 +15198,14 @@
       "dutch": "de zwembroek",
       "example": {
         "text": "Hij trekt zijn zwembroek aan.",
-        "translation": "He's putting on his swimsuit.",
+        "translation": "He's putting on his swimming trunks.",
         "match": "zwembroek",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/10057785",
         "authors": [
           "Micsmithel"
         ],
-        "translated_by": "Helsinki-NLP/opus-mt-nl-en@48af999f2c59"
+        "written": "translation"
       }
     },
     {
@@ -15614,15 +15507,15 @@
       "dutch": "de werkplaats",
       "example": {
         "text": "Toms werkplaats rook sterk naar oplosmiddelen.",
-        "translation": "Tom's workplace smelled strongly of solvents.",
+        "translation": "Tom's workshop smelled strongly of solvents.",
         "match": "werkplaats",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/6852780",
-        "translation_url": "https://tatoeba.org/en/sentences/show/13324319",
         "authors": [
           "Micsmithel",
           "SunnyMoon"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -15813,15 +15706,15 @@
     {
       "dutch": "dans",
       "example": {
-        "text": "Ik heb hem niet ten dans gevraagd, maar hij mij.",
-        "translation": "I didn't ask him to dance. He asked me.",
+        "text": "Ik dans.",
+        "translation": "I'm dancing.",
         "match": "dans",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/8333174",
-        "translation_url": "https://tatoeba.org/en/sentences/show/5485221",
+        "url": "https://tatoeba.org/en/sentences/show/7900933",
+        "translation_url": "https://tatoeba.org/en/sentences/show/2203639",
         "authors": [
-          "Elsofie",
-          "Hybrid"
+          "MarijnKp",
+          "CK"
         ]
       }
     },
@@ -16704,15 +16597,15 @@
       "dutch": "beneden",
       "example": {
         "text": "Zij kwam naar beneden.",
-        "translation": "She came below.",
+        "translation": "She came downstairs.",
         "match": "beneden",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/8744438",
-        "translation_url": "https://tatoeba.org/en/sentences/show/11165185",
         "authors": [
           "Micsmithel",
           "SunnyMoon"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -16763,16 +16656,11 @@
     {
       "dutch": "de stap",
       "example": {
-        "text": "Stap hier alsjeblieft uit.",
-        "translation": "Please step out here.",
+        "text": "Dat is een belangrijke stap.",
+        "translation": "That is an important step.",
         "match": "stap",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/10789322",
-        "translation_url": "https://tatoeba.org/en/sentences/show/9735763",
-        "authors": [
-          "megamanenm",
-          "Amastan"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -16868,15 +16756,15 @@
     {
       "dutch": "jammer",
       "example": {
-        "text": "Jammer genoeg regende het.",
-        "translation": "Unfortunately, it rained.",
+        "text": "Jammer dat je niet kon komen.",
+        "translation": "It's a pity that you couldn't come.",
         "match": "jammer",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/6103333",
-        "translation_url": "https://tatoeba.org/en/sentences/show/71946",
+        "url": "https://tatoeba.org/en/sentences/show/9757033",
+        "translation_url": "https://tatoeba.org/en/sentences/show/18028",
         "authors": [
-          "Raizin",
-          "CM"
+          "Nylez",
+          "CK"
         ]
       }
     },
@@ -17075,7 +16963,7 @@
       "dutch": "hoogachtend",
       "example": {
         "text": "Ik sluit mijn sollicitatiebrief af met \"Hoogachtend\".",
-        "translation": "I end my job application letter with \"Yours sincerely\".",
+        "translation": "I end my job application letter with \"Yours faithfully\".",
         "match": "hoogachtend",
         "source": "deck",
         "written": "sentence"
@@ -17099,15 +16987,16 @@
     {
       "dutch": "met vriendelijke groeten",
       "example": {
-        "text": "Met vriendelijke groeten, voor altijd uw vriend.",
-        "translation": "With kind regards, forever your friend.",
+        "text": "Met vriendelijke groeten.",
+        "translation": "Kind regards.",
         "match": "met vriendelijke groeten",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/811674",
+        "url": "https://tatoeba.org/en/sentences/show/8615225",
+        "translation_url": "https://tatoeba.org/en/sentences/show/11939578",
         "authors": [
-          "martinod"
-        ],
-        "translated_by": "Helsinki-NLP/opus-mt-nl-en@48af999f2c59"
+          "Micsmithel",
+          "Fenrir"
+        ]
       }
     },
     {
@@ -17128,15 +17017,11 @@
     {
       "dutch": "wensen",
       "example": {
-        "text": "Je hebt drie wensen.",
-        "translation": "You have three wishes.",
+        "text": "Wij wensen je een fijne verjaardag.",
+        "translation": "We wish you a happy birthday.",
         "match": "wensen",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/11392590",
-        "translation_url": "https://tatoeba.org/en/sentences/show/8934034",
-        "authors": [
-          "carlosalberto"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -17543,15 +17428,11 @@
     {
       "dutch": "zorgen",
       "example": {
-        "text": "Niemand is zonder zorgen.",
-        "translation": "Nobody is free from care.",
+        "text": "Ik moet vandaag voor mijn zusje zorgen.",
+        "translation": "I have to take care of my little sister today.",
         "match": "zorgen",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/2994526",
-        "translation_url": "https://tatoeba.org/en/sentences/show/269038",
-        "authors": [
-          "martinod"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -18348,16 +18229,11 @@
     {
       "dutch": "aangekomen",
       "example": {
-        "text": "Hij kwam veilig aan.",
-        "translation": "He arrived safely.",
-        "match": "kwam aan",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/7125874",
-        "translation_url": "https://tatoeba.org/en/sentences/show/303987",
-        "authors": [
-          "Micsmithel",
-          "CK"
-        ]
+        "text": "We zijn gisteren in Amsterdam aangekomen.",
+        "translation": "We arrived in Amsterdam yesterday.",
+        "match": "aangekomen",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -18581,15 +18457,15 @@
       "dutch": "hartig",
       "example": {
         "text": "Hij maakt een hartige soep.",
-        "translation": "He makes a hearty soup.",
+        "translation": "He makes a savory soup.",
         "match": "hartige",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/9754968",
-        "translation_url": "https://tatoeba.org/en/sentences/show/6595554",
         "authors": [
           "megamanenm",
           "Eccles17"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -18731,14 +18607,14 @@
       "dutch": "de aardappel",
       "example": {
         "text": "Ik ben een aardappel.",
-        "translation": "I am a potato.",
+        "translation": "I'm a potato.",
         "match": "aardappel",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/7319038",
-        "translation_url": "https://tatoeba.org/en/sentences/show/6590457",
+        "translation_url": "https://tatoeba.org/en/sentences/show/14149430",
         "authors": [
           "MarijnKp",
-          "Eccles17"
+          "ninefi"
         ]
       }
     },
@@ -18998,45 +18874,31 @@
     {
       "dutch": "het kastje",
       "example": {
-        "text": "Mijn sleutels liggen op de kast.",
-        "translation": "My keys are on the cabinet.",
-        "match": "kast",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/12988158",
-        "translation_url": "https://tatoeba.org/en/sentences/show/12988163",
-        "authors": [
-          "Tom9358"
-        ]
+        "text": "Het kastje in de badkamer is leeg.",
+        "translation": "The cabinet in the bathroom is empty.",
+        "match": "kastje",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
       "dutch": "het mannetje",
       "example": {
-        "text": "De os is het mannetje van de koe.",
-        "translation": "The ox is the male of the cow.",
+        "text": "Het mannetje van de eend heeft mooie kleuren.",
+        "translation": "The male duck has beautiful colours.",
         "match": "mannetje",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/7369652",
-        "translation_url": "https://tatoeba.org/en/sentences/show/7245992",
-        "authors": [
-          "MarijnKp",
-          "Sifaks"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
       "dutch": "het blaadje",
       "example": {
-        "text": "Een dood blad viel op de grond.",
-        "translation": "A dead leaf fell to the ground.",
-        "match": "blad",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/3196077",
-        "translation_url": "https://tatoeba.org/en/sentences/show/73030",
-        "authors": [
-          "PaulP",
-          "CK"
-        ]
+        "text": "Er ligt een geel blaadje op de stoep.",
+        "translation": "There is a yellow leaf on the sidewalk.",
+        "match": "blaadje",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -19204,31 +19066,21 @@
     {
       "dutch": "het baby'tje",
       "example": {
-        "text": "De baby kan lopen.",
-        "translation": "The baby is able to walk.",
-        "match": "baby",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/1491183",
-        "translation_url": "https://tatoeba.org/en/sentences/show/45829",
-        "authors": [
-          "AndreoPeetermans",
-          "CK"
-        ]
+        "text": "Het baby'tje slaapt rustig in de wieg.",
+        "translation": "The little baby is sleeping peacefully in the cradle.",
+        "match": "baby'tje",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
       "dutch": "het omaatje",
       "example": {
-        "text": "Laten we oma eten.",
-        "translation": "Let's eat Grandma.",
-        "match": "oma",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/11168669",
-        "translation_url": "https://tatoeba.org/en/sentences/show/10115166",
-        "authors": [
-          "SunnyMoon",
-          "JumJum"
-        ]
+        "text": "Mijn omaatje woont in een klein huis.",
+        "translation": "My grandma lives in a small house.",
+        "match": "omaatje",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -19264,16 +19116,11 @@
     {
       "dutch": "het vriendje",
       "example": {
-        "text": "\"Is Tom je vriendje?\" \"Nee, hij is gewoon een vriend.\"",
-        "translation": "\"Is Tom your boyfriend?\" \"No, he's just a friend.\"",
+        "text": "Mijn zoon speelt vandaag met een vriendje.",
+        "translation": "My son is playing with a friend today.",
         "match": "vriendje",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/11821083",
-        "translation_url": "https://tatoeba.org/en/sentences/show/2985860",
-        "authors": [
-          "Micsmithel",
-          "CK"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -19799,15 +19646,15 @@
     {
       "dutch": "waren",
       "example": {
-        "text": "Sorry, mijn gedachten waren ergens anders.",
-        "translation": "Sorry, my mind was elsewhere.",
+        "text": "Alle dorpen waren mooi.",
+        "translation": "All the villages were beautiful.",
         "match": "waren",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/4740071",
-        "translation_url": "https://tatoeba.org/en/sentences/show/4737200",
+        "url": "https://tatoeba.org/en/sentences/show/449427",
+        "translation_url": "https://tatoeba.org/en/sentences/show/51703",
         "authors": [
-          "Maoam151",
-          "patgfisher"
+          "koosscharroo",
+          "AlanF_US"
         ]
       }
     },
@@ -19815,29 +19662,29 @@
       "dutch": "hadden",
       "example": {
         "text": "We hadden net avondeten.",
-        "translation": "We've just had dinner.",
+        "translation": "We had just had dinner.",
         "match": "hadden",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/4722757",
-        "translation_url": "https://tatoeba.org/en/sentences/show/4719011",
         "authors": [
           "OpenSystemenHOGent",
           "anthrax26"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
       "dutch": "deden",
       "example": {
         "text": "Ze deden niets anders.",
-        "translation": "They did it all the time.",
+        "translation": "They didn't do anything else.",
         "match": "deden",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/10234550",
-        "translation_url": "https://tatoeba.org/en/sentences/show/10234548",
         "authors": [
           "megamanenm"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -19903,16 +19750,11 @@
     {
       "dutch": "kookten",
       "example": {
-        "text": "Ik zag u koken.",
-        "translation": "I saw you cooking.",
-        "match": "koken",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/690862",
-        "translation_url": "https://tatoeba.org/en/sentences/show/591201",
-        "authors": [
-          "martinod",
-          "CK"
-        ]
+        "text": "Wij kookten gisteren samen pasta.",
+        "translation": "We cooked pasta together yesterday.",
+        "match": "kookten",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -20022,16 +19864,11 @@
     {
       "dutch": "openden",
       "example": {
-        "text": "Hou de deur open.",
-        "translation": "Keep the door open.",
-        "match": "open",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/828767",
-        "translation_url": "https://tatoeba.org/en/sentences/show/39010",
-        "authors": [
-          "martinod",
-          "CK"
-        ]
+        "text": "Ze openden de deur voor de gasten.",
+        "translation": "They opened the door for the guests.",
+        "match": "openden",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -20052,16 +19889,11 @@
     {
       "dutch": "gebeurden",
       "example": {
-        "text": "Hoe is dat gebeurd?",
-        "translation": "How did that happen?",
-        "match": "gebeurd",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/449387",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1885938",
-        "authors": [
-          "koosscharroo",
-          "CK"
-        ]
+        "text": "Er gebeurden gisteren rare dingen.",
+        "translation": "Strange things happened yesterday.",
+        "match": "gebeurden",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -20381,16 +20213,11 @@
     {
       "dutch": "zich verbazen",
       "example": {
-        "text": "Dat verbaast me niets.",
-        "translation": "That doesn't surprise me.",
-        "match": "verbaast",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/379571",
-        "translation_url": "https://tatoeba.org/en/sentences/show/646147",
-        "authors": [
-          "Dorenda",
-          "darinmex"
-        ]
+        "text": "Ik verbaas me over zijn geduld.",
+        "translation": "I am surprised at his patience.",
+        "match": "verbaas",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -20739,14 +20566,14 @@
     {
       "dutch": "de Nederlandse",
       "example": {
-        "text": "Zij is een Nederlander.",
+        "text": "Zij is een Nederlandse.",
         "translation": "She is a Dutchwoman.",
-        "match": "Nederlander",
+        "match": "Nederlandse",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/6452969",
+        "url": "https://tatoeba.org/en/sentences/show/10951166",
         "translation_url": "https://tatoeba.org/en/sentences/show/6550169",
         "authors": [
-          "RobinvanderVliet",
+          "PaulP",
           "Micsmithel"
         ]
       }
@@ -20769,15 +20596,15 @@
     {
       "dutch": "de Amerikaanse",
       "example": {
-        "text": "Waar is de Amerikaanse ambassade?",
-        "translation": "Where is the American embassy?",
+        "text": "Ze is Amerikaanse.",
+        "translation": "She is an American.",
         "match": "Amerikaanse",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/4302990",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1759446",
+        "url": "https://tatoeba.org/en/sentences/show/8982862",
+        "translation_url": "https://tatoeba.org/en/sentences/show/1208402",
         "authors": [
-          "Globetrotter",
-          "loghaD"
+          "Micsmithel",
+          "CK"
         ]
       }
     },
@@ -20814,31 +20641,26 @@
     {
       "dutch": "de Belg",
       "example": {
-        "text": "Wat vind je lekkerder, Zwitserse chocolade of Belgische chocolade?",
-        "translation": "Which do you prefer, Swiss chocolate or Belgian chocolate?",
-        "match": "Belgische",
+        "text": "Ik ben Belg.",
+        "translation": "I'm Belgian.",
+        "match": "Belg",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/13729094",
-        "translation_url": "https://tatoeba.org/en/sentences/show/13729089",
+        "url": "https://tatoeba.org/en/sentences/show/8934446",
+        "translation_url": "https://tatoeba.org/en/sentences/show/8939095",
         "authors": [
-          "PaulP",
-          "mervert1"
+          "Micsmithel",
+          "Ergulis"
         ]
       }
     },
     {
       "dutch": "bestaan",
       "example": {
-        "text": "Het land stopte te bestaan.",
+        "text": "Het land hield op te bestaan.",
         "translation": "The country ceased to exist.",
         "match": "bestaan",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/846501",
-        "translation_url": "https://tatoeba.org/en/sentences/show/12042971",
-        "authors": [
-          "Vulgaris",
-          "sundown"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -20859,15 +20681,15 @@
     {
       "dutch": "antwoorden",
       "example": {
-        "text": "Bedankt voor uw antwoord.",
-        "translation": "Thanks for your reply.",
-        "match": "antwoord",
+        "text": "Kun je antwoorden?",
+        "translation": "Can you respond?",
+        "match": "antwoorden",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/688502",
-        "translation_url": "https://tatoeba.org/en/sentences/show/64012",
+        "url": "https://tatoeba.org/en/sentences/show/9977046",
+        "translation_url": "https://tatoeba.org/en/sentences/show/13082922",
         "authors": [
-          "martinod",
-          "CK"
+          "Micsmithel",
+          "rul"
         ]
       }
     },
@@ -21369,16 +21191,11 @@
     {
       "dutch": "zich af|drogen",
       "example": {
-        "text": "Droog je gezicht af.",
-        "translation": "Dry off your face.",
+        "text": "Na het douchen droog ik me af met een handdoek.",
+        "translation": "After showering, I dry myself off with a towel.",
         "match": "droog af",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/7799433",
-        "translation_url": "https://tatoeba.org/en/sentences/show/7798577",
-        "authors": [
-          "MarijnKp",
-          "sharris123"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -21490,15 +21307,15 @@
       "dutch": "het scheermes",
       "example": {
         "text": "Mijn vader gebruikt een elektrisch scheerapparaat, maar ik daarentegen gewoon een scheermes.",
-        "translation": "My father shaves with an electric shaver, but I generally use a razor.",
+        "translation": "My father uses an electric shaver, but I just use a razor.",
         "match": "scheermes",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/2189102",
-        "translation_url": "https://tatoeba.org/en/sentences/show/10692872",
         "authors": [
           "samson",
           "AlanF_US"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -21653,16 +21470,11 @@
     {
       "dutch": "genomen",
       "example": {
-        "text": "Zijn deze foto's binnen genomen?",
-        "translation": "Were these pictures taken inside?",
+        "text": "Heb jij mijn sleutels genomen?",
+        "translation": "Did you take my keys?",
         "match": "genomen",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/11375196",
-        "translation_url": "https://tatoeba.org/en/sentences/show/9489090",
-        "authors": [
-          "SunnyMoon",
-          "CK"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -21729,15 +21541,15 @@
       "dutch": "geteld",
       "example": {
         "text": "Ik heb het geteld.",
-        "translation": "I counted.",
+        "translation": "I counted it.",
         "match": "geteld",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/5340315",
-        "translation_url": "https://tatoeba.org/en/sentences/show/4787498",
         "authors": [
           "Raizin",
           "Joseph"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -21773,16 +21585,11 @@
     {
       "dutch": "getoond",
       "example": {
-        "text": "Zij heeft het me getoond.",
-        "translation": "She showed it to me.",
+        "text": "Hij heeft ons zijn nieuwe huis getoond.",
+        "translation": "He showed us his new house.",
         "match": "getoond",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/4755884",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1901734",
-        "authors": [
-          "PaulP",
-          "Spamster"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -21818,45 +21625,35 @@
     {
       "dutch": "opgestaan",
       "example": {
-        "text": "Ze staat vroeg op.",
-        "translation": "She gets up early.",
-        "match": "staat op",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/1478035",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1442079",
-        "authors": [
-          "Citrine",
-          "CK"
-        ]
+        "text": "Ik ben vanochtend vroeg opgestaan.",
+        "translation": "I got up early this morning.",
+        "match": "opgestaan",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
       "dutch": "meegenomen",
       "example": {
-        "text": "Dankbaarheid is naar de hemel gegaan en heeft de ladder meegenomen.",
-        "translation": "Gratitude has gone to the heavens and has taken along the ladder.",
+        "text": "Heb je een paraplu meegenomen?",
+        "translation": "Did you take an umbrella with you?",
         "match": "meegenomen",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/7694940",
-        "translation_url": "https://tatoeba.org/en/sentences/show/11171490",
-        "authors": [
-          "Micsmithel",
-          "SunnyMoon"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
       "dutch": "ontmoet",
       "example": {
-        "text": "Ik heb hem ontmoet.",
-        "translation": "I met him for the first time.",
+        "text": "Heb je haar ontmoet?",
+        "translation": "Have you met her?",
         "match": "ontmoet",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/8640584",
-        "translation_url": "https://tatoeba.org/en/sentences/show/258583",
+        "url": "https://tatoeba.org/en/sentences/show/858224",
+        "translation_url": "https://tatoeba.org/en/sentences/show/765914",
         "authors": [
-          "Micsmithel",
-          "CK"
+          "Vulgaris",
+          "Dunbab"
         ]
       }
     },
@@ -21864,29 +21661,29 @@
       "dutch": "gestolen",
       "example": {
         "text": "Mijn fiets is gestolen.",
-        "translation": "My bike is stolen.",
+        "translation": "My bike has been stolen.",
         "match": "gestolen",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/700469",
-        "translation_url": "https://tatoeba.org/en/sentences/show/700251",
         "authors": [
           "LaraCroft",
           "andresevargas"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
       "dutch": "gepakt",
       "example": {
         "text": "Je hebt de bagage al gepakt.",
-        "translation": "You already packed the suitcases.",
+        "translation": "You've already packed the luggage.",
         "match": "gepakt",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/2685417",
-        "translation_url": "https://tatoeba.org/en/sentences/show/2685418",
         "authors": [
           "fekundulo"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -22171,16 +21968,11 @@
     {
       "dutch": "het ijs",
       "example": {
-        "text": "Ze houdt van ijs.",
-        "translation": "She likes ice cream.",
+        "text": "Het ijs is te dun om op te lopen.",
+        "translation": "The ice is too thin to walk on.",
         "match": "ijs",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/379710",
-        "translation_url": "https://tatoeba.org/en/sentences/show/650986",
-        "authors": [
-          "Dorenda",
-          "CK"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -22246,15 +22038,15 @@
     {
       "dutch": "de rook",
       "example": {
-        "text": "Ik rook noch drink.",
-        "translation": "I neither smoke nor drink.",
+        "text": "Ik ruik rook.",
+        "translation": "I smell smoke.",
         "match": "rook",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/997003",
-        "translation_url": "https://tatoeba.org/en/sentences/show/258475",
+        "url": "https://tatoeba.org/en/sentences/show/4359744",
+        "translation_url": "https://tatoeba.org/en/sentences/show/2952422",
         "authors": [
-          "Vulgaris",
-          "U2FS"
+          "Tjagotje",
+          "CK"
         ]
       }
     },
@@ -22290,15 +22082,15 @@
     {
       "dutch": "het licht",
       "example": {
-        "text": "Ik zie een licht.",
-        "translation": "I see a light.",
+        "text": "Ik zie het licht.",
+        "translation": "I can see the light.",
         "match": "licht",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/2330253",
-        "translation_url": "https://tatoeba.org/en/sentences/show/2330250",
+        "url": "https://tatoeba.org/en/sentences/show/1678449",
+        "translation_url": "https://tatoeba.org/en/sentences/show/323700",
         "authors": [
-          "PaulP",
-          "MethodGT"
+          "Akradna",
+          "CK"
         ]
       }
     },
@@ -23952,16 +23744,11 @@
     {
       "dutch": "duurder",
       "example": {
-        "text": "Alles is niet duurder.",
-        "translation": "Not everything is more expensive.",
+        "text": "Brood is nu duurder dan vorig jaar.",
+        "translation": "Bread is more expensive now than last year.",
         "match": "duurder",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/5674805",
-        "translation_url": "https://tatoeba.org/en/sentences/show/6793016",
-        "authors": [
-          "PaulP",
-          "Micsmithel"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -24041,16 +23828,11 @@
     {
       "dutch": "lekkerder",
       "example": {
-        "text": "Het water smaakt lekker.",
-        "translation": "The water is tasty.",
-        "match": "lekker",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/760089",
-        "translation_url": "https://tatoeba.org/en/sentences/show/453898",
-        "authors": [
-          "martinod",
-          "saasmath"
-        ]
+        "text": "Deze soep is lekkerder dan die van gisteren.",
+        "translation": "This soup is tastier than yesterday's.",
+        "match": "lekkerder",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -24161,16 +23943,11 @@
     {
       "dutch": "belangrijkst",
       "example": {
-        "text": "Het is niet belangrijk.",
-        "translation": "It's not important.",
-        "match": "belangrijk",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/702828",
-        "translation_url": "https://tatoeba.org/en/sentences/show/2322",
-        "authors": [
-          "LaraCroft",
-          "CK"
-        ]
+        "text": "Gezondheid is het belangrijkst.",
+        "translation": "Health is the most important thing.",
+        "match": "belangrijkst",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -24310,15 +24087,15 @@
     {
       "dutch": "liever",
       "example": {
-        "text": "Ik heb liever koffie.",
-        "translation": "I prefer coffee.",
+        "text": "Ik bestel liever bier.",
+        "translation": "I'd rather order beer.",
         "match": "liever",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/996928",
-        "translation_url": "https://tatoeba.org/en/sentences/show/789735",
+        "url": "https://tatoeba.org/en/sentences/show/418248",
+        "translation_url": "https://tatoeba.org/en/sentences/show/8240897",
         "authors": [
-          "Vulgaris",
-          "Eldad"
+          "phiz",
+          "CK"
         ]
       }
     },
@@ -24574,21 +24351,22 @@
     {
       "dutch": "het voorgerecht",
       "example": {
-        "text": "Lukanka wordt meestal fijn gesneden en koud geserveerd als voorgerecht.",
-        "translation": "Lukanka is usually finely sliced and served cold as an appetizer or starter.",
+        "text": "Als voorgerecht nemen we tomatensoep.",
+        "translation": "We're having tomato soup as a starter.",
         "match": "voorgerecht",
-        "source": "opus/wikimedia"
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
       "dutch": "het hoofdgerecht",
       "example": {
-        "text": "Na het hoofdgerecht komt het nagerecht.",
-        "translation": "After the main dish comes the dessert.",
+        "text": "Na het voorgerecht komt het hoofdgerecht.",
+        "translation": "After the entrée comes the main dish.",
         "match": "hoofdgerecht",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/1873111",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1873077",
+        "url": "https://tatoeba.org/en/sentences/show/1873112",
+        "translation_url": "https://tatoeba.org/en/sentences/show/1873063",
         "authors": [
           "marcelostockle"
         ]
@@ -24908,15 +24686,15 @@
       "dutch": "het goud",
       "example": {
         "text": "Je bent goud waard.",
-        "translation": "You're worth gold.",
+        "translation": "You're worth your weight in gold.",
         "match": "goud",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/7523631",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1224281",
         "authors": [
           "MarijnKp",
           "Ketutar"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -26704,27 +26482,27 @@
     {
       "dutch": "lag",
       "example": {
-        "text": "De tijger lag in het midden van de kooi.",
-        "translation": "The tiger laid in the middle of the cage.",
+        "text": "Hij lag op zijn rug.",
+        "translation": "He lay on his back.",
         "match": "lag",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/2244219",
-        "translation_url": "https://tatoeba.org/en/sentences/show/50163",
+        "url": "https://tatoeba.org/en/sentences/show/2811752",
+        "translation_url": "https://tatoeba.org/en/sentences/show/295394",
         "authors": [
-          "DinaDina",
-          "sacredceltic"
+          "anders",
+          "CK"
         ]
       }
     },
     {
       "dutch": "zag",
       "example": {
-        "text": "Ik zag een hond.",
-        "translation": "I saw a dog.",
+        "text": "Ik zag u koken.",
+        "translation": "I saw you cooking.",
         "match": "zag",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/1371161",
-        "translation_url": "https://tatoeba.org/en/sentences/show/378503",
+        "url": "https://tatoeba.org/en/sentences/show/690862",
+        "translation_url": "https://tatoeba.org/en/sentences/show/591201",
         "authors": [
           "martinod",
           "CK"
@@ -27243,15 +27021,15 @@
       "dutch": "de stekker",
       "example": {
         "text": "Trek de stekker eruit.",
-        "translation": "Disconnect the plug.",
+        "translation": "Pull out the plug.",
         "match": "stekker",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/4927508",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1604686",
         "authors": [
           "Raizin",
           "marcelostockle"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -27568,16 +27346,11 @@
     {
       "dutch": "gepresenteerd",
       "example": {
-        "text": "Dynamo Kiev presenteert het nieuwe tenue.",
-        "translation": "FC Dynamo Kyiv are presenting their new kit.",
-        "match": "presenteert",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/538250",
-        "translation_url": "https://tatoeba.org/en/sentences/show/8905980",
-        "authors": [
-          "Dorenda",
-          "deniko"
-        ]
+        "text": "Het nieuwe plan wordt morgen gepresenteerd.",
+        "translation": "The new plan will be presented tomorrow.",
+        "match": "gepresenteerd",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -28386,16 +28159,11 @@
     {
       "dutch": "de dood",
       "example": {
-        "text": "Ik verveel me dood.",
-        "translation": "I'm bored to death.",
+        "text": "Hij is niet bang voor de dood.",
+        "translation": "He isn't afraid of death.",
         "match": "dood",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/6074290",
-        "translation_url": "https://tatoeba.org/en/sentences/show/2210798",
-        "authors": [
-          "Raizin",
-          "Hybrid"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -28492,15 +28260,15 @@
       "dutch": "de gewoonte",
       "example": {
         "text": "Dat is een gewoonte geworden.",
-        "translation": "It has become habit.",
+        "translation": "That has become a habit.",
         "match": "gewoonte",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/3550355",
-        "translation_url": "https://tatoeba.org/en/sentences/show/10666048",
         "authors": [
           "vvv123",
           "sundown"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -28536,16 +28304,11 @@
     {
       "dutch": "de slaap",
       "example": {
-        "text": "Slaap niet in bad.",
-        "translation": "Don't sleep in the bathtub.",
+        "text": "Kinderen hebben veel slaap nodig.",
+        "translation": "Children need a lot of sleep.",
         "match": "slaap",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/4144379",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1860417",
-        "authors": [
-          "simonbr",
-          "CK"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -28581,14 +28344,14 @@
     {
       "dutch": "de hoop",
       "example": {
-        "text": "Ik hoop van niet.",
-        "translation": "I hope not.",
+        "text": "Er is nog hoop.",
+        "translation": "There's still hope.",
         "match": "hoop",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/698025",
-        "translation_url": "https://tatoeba.org/en/sentences/show/51119",
+        "url": "https://tatoeba.org/en/sentences/show/1562231",
+        "translation_url": "https://tatoeba.org/en/sentences/show/2252688",
         "authors": [
-          "martinod",
+          "marcelostockle",
           "CK"
         ]
       }
@@ -28640,16 +28403,11 @@
     {
       "dutch": "de haat",
       "example": {
-        "text": "Mijn vrouw haat katten.",
-        "translation": "My wife hates cats.",
+        "text": "Haat is nooit een goede oplossing.",
+        "translation": "Hate is never a good solution.",
         "match": "haat",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/723664",
-        "translation_url": "https://tatoeba.org/en/sentences/show/703059",
-        "authors": [
-          "martinod",
-          "papabear"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -29113,15 +28871,15 @@
     {
       "dutch": "het nieuws",
       "example": {
-        "text": "Is er iets nieuws?",
-        "translation": "Is there anything new?",
+        "text": "Ik heb goed nieuws.",
+        "translation": "I have good news.",
         "match": "nieuws",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/3706468",
-        "translation_url": "https://tatoeba.org/en/sentences/show/2077336",
+        "url": "https://tatoeba.org/en/sentences/show/14023866",
+        "translation_url": "https://tatoeba.org/en/sentences/show/2359552",
         "authors": [
-          "PaulP",
-          "Eldad"
+          "mraz",
+          "CK"
         ]
       }
     },
@@ -29180,7 +28938,7 @@
         "url": "https://tatoeba.org/en/sentences/show/825330",
         "translation_url": "https://tatoeba.org/en/sentences/show/57417",
         "authors": [
-          "sacredceltic",
+          "PaulP",
           "papabear"
         ]
       }
@@ -29511,14 +29269,14 @@
       "dutch": "het bestand",
       "example": {
         "text": "De informatie staat in een bestand op mijn computer.",
-        "translation": "The information is in a file in my computer.",
+        "translation": "The information is in a file on my computer.",
         "match": "bestand",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/848065",
-        "translation_url": "https://tatoeba.org/en/sentences/show/46185",
         "authors": [
           "Vulgaris"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -29793,16 +29551,11 @@
     {
       "dutch": "de superheldin",
       "example": {
-        "text": "Wie is jouw favoriete superheld uit strips?",
-        "translation": "Who's your favorite comic book super hero?",
-        "match": "superheld",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/4570889",
-        "translation_url": "https://tatoeba.org/en/sentences/show/908690",
-        "authors": [
-          "lonepawn",
-          "CK"
-        ]
+        "text": "Wonder Woman is een bekende superheldin.",
+        "translation": "Wonder Woman is a famous superheroine.",
+        "match": "superheldin",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -30793,16 +30546,11 @@
     {
       "dutch": "verwacht",
       "example": {
-        "text": "Ze verwacht een kind.",
-        "translation": "She is expecting a child.",
+        "text": "Ik had dat niet verwacht.",
+        "translation": "I hadn't expected that.",
         "match": "verwacht",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/846440",
-        "translation_url": "https://tatoeba.org/en/sentences/show/316109",
-        "authors": [
-          "Vulgaris",
-          "CM"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -30944,14 +30692,14 @@
       "dutch": "huilend",
       "example": {
         "text": "Huilend zocht het meisje naar haar moeder.",
-        "translation": "Crying out, the little girl was looking for her mother.",
+        "translation": "Crying, the girl looked for her mother.",
         "match": "huilend",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/3039459",
-        "translation_url": "https://tatoeba.org/en/sentences/show/275779",
         "authors": [
           "Citrine"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -30972,16 +30720,11 @@
     {
       "dutch": "fietsend",
       "example": {
-        "text": "We fietsten naar huis.",
-        "translation": "We biked home.",
-        "match": "fietsten",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/9006372",
-        "translation_url": "https://tatoeba.org/en/sentences/show/9001132",
-        "authors": [
-          "Nylez",
-          "mccarras"
-        ]
+        "text": "Ze gaat elke dag fietsend naar school.",
+        "translation": "She goes to school by bike every day.",
+        "match": "fietsend",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -31002,16 +30745,11 @@
     {
       "dutch": "spelend",
       "example": {
-        "text": "Ik speel met hem.",
-        "translation": "I play with him.",
-        "match": "speel",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/450291",
-        "translation_url": "https://tatoeba.org/en/sentences/show/260199",
-        "authors": [
-          "marcelostockle",
-          "CH"
-        ]
+        "text": "Spelend in de tuin vergaten de kinderen de tijd.",
+        "translation": "Playing in the garden, the children forgot the time.",
+        "match": "spelend",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -31047,16 +30785,11 @@
     {
       "dutch": "pratend",
       "example": {
-        "text": "Je praat te veel.",
-        "translation": "You talk too much.",
-        "match": "praat",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/850689",
-        "translation_url": "https://tatoeba.org/en/sentences/show/240572",
-        "authors": [
-          "Vulgaris",
-          "CK"
-        ]
+        "text": "Pratend over hun werk liepen ze samen naar huis.",
+        "translation": "Talking about their work, they walked home together.",
+        "match": "pratend",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -31091,16 +30824,11 @@
     {
       "dutch": "vliegend",
       "example": {
-        "text": "Deze vogel kan vliegen.",
-        "translation": "This bird can fly.",
-        "match": "vliegen",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/3512323",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1690021",
-        "authors": [
-          "martinod",
-          "Spamster"
-        ]
+        "text": "Een vliegend tapijt bestaat alleen in sprookjes.",
+        "translation": "A flying carpet only exists in fairy tales.",
+        "match": "vliegend",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -31121,16 +30849,11 @@
     {
       "dutch": "stinkend",
       "example": {
-        "text": "Ik ben stinkend rijk.",
-        "translation": "I am filthy rich.",
+        "text": "Hij kwam stinkend thuis na het sporten.",
+        "translation": "He came home stinking after exercising.",
         "match": "stinkend",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/11058469",
-        "translation_url": "https://tatoeba.org/en/sentences/show/5308481",
-        "authors": [
-          "marijke84",
-          "mailohilohi"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -31211,16 +30934,11 @@
     {
       "dutch": "de zanger",
       "example": {
-        "text": "Zij is een zanger.",
-        "translation": "She is a singer.",
+        "text": "Mijn broer is zanger in een band.",
+        "translation": "My brother is a singer in a band.",
         "match": "zanger",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/6172590",
-        "translation_url": "https://tatoeba.org/en/sentences/show/2429354",
-        "authors": [
-          "RobinvanderVliet",
-          "CH"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -31345,16 +31063,11 @@
     {
       "dutch": "de dans",
       "example": {
-        "text": "Ik dans de hele tijd in mijn woonkamer.",
-        "translation": "I dance in my living room all the time.",
+        "text": "De tango is een mooie dans uit Argentinië.",
+        "translation": "The tango is a beautiful dance from Argentina.",
         "match": "dans",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/7684758",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1152722",
-        "authors": [
-          "MarijnKp",
-          "CM"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -31493,16 +31206,11 @@
     {
       "dutch": "ontwerpen",
       "example": {
-        "text": "De nieuwe ontwerpen zijn veel beter dan de oude.",
-        "translation": "The new designs are much better than the old ones.",
+        "text": "Mijn broer wil later huizen ontwerpen.",
+        "translation": "My brother wants to design houses when he grows up.",
         "match": "ontwerpen",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/9702969",
-        "translation_url": "https://tatoeba.org/en/sentences/show/46131",
-        "authors": [
-          "Nylez",
-          "CK"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -31883,12 +31591,12 @@
     {
       "dutch": "schaatsen",
       "example": {
-        "text": "Vergeet je schaatsen niet.",
-        "translation": "Don't forget your ice skates.",
+        "text": "Kan je schaatsen?",
+        "translation": "Can you skate?",
         "match": "schaatsen",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/3655966",
-        "translation_url": "https://tatoeba.org/en/sentences/show/52034",
+        "url": "https://tatoeba.org/en/sentences/show/3655962",
+        "translation_url": "https://tatoeba.org/en/sentences/show/70016",
         "authors": [
           "Globetrotter",
           "CK"
@@ -32470,15 +32178,15 @@
       "dutch": "het argument",
       "example": {
         "text": "Ik ga akkoord met het argument.",
-        "translation": "I concede the argument.",
+        "translation": "I agree with the argument.",
         "match": "argument",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/462241",
-        "translation_url": "https://tatoeba.org/en/sentences/show/460338",
         "authors": [
           "javyoze",
           "jeanne"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -32521,6 +32229,7 @@
         "url": "https://tatoeba.org/en/sentences/show/12342681",
         "translation_url": "https://tatoeba.org/en/sentences/show/9231580",
         "authors": [
+          "PaulP",
           "Nylez"
         ]
       }
@@ -32557,10 +32266,16 @@
     {
       "dutch": "kritisch",
       "example": {
-        "text": "Hij is neoconservatief en vaak kritisch op de islam.",
-        "translation": "He is often critical of Islam.",
+        "text": "Wees niet te kritisch.",
+        "translation": "Don't be too critical!",
         "match": "kritisch",
-        "source": "opus/wikimedia"
+        "source": "tatoeba",
+        "url": "https://tatoeba.org/en/sentences/show/12481737",
+        "translation_url": "https://tatoeba.org/en/sentences/show/13214849",
+        "authors": [
+          "PaulP",
+          "araneo"
+        ]
       }
     },
     {
@@ -32596,15 +32311,15 @@
     {
       "dutch": "het oordeel",
       "example": {
-        "text": "Dat oordeel is aan u.",
-        "translation": "I'll let you be the judge of that.",
+        "text": "Het verschil tussen een bloem en onkruid is slechts een oordeel.",
+        "translation": "The difference between a flower and a weed is just judgement.",
         "match": "oordeel",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/9693247",
-        "translation_url": "https://tatoeba.org/en/sentences/show/2540564",
+        "url": "https://tatoeba.org/en/sentences/show/6093386",
+        "translation_url": "https://tatoeba.org/en/sentences/show/11177984",
         "authors": [
-          "Nylez",
-          "CK"
+          "Mandalay",
+          "SunnyMoon"
         ]
       }
     },
@@ -32655,16 +32370,11 @@
     {
       "dutch": "opbouwend",
       "example": {
-        "text": "Ik bouwde een huis op een steenworp van het bos.",
-        "translation": "I built a house within a stone's throw of the forest.",
-        "match": "bouwde op",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/847664",
-        "translation_url": "https://tatoeba.org/en/sentences/show/269466",
-        "authors": [
-          "Vulgaris",
-          "CK"
-        ]
+        "text": "Haar commentaar op mijn werk was erg opbouwend.",
+        "translation": "Her comments on my work were very constructive.",
+        "match": "opbouwend",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -32954,15 +32664,15 @@
     {
       "dutch": "hopelijk",
       "example": {
-        "text": "Hopelijk heeft u gelijk.",
-        "translation": "I hope you're right.",
+        "text": "Hopelijk is het eiland mooi.",
+        "translation": "Hopefully, the island is beautiful.",
         "match": "hopelijk",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/6606656",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1887422",
+        "url": "https://tatoeba.org/en/sentences/show/1532621",
+        "translation_url": "https://tatoeba.org/en/sentences/show/1532638",
         "authors": [
-          "Micsmithel",
-          "CK"
+          "alvi",
+          "Eldad"
         ]
       }
     },
@@ -34207,16 +33917,11 @@
     {
       "dutch": "het oortje",
       "example": {
-        "text": "Konijnen hebben lange oren.",
-        "translation": "Rabbits have long ears.",
-        "match": "oren",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/387080",
-        "translation_url": "https://tatoeba.org/en/sentences/show/528286",
-        "authors": [
-          "Dorenda",
-          "fanty"
-        ]
+        "text": "Ik ben een oortje kwijtgeraakt in de trein.",
+        "translation": "I lost an earbud on the train.",
+        "match": "oortje",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -34490,16 +34195,11 @@
     {
       "dutch": "de wetenschap",
       "example": {
-        "text": "Dit is geen wetenschap.",
-        "translation": "It isn't rocket science.",
+        "text": "Ik ben erg geïnteresseerd in wetenschap.",
+        "translation": "I am very interested in science.",
         "match": "wetenschap",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/1084761",
-        "translation_url": "https://tatoeba.org/en/sentences/show/7197514",
-        "authors": [
-          "Citrine",
-          "CK"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -34682,15 +34382,15 @@
     {
       "dutch": "het bewijs",
       "example": {
-        "text": "Er is geen bewijs.",
-        "translation": "There's no evidence.",
+        "text": "Je hebt geen bewijs.",
+        "translation": "You have no proof.",
         "match": "bewijs",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/8358683",
-        "translation_url": "https://tatoeba.org/en/sentences/show/268221",
+        "url": "https://tatoeba.org/en/sentences/show/3231372",
+        "translation_url": "https://tatoeba.org/en/sentences/show/1877250",
         "authors": [
-          "MarijnKp",
-          "CK"
+          "PaulP",
+          "Spamster"
         ]
       }
     },
@@ -35652,14 +35352,14 @@
     {
       "dutch": "de kus",
       "example": {
-        "text": "Kus je me niet?",
-        "translation": "Aren't you going to kiss me?",
+        "text": "Ik wil een kus.",
+        "translation": "I want a kiss.",
         "match": "kus",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/5776214",
-        "translation_url": "https://tatoeba.org/en/sentences/show/4014494",
+        "url": "https://tatoeba.org/en/sentences/show/7550763",
+        "translation_url": "https://tatoeba.org/en/sentences/show/5853171",
         "authors": [
-          "simonbr",
+          "MarijnKp",
           "CK"
         ]
       }
@@ -35877,15 +35577,15 @@
     {
       "dutch": "vertrouwen",
       "example": {
-        "text": "We moeten hen vertrouwen.",
-        "translation": "We have to trust them.",
+        "text": "Zij is te vertrouwen.",
+        "translation": "She can be trusted.",
         "match": "vertrouwen",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/4570239",
-        "translation_url": "https://tatoeba.org/en/sentences/show/2953673",
+        "url": "https://tatoeba.org/en/sentences/show/635075",
+        "translation_url": "https://tatoeba.org/en/sentences/show/7434397",
         "authors": [
-          "lonepawn",
-          "CK"
+          "martinod",
+          "MarijnKp"
         ]
       }
     },
@@ -35933,15 +35633,15 @@
       "dutch": "geleend",
       "example": {
         "text": "Ik had ’m geleend!",
-        "translation": "I borrowed it!",
+        "translation": "I had borrowed it!",
         "match": "geleend",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/3569253",
-        "translation_url": "https://tatoeba.org/en/sentences/show/13402287",
         "authors": [
           "vvv123",
           "rul"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -35977,16 +35677,11 @@
     {
       "dutch": "toegevoegd",
       "example": {
-        "text": "Ik voegde water toe.",
-        "translation": "I added water.",
-        "match": "voegde toe",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/7489239",
-        "translation_url": "https://tatoeba.org/en/sentences/show/5840529",
-        "authors": [
-          "MarijnKp",
-          "CK"
-        ]
+        "text": "Ik heb wat zout aan de soep toegevoegd.",
+        "translation": "I added some salt to the soup.",
+        "match": "toegevoegd",
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -36048,15 +35743,15 @@
     {
       "dutch": "omgevallen",
       "example": {
-        "text": "De boom kon ieder moment omvallen.",
-        "translation": "The tree was ready to fall at any moment.",
-        "match": "omvallen",
+        "text": "De man zat op een omgevallen boom.",
+        "translation": "The man was sitting on a fallen tree.",
+        "match": "omgevallen",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/8565156",
-        "translation_url": "https://tatoeba.org/en/sentences/show/425591",
+        "url": "https://tatoeba.org/en/sentences/show/418681",
+        "translation_url": "https://tatoeba.org/en/sentences/show/45356",
         "authors": [
-          "Elsofie",
-          "FeuDRenais"
+          "phiz",
+          "CK"
         ]
       }
     },
@@ -36082,14 +35777,14 @@
     {
       "dutch": "opgewonden",
       "example": {
-        "text": "Wind je niet op.",
-        "translation": "Don't get excited.",
-        "match": "wind op",
+        "text": "Ik heb haar opgewonden.",
+        "translation": "I excited her.",
+        "match": "opgewonden",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/1670743",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1670744",
+        "url": "https://tatoeba.org/en/sentences/show/7766154",
+        "translation_url": "https://tatoeba.org/en/sentences/show/261353",
         "authors": [
-          "Ronaldonl"
+          "RobinvanderVliet"
         ]
       }
     },
@@ -36111,15 +35806,14 @@
     {
       "dutch": "teleurgesteld",
       "example": {
-        "text": "Je stelt me teleur.",
-        "translation": "You disappoint me.",
-        "match": "stelt teleur",
+        "text": "Ze kwam teleurgesteld terug.",
+        "translation": "She came back disappointed.",
+        "match": "teleurgesteld",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/393149",
-        "translation_url": "https://tatoeba.org/en/sentences/show/1090380",
+        "url": "https://tatoeba.org/en/sentences/show/4558569",
+        "translation_url": "https://tatoeba.org/en/sentences/show/4558588",
         "authors": [
-          "Insania",
-          "megamanenm"
+          "Raizin"
         ]
       }
     },
@@ -36825,15 +36519,15 @@
       "dutch": "gelden",
       "example": {
         "text": "Deze regels gelden voor iedereen.",
-        "translation": "These rules apply to everybody alike.",
+        "translation": "These rules apply to everybody.",
         "match": "gelden",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/12120741",
-        "translation_url": "https://tatoeba.org/en/sentences/show/55239",
         "authors": [
           "megamanenm",
           "Dejo"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -36927,14 +36621,15 @@
     {
       "dutch": "leven",
       "example": {
-        "text": "Beide ouders leven nog.",
-        "translation": "Both the parents are still living.",
+        "text": "Twintig families leven hier.",
+        "translation": "Twenty families live here.",
         "match": "leven",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/1711380",
-        "translation_url": "https://tatoeba.org/en/sentences/show/325722",
+        "url": "https://tatoeba.org/en/sentences/show/438002",
+        "translation_url": "https://tatoeba.org/en/sentences/show/61801",
         "authors": [
-          "martinod"
+          "javyoze",
+          "CK"
         ]
       }
     },
@@ -37194,15 +36889,11 @@
     {
       "dutch": "de oppervlakte",
       "example": {
-        "text": "Hoe bereken je de oppervlakte van een driehoek?",
-        "translation": "How do you calculate the surface of a triangle?",
+        "text": "De duiker kwam langzaam naar de oppervlakte.",
+        "translation": "The diver slowly came up to the surface.",
         "match": "oppervlakte",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/10224967",
-        "translation_url": "https://tatoeba.org/en/sentences/show/10224968",
-        "authors": [
-          "megamanenm"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -37292,15 +36983,15 @@
     {
       "dutch": "de magneet",
       "example": {
-        "text": "Een magneet heeft een elektrische lading.",
-        "translation": "A magnet has an electric charge.",
+        "text": "Een magneet trekt ijzer aan.",
+        "translation": "A magnet attracts iron.",
         "match": "magneet",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/8269588",
-        "translation_url": "https://tatoeba.org/en/sentences/show/7781023",
+        "url": "https://tatoeba.org/en/sentences/show/10028217",
+        "translation_url": "https://tatoeba.org/en/sentences/show/264384",
         "authors": [
-          "MarijnKp",
-          "shekitten"
+          "Nylez",
+          "CM"
         ]
       }
     },
@@ -37425,16 +37116,11 @@
     {
       "dutch": "het plezier",
       "example": {
-        "text": "Ik had plezier hier.",
-        "translation": "I had fun here.",
+        "text": "Ik heb hier veel plezier gehad.",
+        "translation": "I had a lot of fun here.",
         "match": "plezier",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/7961677",
-        "translation_url": "https://tatoeba.org/en/sentences/show/2331653",
-        "authors": [
-          "Micsmithel",
-          "CK"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -37538,15 +37224,15 @@
     {
       "dutch": "de medelijden",
       "example": {
-        "text": "Hij voelde pijn en medelijden.",
-        "translation": "He felt pain and compassion.",
+        "text": "Medelijden lijkt op liefde.",
+        "translation": "Pity is akin to love.",
         "match": "medelijden",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/771973",
-        "translation_url": "https://tatoeba.org/en/sentences/show/738652",
+        "url": "https://tatoeba.org/en/sentences/show/7963920",
+        "translation_url": "https://tatoeba.org/en/sentences/show/28740",
         "authors": [
-          "martinod",
-          "DeSha"
+          "Elsofie",
+          "Dejo"
         ]
       }
     },
@@ -37597,16 +37283,11 @@
     {
       "dutch": "het vertrouwen",
       "example": {
-        "text": "Zij is te vertrouwen.",
-        "translation": "She can be trusted.",
+        "text": "Ik heb veel vertrouwen in haar.",
+        "translation": "I have a lot of trust in her.",
         "match": "vertrouwen",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/635075",
-        "translation_url": "https://tatoeba.org/en/sentences/show/7434397",
-        "authors": [
-          "martinod",
-          "MarijnKp"
-        ]
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -37718,14 +37399,14 @@
       "dutch": "economisch",
       "example": {
         "text": "Hij heeft veel economische kennis.",
-        "translation": "He has much economic knowledge.",
+        "translation": "He has a lot of economic knowledge.",
         "match": "economische",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/6945183",
-        "translation_url": "https://tatoeba.org/en/sentences/show/295709",
         "authors": [
           "Micsmithel"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -38060,14 +37741,14 @@
     {
       "dutch": "stemmen",
       "example": {
-        "text": "Hoeveel stemmen heb ik gekregen?",
-        "translation": "How many votes did I get?",
+        "text": "Wil je stemmen?",
+        "translation": "Do you want to vote?",
         "match": "stemmen",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/12131674",
-        "translation_url": "https://tatoeba.org/en/sentences/show/2912550",
+        "url": "https://tatoeba.org/en/sentences/show/8661502",
+        "translation_url": "https://tatoeba.org/en/sentences/show/2011473",
         "authors": [
-          "PaulP",
+          "Micsmithel",
           "CK"
         ]
       }
@@ -38163,15 +37844,15 @@
     {
       "dutch": "eisen",
       "example": {
-        "text": "Uw eisen zijn onredelijk.",
-        "translation": "Your demands are unreasonable.",
+        "text": "We eisen gerechtigheid.",
+        "translation": "We demand justice.",
         "match": "eisen",
         "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/3524205",
-        "translation_url": "https://tatoeba.org/en/sentences/show/42068",
+        "url": "https://tatoeba.org/en/sentences/show/7036788",
+        "translation_url": "https://tatoeba.org/en/sentences/show/1869777",
         "authors": [
-          "Henkert",
-          "CK"
+          "Micsmithel",
+          "Spamster"
         ]
       }
     },
@@ -38441,15 +38122,15 @@
       "dutch": "het wapen",
       "example": {
         "text": "Gooi je wapen weg!",
-        "translation": "Throw out your weapon!",
+        "translation": "Throw your weapon away!",
         "match": "wapen",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/4356209",
-        "translation_url": "https://tatoeba.org/en/sentences/show/2206831",
         "authors": [
           "PaulP",
           "sergewa"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -39345,9 +39026,10 @@
       "dutch": "de plantage",
       "example": {
         "text": "Tien dagen geleden verliet ik de plantage.",
-        "translation": "Ten days from to-day I left the plantation.",
+        "translation": "Ten days ago I left the plantation.",
         "match": "plantage",
-        "source": "opus/wikimedia"
+        "source": "opus/wikimedia",
+        "written": "translation"
       }
     },
     {
@@ -39915,14 +39597,10 @@
       "dutch": "de wadden",
       "example": {
         "text": "Wadden zijn buitendijkse gronden die alleen bij hoogwater overstromen.",
-        "translation": "The wadden are tidal flats outside the dikes that only flood at high tide.",
+        "translation": "Tidal flats are lands outside the dikes that only flood at high tide.",
         "match": "wadden",
-        "source": "tatoeba",
-        "url": "https://tatoeba.org/en/sentences/show/8228555",
-        "authors": [
-          "meshbags"
-        ],
-        "written": "translation"
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -40125,29 +39803,29 @@
       "dutch": "de kroeg",
       "example": {
         "text": "Die dronklap werd eindelijk uit de kroeg gesmeten.",
-        "translation": "That drunk finally got the bum's rush out of the bar.",
+        "translation": "That drunk was finally thrown out of the bar.",
         "match": "kroeg",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/10888757",
-        "translation_url": "https://tatoeba.org/en/sentences/show/10888759",
         "authors": [
           "megamanenm"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
       "dutch": "het café",
       "example": {
         "text": "Dat café is gezellig.",
-        "translation": "This café is cosy.",
+        "translation": "That café is cosy.",
         "match": "café",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/5900385",
-        "translation_url": "https://tatoeba.org/en/sentences/show/11930961",
         "authors": [
           "PaulP",
           "sundown"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -40178,7 +39856,7 @@
       "dutch": "de stamppot",
       "example": {
         "text": "In de winter eten we vaak stamppot.",
-        "translation": "In winter we often eat mashed vegetables.",
+        "translation": "In winter we often eat potato and vegetable mash.",
         "match": "stamppot",
         "source": "deck",
         "written": "sentence"
@@ -40240,14 +39918,14 @@
       "dutch": "het kraampje",
       "example": {
         "text": "Die kun je alleen maar in een kraampje eten.",
-        "translation": "You can only eat those in a stall.",
+        "translation": "You can only eat those at a stall.",
         "match": "kraampje",
         "source": "tatoeba",
         "url": "https://tatoeba.org/en/sentences/show/12516465",
-        "translation_url": "https://tatoeba.org/en/sentences/show/12516467",
         "authors": [
           "Tom9358"
-        ]
+        ],
+        "written": "translation"
       }
     },
     {
@@ -40425,12 +40103,11 @@
     {
       "dutch": "Eupen",
       "example": {
-        "text": "Twee seizoenen later nam Eupen beslag op de tweede plaats.",
-        "translation": "Two seasons later, Eupen took second place.",
+        "text": "Eupen ligt in het oosten van België.",
+        "translation": "Eupen is in the east of Belgium.",
         "match": "Eupen",
-        "source": "nl.wikipedia",
-        "url": "https://nl.wikipedia.org/wiki/KAS_Eupen",
-        "translated_by": "Helsinki-NLP/opus-mt-nl-en@48af999f2c59"
+        "source": "deck",
+        "written": "sentence"
       }
     },
     {
@@ -40556,12 +40233,11 @@
     {
       "dutch": "het Belfort",
       "example": {
-        "text": "Er is geen enkel houten belfort bewaard gebleven.",
-        "translation": "No wooden belfry has been preserved.",
+        "text": "Het Belfort van Brugge staat op de Markt.",
+        "translation": "The Belfry of Bruges stands on the Market Square.",
         "match": "Belfort",
-        "source": "nl.wikipedia",
-        "url": "https://nl.wikipedia.org/wiki/Belfort_%28toren%29",
-        "translated_by": "Helsinki-NLP/opus-mt-nl-en@48af999f2c59"
+        "source": "deck",
+        "written": "sentence"
       }
     }
   ]
