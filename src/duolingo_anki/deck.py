@@ -231,7 +231,22 @@ def entries(words: list[dict]) -> dict[str, Entry]:
 NOTE_KEYS = "note_keys.json"
 GUID_ALIASES = "guid_aliases.json"
 WORD_OVERRIDES = "word_overrides.json"
-EMPTY_OVERRIDES = {"glosses": {}, "articles": {}, "removed": [], "levels": {}}
+EMPTY_OVERRIDES = {"glosses": {}, "articles": {}, "removed": [], "levels": {}, "other_meanings": {}}
+MEANINGS_SEPARATOR = "; "
+
+
+def corrected_meanings(meanings: dict[str, list[str]], overrides: dict[str, dict[str, str]]) -> dict[str, list[str]]:
+    stale = [
+        f"{dutch}: {wrong}" for dutch, fixes in overrides.items() for wrong in fixes
+        if MEANINGS_SEPARATOR.join(meanings.get(dutch, [])) != wrong
+    ]
+    if stale:
+        raise ValueError(f"Other meaning overrides no longer match the deck: {', '.join(stale)}")
+    return {
+        dutch: [meaning for meaning in fixes[MEANINGS_SEPARATOR.join(found)].split(MEANINGS_SEPARATOR) if meaning]
+        if (fixes := overrides.get(dutch)) else found
+        for dutch, found in meanings.items()
+    }
 
 
 @dataclass(frozen=True)
@@ -279,6 +294,10 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path | None = None) -> B
         Note(item["dutch"], display_text(item["dutch"], lexicon[item["dutch"]]), "; ".join(words[item["dutch"]].translations), lexicon[item["dutch"]])
         for item in examples
     ])
+    meanings = corrected_meanings(
+        {item["dutch"]: other_meanings(lexicon[item["dutch"]], words[item["dutch"]].translations) for item in examples},
+        overrides["other_meanings"],
+    )
     alike = sound_alikes({
         item["dutch"]: text for item in examples if (text := spoken_text(display_text(item["dutch"], lexicon[item["dutch"]])))
     })
@@ -297,7 +316,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path | None = None) -> B
             "Source": source_html(example) if example else "",
             "TypeAnswer": html.escape(typed_text(display_text(entry.dutch, headwords)) or ""),
             "Hint": html.escape(hints[entry.dutch]),
-            "OtherMeanings": html.escape("; ".join(other_meanings(headwords, entry.translations))),
+            "OtherMeanings": html.escape(MEANINGS_SEPARATOR.join(meanings[entry.dutch])),
             "Listen": "1" if word_audio and listenable(headwords) else "",
             "ListenHint": html.escape("; ".join(entry.translations)) if entry.dutch in alike else "",
             "Level": level_text(levels.get(entry.dutch)),

@@ -147,3 +147,16 @@ def test_a_deck_can_follow_the_study_path(tmp_path):
         "select substr(n.flds, 1, instr(n.flds, char(31)) - 1) from cards c join notes n on n.id = c.nid where c.ord = 0 order by c.due"
     ).fetchall()
     assert [dutch for (dutch,) in rows] == ["kleine", "Gent", "klein", "de man", "de winterkleren"]
+
+
+def test_other_meanings_can_be_corrected_and_fail_when_stale(tmp_path):
+    data = tmp_path / "data"
+    write_data(data)
+    overrides = {"glosses": {}, "articles": {}, "removed": [], "other_meanings": {"de man": {"husband": "husband, spouse"}}}
+    (data / "word_overrides.json").write_text(json.dumps(overrides), encoding="utf-8")
+    build_deck(data, tmp_path / "build", tmp_path / "deck.apkg")
+    assert notes(tmp_path / "deck.apkg")["de man"][1]["OtherMeanings"] == "husband, spouse"
+    overrides["other_meanings"] = {"de man": {"boss": ""}}
+    (data / "word_overrides.json").write_text(json.dumps(overrides), encoding="utf-8")
+    with pytest.raises(ValueError, match="de man: boss"):
+        build_deck(data, tmp_path / "build", tmp_path / "deck2.apkg")
