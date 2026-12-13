@@ -149,7 +149,7 @@ class Collector:
         self.frequency = frequency
 
     def entries(self, word: str, only: str | None = None) -> list[dict]:
-        entries = [entry for spelling in spellings(word) for entry in self.wiktionary.get(spelling, [])]
+        entries = self.wiktionary.get(word) or [entry for spelling in spellings(word) for entry in self.wiktionary.get(spelling, [])]
         return [entry for entry in entries if entry.get("pos") == only] if only else entries
 
     def overlap(self, word: str, only: str | None = None) -> Skip | None:
