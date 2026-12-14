@@ -12,6 +12,7 @@ from duolingo_anki.cards import spoken_text
 MODEL = "supertonic-3"
 LANGUAGE = "nl"
 VOICES = ("F1", "M1")
+WORD_SPEED = 0.9
 
 
 def digest(text: str) -> bytes:
@@ -22,8 +23,9 @@ def voice_for(dutch: str) -> str:
     return VOICES[digest(dutch)[0] % len(VOICES)]
 
 
-def file_name(text: str, voice: str) -> str:
-    return f"nl-{digest(f'{voice}:{text}').hex()[:16]}.mp3"
+def file_name(text: str, voice: str, speed: float | None = None) -> str:
+    key = f"{voice}:{text}" if speed is None else f"{voice}:{speed}:{text}"
+    return f"nl-{digest(key).hex()[:16]}.mp3"
 
 
 @dataclass(frozen=True)
@@ -52,12 +54,15 @@ class Speaker:
     def styles(self) -> dict:
         return {voice: self.engine.get_voice_style(voice_name=voice) for voice in VOICES}
 
-    def speak(self, text: str, voice: str, directory: Path) -> Clip:
-        clip = Clip(text, file_name(text, voice))
+    def speak(self, text: str, voice: str, directory: Path, speed: float | None = None) -> Clip:
+        clip = Clip(text, file_name(text, voice, speed))
         path = directory / clip.file
         if not path.exists():
             np.random.seed(int.from_bytes(digest(text)[:4]))
-            samples, _ = self.engine.synthesize(self.speakable(text), voice_style=self.styles[voice], lang=LANGUAGE)
+            options = {} if speed is None else {"speed": speed}
+            samples, _ = self.engine.synthesize(
+                self.speakable(text), voice_style=self.styles[voice], lang=LANGUAGE, **options
+            )
             sf.write(path, np.asarray(samples).reshape(-1), self.engine.sample_rate, format="MP3")
         return clip
 
@@ -72,7 +77,7 @@ def build_audio(entries: list[dict], displayed: dict[str, str], directory: Path,
         manifest.append({
             "dutch": entry["dutch"],
             "voice": voice,
-            "word": speaker.speak(word, voice, directory) if word else None,
+            "word": speaker.speak(word, voice, directory, WORD_SPEED) if word else None,
             "sentence": speaker.speak(example["text"], voice, directory) if example else None,
         })
     used = {clip.file for item in manifest for clip in (item["word"], item["sentence"]) if clip}

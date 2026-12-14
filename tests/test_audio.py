@@ -28,9 +28,10 @@ def test_voice_depends_only_on_the_text():
     assert {voice_for(f"woord {n}") for n in range(20)} == set(VOICES)
 
 
-def test_file_name_depends_on_voice_and_text():
+def test_file_name_depends_on_voice_text_and_speed():
     assert file_name("de man", "F1") == file_name("de man", "F1")
     assert file_name("de man", "F1") != file_name("de man", "M1")
+    assert file_name("de man", "F1", 0.9) != file_name("de man", "F1")
 
 
 @pytest.mark.parametrize(

@@ -155,8 +155,10 @@ Every card shows its level and tier in small letters at the top (*A2 · Core*).
 ### Audio
 
 Speaks every word and its example sentence. Each card gets voice F1 or M1, chosen from a hash of the word, and
-synthesis is seeded from a hash of the text, so the same input produces the same MP3 byte for byte. Clips are named
-after a hash of their voice and text, so an update only adds the clips whose text changed. `audio.json` lists them.
+synthesis is seeded from a hash of the text, so the same input produces the same MP3 byte for byte. Words are spoken
+at speed 0.9 instead of Supertonic's default 1.05: at full speed the model swallowed the first syllable of some lone
+words ("tomaten" came out as "maten"), which the slower speed fixed for most of them. Clips are named after a hash of
+their voice, speed and text, so an update only adds the clips whose text or speed changed. `audio.json` lists them.
 
 ## Usage
 
