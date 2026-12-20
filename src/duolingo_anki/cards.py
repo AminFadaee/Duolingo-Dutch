@@ -4,6 +4,7 @@ from collections import defaultdict
 
 LEADING_ARTICLE = re.compile(r"^(de|het) (?=\S+$)")
 ARTICLE = re.compile(r"^(?:de|het) ")
+NOUN_ARTICLE = re.compile(r"^(?:de|het|de/het) ")
 NOTE = re.compile(r"\([^)]*\)")
 ALTERNATIVES = re.compile(r"\s*/\s*")
 AFFIX = re.compile(r"^-|\w-(\(|$)")
@@ -40,6 +41,15 @@ def display_text(dutch: str, headwords: list[dict]) -> str:
     if article in ("de", "het") and headword.get("lemma") == headword["word"] and article != match.group(1):
         return f"{article} {dutch[match.end():]}"
     return dutch
+
+
+def english_text(dutch: str, headwords: list[dict], translations: list[str]) -> str:
+    text = "; ".join(translations)
+    if not NOUN_ARTICLE.match(dutch) or GLOSS_PREFIX.match(text.lower()):
+        return text
+    if any(headword.get("pos") in ("verb", "phrase") for headword in headwords):
+        return text
+    return f"the {text}"
 
 
 def is_separable(headword: dict) -> bool:

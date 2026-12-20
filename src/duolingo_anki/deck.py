@@ -12,6 +12,7 @@ from duolingo_anki.cards import (
     corrected,
     display_text,
     distinct_glosses,
+    english_text,
     forms_html,
     highlight,
     listenable,
@@ -307,7 +308,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path | None = None) -> B
         values = {
             "Id": entry.dutch,
             "Dutch": html.escape(display_text(entry.dutch, headwords)),
-            "English": html.escape("; ".join(entry.translations)),
+            "English": html.escape(english_text(entry.dutch, headwords, entry.translations)),
             "Forms": forms_html(headwords),
             "WordAudio": word_audio,
             "Sentence": highlight(example["text"], example["match"]) if example else "",
@@ -318,7 +319,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path | None = None) -> B
             "Hint": html.escape(hints[entry.dutch]),
             "OtherMeanings": html.escape(MEANINGS_SEPARATOR.join(meanings[entry.dutch])),
             "Listen": "1" if word_audio and listenable(headwords) else "",
-            "ListenHint": html.escape("; ".join(entry.translations)) if entry.dutch in alike else "",
+            "ListenHint": html.escape(english_text(entry.dutch, headwords, entry.translations)) if entry.dutch in alike else "",
             "Level": level_text(levels.get(entry.dutch)),
         }
         tags = word_tags(config.tag_prefix, entry.skills, headwords, bool(example and example.get("translated_by")), levels.get(entry.dutch))

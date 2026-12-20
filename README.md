@@ -28,6 +28,9 @@ The typed answer is the word as written without separators: *opstaan* for *op\|s
 by ear. Words that sound like another word in the deck (*zij* and *zei*, *leiden* and *lijden*) show their meaning on
 the listening card.
 
+Nouns' English meanings start with *the* (*the house* for *het huis*), so the English to Dutch card reminds you to
+type the article too.
+
 The hint under the English meaning names the form of inflected words (*read* — past → *las*) and tells apart words
 that share a meaning: by form, formality, word type or article (*please* — informal → *alsjeblieft*, formal →
 *alstublieft*), and otherwise by their first letters (*again* — w… → *weer*, o… → *opnieuw*).

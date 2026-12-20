@@ -1,4 +1,4 @@
-from duolingo_anki.cards import article_twins, display_text, forms, highlight, merged_translations, word_tags
+from duolingo_anki.cards import article_twins, display_text, english_text, forms, highlight, merged_translations, word_tags
 
 NOUN = {"word": "handboek", "lemma": "handboek", "pos": "noun", "noun": {"article": "het", "plural": "handboeken"}}
 SEPARABLE = {
@@ -91,3 +91,12 @@ def test_article_pins_apply_and_fail_when_no_longer_needed():
         pinned(pinned(school, {"de school": "de"}), {"de school": "de"})
     with pytest.raises(ValueError, match="het huis"):
         pinned(school, {"het huis": "het"})
+
+
+def test_english_of_nouns_starts_with_the_so_the_article_is_asked():
+    assert english_text("het handboek", [NOUN], ["handbook", "manual"]) == "the handbook; manual"
+    assert english_text("de/het figuur", [NOUN], ["figure"]) == "the figure"
+    assert english_text("de man", [NOUN], ["the man", "husband"]) == "the man; husband"
+    assert english_text("het eens zijn", [{"pos": "verb"}], ["to agree"]) == "to agree"
+    assert english_text("het spijt me", [{"pos": "phrase"}], ["I am sorry"]) == "I am sorry"
+    assert english_text("handboek", [NOUN], ["handbook"]) == "handbook"
