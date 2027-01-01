@@ -32,8 +32,11 @@ Nouns' English meanings start with *the* (*the house* for *het huis*), so the En
 type the article too.
 
 The hint under the English meaning names the form of inflected words (*read* — past → *las*) and tells apart words
-that share a meaning: by form, formality, word type or article (*please* — informal → *alsjeblieft*, formal →
-*alstublieft*), and otherwise by their first letters (*again* — w… → *weer*, o… → *opnieuw*).
+that share a meaning, in the same deck or, for Dutch Beyond Duolingo, in Duolingo Dutch (*quick, fast* — v… → *vlug*,
+not *snel*). It uses the form (*the box* — diminutive → *het doosje*), formality (*please* — formal → *alstublieft*)
+or the article (*the cup* — het … → *het kopje*), and otherwise a short clue: the first or last letters, never more
+than a third of the word (*again* — w… → *weer*, o… → *opnieuw*), or the word's length (*the button* — 4 letters →
+*de knop*).
 
 Every back also shows the word's other common meanings when Duolingo teaches only one (*slaan* "to turn" — also:
 to hit, to slap), the article and forms (*het huis · huizen · huisje*, *opstaan · stond op · opgestaan*) and the
@@ -79,7 +82,9 @@ and wrong ones are corrected in `word_overrides.json` (*calender*; *slaan* gloss
 aren't Dutch (*jemand ...s*). Grammar (article, plural, verb forms) comes from Wiktionary, which an official word list
 check showed to be the more accurate of the two; the same file pins an article by hand where Wiktionary's entry is
 another meaning (*het bot* for bone, not *de bot*, a flounder). It also replaces the other meanings a card shows,
-which come from Wiktionary, where they are definitions, archaic, or belong to a homograph with another article.
+which come from Wiktionary, where they are definitions, archaic, or belong to a homograph with another article. Its
+`hints` replace a computed hint the rule can't get right, and its `unrelated` pairs are words that share an English
+meaning only as a homonym (*de strik* and *de buiging*, both "the bow"), so neither gets a hint because of the other.
 Every card of both decks was checked by Claude, an AI model, and the corrections it suggested are what these files
 hold; a native speaker has not reviewed them. Every override fails the build when it no longer matches.
 

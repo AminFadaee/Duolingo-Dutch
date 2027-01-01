@@ -160,3 +160,16 @@ def test_other_meanings_can_be_corrected_and_fail_when_stale(tmp_path):
     (data / "word_overrides.json").write_text(json.dumps(overrides), encoding="utf-8")
     with pytest.raises(ValueError, match="de man: boss"):
         build_deck(data, tmp_path / "build", tmp_path / "deck2.apkg")
+
+
+def test_hints_can_be_corrected_and_fail_when_stale(tmp_path):
+    data = tmp_path / "data"
+    write_data(data)
+    overrides = {"hints": {"kleine": {"inflected": "inflected, kl…"}}}
+    (data / "word_overrides.json").write_text(json.dumps(overrides), encoding="utf-8")
+    build_deck(data, tmp_path / "build", tmp_path / "deck.apkg")
+    assert notes(tmp_path / "deck.apkg")["kleine"][1]["Hint"] == "inflected, kl…"
+    overrides["hints"] = {"kleine": {"past": ""}}
+    (data / "word_overrides.json").write_text(json.dumps(overrides), encoding="utf-8")
+    with pytest.raises(ValueError, match="kleine: 'past'"):
+        build_deck(data, tmp_path / "build", tmp_path / "deck2.apkg")

@@ -232,7 +232,7 @@ def entries(words: list[dict]) -> dict[str, Entry]:
 NOTE_KEYS = "note_keys.json"
 GUID_ALIASES = "guid_aliases.json"
 WORD_OVERRIDES = "word_overrides.json"
-EMPTY_OVERRIDES = {"glosses": {}, "articles": {}, "removed": [], "levels": {}, "other_meanings": {}}
+EMPTY_OVERRIDES = {"glosses": {}, "articles": {}, "removed": [], "levels": {}, "other_meanings": {}, "hints": {}, "unrelated": []}
 MEANINGS_SEPARATOR = "; "
 
 
@@ -250,6 +250,13 @@ def corrected_meanings(meanings: dict[str, list[str]], overrides: dict[str, dict
     }
 
 
+def corrected_hints(hints: dict[str, str], overrides: dict[str, dict[str, str]]) -> dict[str, str]:
+    stale = [f"{dutch}: {wrong!r}" for dutch, fixes in overrides.items() for wrong in fixes if hints.get(dutch) != wrong]
+    if stale:
+        raise ValueError(f"Hint overrides no longer match the deck: {', '.join(stale)}")
+    return {dutch: overrides.get(dutch, {}).get(hint, hint) for dutch, hint in hints.items()}
+
+
 @dataclass(frozen=True)
 class Built:
     notes: int
@@ -264,16 +271,51 @@ def read_data(data_dir: Path, name: str, default: object = None) -> object:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+@dataclass(frozen=True)
+class DeckData:
+    overrides: dict
+    words: dict[str, Entry]
+    items: list[dict]
+    lexicon: dict[str, list[dict]]
+
+    @classmethod
+    def load(cls, data_dir: Path) -> "DeckData":
+        overrides = {**EMPTY_OVERRIDES, **read_data(data_dir, WORD_OVERRIDES, {})}
+        lexicon = {entry["dutch"]: entry.get("headwords", []) for entry in read_data(data_dir, "lexicon.json")["entries"]}
+        return cls(
+            overrides,
+            entries(corrected(read_data(data_dir, "words.json"), overrides)),
+            read_data(data_dir, "sentences.json")["entries"],
+            pinned(lexicon, overrides["articles"]),
+        )
+
+    def hint_notes(self) -> list[Note]:
+        return [self.hint_note(item["dutch"]) for item in self.items]
+
+    def hint_note(self, dutch: str) -> Note:
+        headwords = self.lexicon[dutch]
+        return Note(dutch, display_text(dutch, headwords), english_text(dutch, headwords, self.words[dutch].translations), headwords)
+
+
+def deck_hints(config: Deck, data: DeckData) -> dict[str, str]:
+    published = {dutch: hint for path in config.complements for dutch, hint in deck_hints(Deck.load(path), DeckData.load(path)).items()}
+    references = [note for path in config.complements for note in DeckData.load(path).hint_notes()]
+    notes = data.hint_notes()
+    unrelated = {frozenset(pair) for pair in data.overrides["unrelated"]}
+    known = {note.dutch for note in [*notes, *references]}
+    if stale := [" / ".join(pair) for pair in unrelated if not pair <= known]:
+        raise ValueError(f"Unrelated pairs name words no longer in the decks: {', '.join(stale)}")
+    return corrected_hints(note_hints(notes, references, published, unrelated), data.overrides["hints"])
+
+
 def build_deck(data_dir: Path, build_dir: Path, output: Path | None = None) -> Built:
     config = Deck.load(data_dir)
     read = lambda name, default=None: read_data(data_dir, name, default)
-    overrides = {**EMPTY_OVERRIDES, **read(WORD_OVERRIDES, {})}
-    words = entries(corrected(read("words.json"), overrides))
-    items = read("sentences.json")["entries"]
+    data = DeckData.load(data_dir)
+    overrides, words, items, lexicon = data.overrides, data.words, data.items, data.lexicon
     keys = {item["dutch"]: words[item["dutch"]].skills for item in items}
     aliases = read(GUID_ALIASES, {})
     changes = check_keys(read(NOTE_KEYS) if (data_dir / NOTE_KEYS).exists() else keys, keys, aliases)
-    lexicon = pinned({entry["dutch"]: entry.get("headwords", []) for entry in read("lexicon.json")["entries"]}, overrides["articles"])
     audio = {entry["dutch"]: entry for entry in read("audio.json")["entries"]}
     levels = {entry["dutch"]: entry for entry in read("levels.json")["entries"]}
     media = MediaLibrary(data_dir / "audio", build_dir / "media", config.media_prefix)
@@ -291,10 +333,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path | None = None) -> B
     if config.order == Order.LEVELS:
         examples = sorted(examples, key=lambda entry: study_order(entry["dutch"], levels))
         due = {item["dutch"]: position for position, item in enumerate(examples)}
-    hints = note_hints([
-        Note(item["dutch"], display_text(item["dutch"], lexicon[item["dutch"]]), "; ".join(words[item["dutch"]].translations), lexicon[item["dutch"]])
-        for item in examples
-    ])
+    hints = deck_hints(config, data)
     meanings = corrected_meanings(
         {item["dutch"]: other_meanings(lexicon[item["dutch"]], words[item["dutch"]].translations) for item in examples},
         overrides["other_meanings"],
