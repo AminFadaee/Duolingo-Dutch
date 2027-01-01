@@ -160,8 +160,11 @@ Every card shows its level and tier in small letters at the top (*A2 · Core*).
 Speaks every word and its example sentence. Each card gets voice F1 or M1, chosen from a hash of the word, and
 synthesis is seeded from a hash of the text, so the same input produces the same MP3 byte for byte. Words are spoken
 at speed 0.9 instead of Supertonic's default 1.05: at full speed the model swallowed the first syllable of some lone
-words ("tomaten" came out as "maten"), which the slower speed fixed for most of them. Clips are named after a hash of
-their voice, speed and text, so an update only adds the clips whose text or speed changed. `audio.json` lists them.
+words ("tomaten" came out as "maten"), which the slower speed fixed for most of them. Accented letters (*patiënt*,
+*beïnvloeden*) are passed to the model decomposed, the form it reads them in. A few words the model says as English
+are respelled for it only: *been* is spoken from *beeen*, which sounds like *been* should; the card still shows *been*.
+Clips are named after a hash of their voice, speed and spoken text, so an update only adds the clips whose text or
+speed changed. `audio.json` lists them.
 
 ## Usage
 

@@ -1,4 +1,6 @@
 import hashlib
+import re
+import unicodedata
 from dataclasses import dataclass
 from functools import cached_property
 from importlib.metadata import version
@@ -13,6 +15,8 @@ MODEL = "supertonic-3"
 LANGUAGE = "nl"
 VOICES = ("F1", "M1")
 WORD_SPEED = 0.9
+RESPELLINGS = {"been": "beeen"}
+RESPELLED = re.compile(rf"\b({'|'.join(RESPELLINGS)})\b", re.IGNORECASE)
 
 
 def digest(text: str) -> bytes:
@@ -23,8 +27,18 @@ def voice_for(dutch: str) -> str:
     return VOICES[digest(dutch)[0] % len(VOICES)]
 
 
+def respelled(match: re.Match) -> str:
+    word = match.group(0)
+    spelling = RESPELLINGS[word.lower()]
+    return spelling.capitalize() if word[0].isupper() else spelling
+
+
+def pronounced(text: str) -> str:
+    return RESPELLED.sub(respelled, unicodedata.normalize("NFKD", text))
+
+
 def file_name(text: str, voice: str, speed: float | None = None) -> str:
-    key = f"{voice}:{text}" if speed is None else f"{voice}:{speed}:{text}"
+    key = f"{voice}:{pronounced(text)}" if speed is None else f"{voice}:{speed}:{pronounced(text)}"
     return f"nl-{digest(key).hex()[:16]}.mp3"
 
 
@@ -48,7 +62,7 @@ class Speaker:
         return self.engine.model.text_processor.supported_character_set
 
     def speakable(self, text: str) -> str:
-        return "".join(character for character in text if character in self.supported or character.isspace())
+        return "".join(character for character in pronounced(text) if character in self.supported or character.isspace())
 
     @cached_property
     def styles(self) -> dict:
