@@ -976,5 +976,18 @@
     "zwakker": {"weak; shabby": ""},
     "zwanger": {"expecting a baby together": ""},
     "zwijg": {"to be silent; to keep silent": "be silent"}
-  }
+  },
+  "hints": {
+    "de reden": {"plural": ""},
+    "gedacht": {"past": "past participle"},
+    "leuke": {"inflected": "inflected, le…"},
+    "liegen": {"": "telling lies"},
+    "liggen": {"": "lying down"}
+  },
+  "unrelated": [
+    ["de weg", "de manier"],
+    ["op|slaan", "redden"],
+    ["versieren", "halen"],
+    ["één", "men"]
+  ]
 }
